@@ -44,6 +44,31 @@ test('a failed multi-destination import restores every earlier saved draft', () 
   }
 });
 
+test('rollback preserves a newer destination save from another tab', () => {
+  for (const existing of [false, true]) {
+    const data = new Map(existing ? [['draft:chicago', 'original']] : []);
+    let writes = 0;
+    const storage = {
+      getItem: (key) => data.get(key) ?? null,
+      setItem(key, value) {
+        if (++writes === 2) {
+          data.set('draft:chicago', 'newer concurrent save');
+          throw new Error('Storage full');
+        }
+        data.set(key, value);
+      },
+      removeItem: (key) => data.delete(key),
+    };
+    assert.throws(() =>
+      writeDrafts(storage, 'draft', {
+        chicago: { body: 'imported' },
+        cancun: { body: 'imported' },
+      }),
+    );
+    assert.equal(data.get('draft:chicago'), 'newer concurrent save');
+  }
+});
+
 test('the complete place index includes owner-named stops without mixing travel into the homepage', () => {
   assert.equal(travelStops.length, 140);
   assert.equal(new Set(travelStops.map((p) => p.id)).size, travelStops.length);

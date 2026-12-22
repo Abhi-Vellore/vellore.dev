@@ -112,14 +112,17 @@ export function writeDrafts(storage, key, changes) {
     for (const [id, note] of Object.entries(changes)) {
       const name = `${key}:${id}`;
       const value = storage.getItem(name);
-      storage.setItem(name, JSON.stringify(note));
-      previous.push([name, value]);
+      const written = JSON.stringify(note);
+      storage.setItem(name, written);
+      previous.push([name, value, written]);
     }
   } catch {
     let restored = true;
     // Reverse successful writes back through states that already fit in storage.
-    for (const [name, value] of previous.reverse()) {
+    for (const [name, value, written] of previous.reverse()) {
       try {
+        // Undo only our write, not a newer value observed from another tab.
+        if (storage.getItem(name) !== written) continue;
         if (value === null) storage.removeItem(name);
         else storage.setItem(name, value);
       } catch {
