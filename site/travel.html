@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f2e9" />
+    <meta
+      name="description"
+      content="Abhi Vellore’s travel atlas. Places, connections, and the long way around."
+    />
+    <meta property="og:title" content="Travel atlas — Abhi Vellore" />
+    <meta
+      property="og:description"
+      content="A little more of the world. A different kind of journey."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vellore.dev/travel.html" />
+    <meta property="og:image" content="https://vellore.dev/social-card.png" />
+    <link rel="canonical" href="https://vellore.dev/travel.html" />
+    <meta
+      property="og:image:alt"
+      content="Abhi Vellore. Good things happen at the intersections. A red route connects New Jersey and New York."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="manifest" href="/app.webmanifest" crossorigin="use-credentials" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/journey.css" />
+    <title>Travel atlas — Abhi Vellore</title>
+    <script src="/journey.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" id="home">
+      <a class="brand" href="/#home"
+        ><span class="brand-mark" aria-hidden="true">av</span
+        ><span>Abhi Vellore<span class="brand-sub">A personal route.</span></span></a
+      >
+      <nav aria-label="Main navigation">
+        <a href="/#about">About</a><a href="/#work">Work</a
+        ><a href="/travel.html" aria-current="page">Travel</a
+        ><a href="/#contact" class="nav-contact">Say hello <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="atlas" id="journey" aria-labelledby="hero-title" data-atlas="travel">
+        <div class="atlas-masthead">
+          <div>
+            <p class="mono atlas-kicker">TRAVEL ATLAS / TAKING THE SCENIC ROUTE</p>
+            <h1 id="hero-title">Further afield<span>.</span></h1>
+          </div>
+          <div class="atlas-intro">
+            <p>A little more of the world.<br />A different kind of journey.</p>
+            <span>Places, connections, and the long way around.</span>
+          </div>
+        </div>
+        <div class="atlas-shell">
+          <aside class="journey-rail" aria-label="Journey through my life">
+            <div class="rail-heading">
+              <span class="mono">BEYOND THE EVERYDAY</span><span aria-hidden="true">↗</span>
+            </div>
+            <div id="journey-steps" class="journey-steps"></div>
+            <div class="place-details" id="place-details" aria-live="polite" aria-atomic="true">
+              <span class="mono" id="place-kicker">THE SCENIC ROUTE</span>
+              <h2 id="place-title">Some places stay with you.</h2>
+              <p id="place-description">
+                An atlas in progress, with room for the places in between.
+              </p>
+              <a id="place-link" class="text-link" href="/#home">Back to the personal route ↗</a>
+            </div>
+          </aside>
+          <div
+            class="atlas-stage"
+            id="atlas-stage"
+            tabindex="0"
+            aria-label="Interactive journey map. Use plus and minus to zoom, arrow keys to pan, and zero to reset."
+          >
+            <div class="atlas-toolbar">
+              <div class="view-tabs" role="group" aria-label="Map view">
+                <button type="button" data-view="world" aria-pressed="true">The World</button
+                ><button type="button" data-view="us" aria-pressed="false">United States</button>
+              </div>
+              <a class="travel-link" href="/#home"
+                >Personal route <span aria-hidden="true">↗</span></a
+              >
+            </div>
+            <div class="atlas-canvas" id="atlas-canvas">
+              <svg id="atlas-svg" viewBox="0 0 1000 500" aria-hidden="true">
+                <defs>
+                  <pattern id="atlas-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+                    <path d="M36 0H0V36" fill="none" stroke="#cecec2" stroke-width=".65" />
+                  </pattern>
+                </defs>
+                <g id="corridor-layer" hidden>
+                  <rect x="-1200" y="-1160" width="3000" height="2900" fill="url(#atlas-grid)" />
+                  <path
+                    d="M476-300c-62 130 19 412-38 506s-7 135-60 215-24 409-50 478"
+                    class="atlas-river"
+                  />
+                  <path
+                    d="M-200 338h349q30 0 51-21L376 141q22-22 53-22h390M-200 358h357q30 0 51-21l177-176q22-22 53-22h380"
+                    class="atlas-road"
+                  />
+                  <path d="M322 284h78q25 0 25 25v83" class="atlas-path" />
+                  <path
+                    d="M42 486h120q27 0 46-19l92-92q22-22 22-52v-16q0-25 18-43l40-40q18-18 42-18h13q25 0 43-18l17-17V80"
+                    class="atlas-route"
+                  />
+                  <path d="M42 486h120" class="atlas-dinky" />
+                  <text x="30" y="260" class="atlas-state">NEW JERSEY</text>
+                  <text x="452" y="30" class="atlas-state">NEW YORK</text>
+                  <text x="470" y="355" class="atlas-water" transform="rotate(-68 470 355)">
+                    HUDSON RIVER
+                  </text>
+                </g>
+                <g id="geographic-layer">
+                  <image href="/world-land.svg" width="1000" height="500" />
+                  <path
+                    id="overview-route"
+                    hidden
+                    d="M159.94 145.08Q220 78 294.46 136.8"
+                    class="atlas-flight"
+                  />
+                </g>
+              </svg>
+              <div class="atlas-pins" id="atlas-pins"></div>
+            </div>
+            <div class="map-controls" aria-label="Map controls">
+              <button type="button" id="zoom-in" aria-label="Zoom in">+</button
+              ><button type="button" id="zoom-out" aria-label="Zoom out">−</button
+              ><button type="button" id="reset-map" aria-label="Fit map to view">⌖</button>
+            </div>
+            <button type="button" class="pan-toggle" id="pan-toggle" aria-pressed="false">
+              Move map
+            </button>
+            <div class="atlas-caption">
+              <span class="mono" id="map-caption">SELECTED STOPS · SCHEMATIC, NOT TO SCALE</span
+              ><span class="map-gesture">Drag to explore · Ctrl + scroll to zoom</span>
+            </div>
+          </div>
+        </div>
+        <div class="journey-bottom">
+          <span class="mono"><i></i> AN ATLAS FOR THE LONG WAY AROUND</span>
+          <div>
+            <button id="previous-stop" type="button" aria-label="Previous journey stop">←</button
+            ><span class="mono" id="journey-count">TRAVEL NOTES</span
+            ><button id="next-stop" type="button" aria-label="Next journey stop">→</button>
+          </div>
+        </div>
+        <noscript
+          ><p class="noscript-note">
+            The interactive map needs JavaScript. Continue to <a href="/#about">About</a>,
+            <a href="/#work">Work</a>, or <a href="/#contact">Contact</a>.
+          </p></noscript
+        >
+      </section>
+    </main>
+    <footer class="travel-footer">
+      <a href="/#home">← Back to the personal route</a
+      ><span class="mono">MAP DATA: NATURAL EARTH · PUBLIC DOMAIN</span
+      ><a href="mailto:abhi.vellore@gmail.com">Say hello ↗</a>
+    </footer>
+  </body>
+</html>

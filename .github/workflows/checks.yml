@@ -16,5 +16,7 @@ jobs:
       - run: npm ci
       - run: npm run format:check
       - run: node --check site/app.js
+      - run: node --check site/journey.js
+      - run: node --check site/journey-data.js
       - run: npm run build
       - run: npm test

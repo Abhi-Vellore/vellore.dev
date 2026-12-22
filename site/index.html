@@ -28,6 +28,7 @@
     <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/journey.css" />
     <title>Abhi Vellore — Making connections.</title>
     <script src="/app.js" type="module"></script>
   </head>
@@ -39,173 +40,118 @@
         ><span>Abhi Vellore<span class="brand-sub">A personal route.</span></span></a
       >
       <nav aria-label="Main navigation">
-        <a href="#about">About</a><a href="#work">Work</a><a href="#detours">Detours</a
+        <a href="#about">About</a><a href="#work">Work</a><a href="/travel.html">Travel</a
         ><a href="#contact" class="nav-contact">Say hello <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
     <main id="main">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <div class="eyebrow">
-            <span class="status-dot"></span> NEW JERSEY ROOTS. NEW YORK CONNECTIONS.
+      <section class="atlas" id="journey" aria-labelledby="hero-title" data-atlas="home">
+        <div class="atlas-masthead">
+          <div>
+            <p class="mono atlas-kicker">A PERSONAL ATLAS / NEW JERSEY → NEW YORK</p>
+            <h1 id="hero-title">Abhi Vellore<span>.</span></h1>
           </div>
-          <h1 id="hero-title">Abhi<br />Vellore<span class="red-dot">.</span></h1>
-          <p class="hero-subtitle">
-            Good things happen<br />at the <span class="underlined">intersections.</span>
-          </p>
-          <p class="hero-description">
-            Princeton ECE ’25. New Jerseyan in New York.<br />Currently in Applied Operations at
-            <a href="https://www.crosby.ai/" target="_blank" rel="noopener noreferrer"
-              >Crosby <span aria-hidden="true">↗</span></a
-            >.
-          </p>
-          <a class="text-link hero-link" href="#about"
-            ><span class="round-arrow" aria-hidden="true">↓</span> A little more about me</a
-          >
-          <div class="hero-bottom">
-            <span class="route-pill">NJ ↔ NY</span
-            ><span class="mono">A PERSONAL ROUTE, NOT A TRAIN SCHEDULE</span>
+          <div class="atlas-intro">
+            <p>Good things happen<br />at the intersections.</p>
+            <span>Princeton ECE ’25. Applied Operations at Crosby.</span>
           </div>
         </div>
-        <div class="map-area">
-          <div class="map-header mono">
-            <span>THE PERSONAL NORTHEAST CORRIDOR</span><span aria-hidden="true">↗ N</span>
-          </div>
+        <div class="atlas-shell">
+          <aside class="journey-rail" aria-label="Journey through my life">
+            <div class="rail-heading">
+              <span class="mono">THE ROUTE SO FAR</span><span aria-hidden="true">↗</span>
+            </div>
+            <div id="journey-steps" class="journey-steps"></div>
+            <div class="place-details" id="place-details" aria-live="polite" aria-atomic="true">
+              <span class="mono" id="place-kicker">CURRENT STOP</span>
+              <h2 id="place-title">New York, New York.</h2>
+              <p id="place-description">Working in Applied Operations at Crosby.</p>
+              <a id="place-link" class="text-link" href="#work">Explore my work ↓</a>
+            </div>
+          </aside>
           <div
-            class="route-map"
-            role="group"
-            aria-label="Interactive schematic of the Princeton to New York corridor"
+            class="atlas-stage"
+            id="atlas-stage"
+            tabindex="0"
+            aria-label="Interactive journey map. Use plus and minus to zoom, arrow keys to pan, and zero to reset."
           >
-            <svg
-              class="map-drawing"
-              viewBox="0 0 600 580"
-              role="img"
-              aria-labelledby="map-title map-desc"
-            >
-              <title id="map-title">From Princeton to New York</title>
-              <desc id="map-desc">
-                A schematic of the Northeast Corridor, via Princeton Junction, New Brunswick, Newark
-                Penn, and Secaucus. Select the station buttons to explore.
-              </desc>
-              <defs>
-                <pattern id="map-grid" width="36" height="36" patternUnits="userSpaceOnUse">
-                  <path d="M36 0H0V36" class="map-grid-line" fill="none" />
-                </pattern>
-              </defs>
-              <rect width="600" height="580" fill="url(#map-grid)" />
-              <path class="river" d="M476-30c-62 130 19 142-38 236s-7 135-60 215-24 109-50 178" />
-              <path
-                class="river-bank"
-                d="M499-30c-62 130 19 142-38 236s-7 135-60 215-24 109-50 178"
-              />
-              <text class="water-label" transform="translate(524 330) rotate(-68)">
-                HUDSON RIVER
-              </text>
-              <path class="road" d="M-15 338h164q30 0 51-21L376 141q22-22 53-22h190" />
-              <path class="road-secondary" d="M-20 358h177q30 0 51-21l177-176q22-22 53-22h180" />
-              <path class="local-route" d="M322 284h78q25 0 25 25v83" />
-              <text x="438" y="370" class="small-map-label">PATH TO</text>
-              <text x="438" y="388" class="small-map-label">WORLD</text>
-              <text x="438" y="402" class="small-map-label">TRADE CENTER</text>
-              <path
-                class="main-route route-shadow"
-                d="M42 486h120q27 0 46-19l92-92q22-22 22-52v-16q0-25 18-43l40-40q18-18 42-18h13q25 0 43-18l17-17V80"
-              />
-              <path
-                class="main-route"
-                d="M42 486h120q27 0 46-19l92-92q22-22 22-52v-16q0-25 18-43l40-40q18-18 42-18h13q25 0 43-18l17-17V80"
-              />
-              <path class="branch-route" d="M42 486h120" />
-              <text x="30" y="270" class="state-label">NEW JERSEY</text>
-              <text x="474" y="39" class="state-label">NEW YORK</text>
-              <text x="29" y="545" class="small-map-label">THE DINKY</text>
-              <rect x="410" y="449" width="107" height="65" rx="2" class="map-sign" />
-              <text x="423" y="466" class="sign-small">NORTH</text>
-              <text x="424" y="495" class="sign-number">95</text>
-              <path d="m485 491 10-20 10 20m-10-18v30" class="sign-arrow" />
-            </svg>
-            <button
-              class="station princeton"
-              data-stop="princeton"
-              aria-pressed="false"
-              aria-controls="station-info"
-            >
-              <span class="station-dot"></span
-              ><span class="station-label"
-                >Princeton<span class="station-meta">WHERE IT STARTED</span></span
-              >
-            </button>
-            <button
-              class="station junction"
-              data-stop="junction"
-              aria-pressed="false"
-              aria-controls="station-info"
-            >
-              <span class="station-dot"></span
-              ><span class="station-label"
-                >Princeton Jct.<span class="station-meta">HOME TERRITORY</span></span
-              >
-            </button>
-            <button
-              class="station brunswick"
-              data-stop="brunswick"
-              aria-pressed="false"
-              aria-controls="station-info"
-            >
-              <span class="station-dot"></span><span class="station-label">New Brunswick</span>
-            </button>
-            <button
-              class="station newark"
-              data-stop="newark"
-              aria-pressed="false"
-              aria-controls="station-info"
-            >
-              <span class="station-dot interchange"></span
-              ><span class="station-label"
-                >Newark Penn<span class="transfer-badge">PATH</span></span
-              >
-            </button>
-            <button
-              class="station secaucus"
-              data-stop="secaucus"
-              aria-pressed="false"
-              aria-controls="station-info"
-            >
-              <span class="station-dot"></span><span class="station-label">Secaucus Jct.</span>
-            </button>
-            <button
-              class="station nyc selected"
-              data-stop="nyc"
-              aria-pressed="true"
-              aria-controls="station-info"
-            >
-              <span class="station-dot interchange"></span
-              ><span class="station-label"
-                >New York Penn<span class="station-meta">YOU'LL FIND ME HERE</span
-                ><span class="subway-bullets" aria-label="Subway lines A, C, E, 1, 2, 3"
-                  ><i>A</i><i>C</i><i>E</i><i>1</i><i>2</i><i>3</i></span
-                ></span
-              >
-            </button>
-          </div>
-          <div class="station-info" id="station-info" aria-live="polite" aria-atomic="true">
-            <span class="info-icon" aria-hidden="true">↗</span>
-            <div>
-              <span class="mono" id="stop-kicker">CURRENT STOP</span>
-              <p id="stop-title">New York, New York.</p>
-              <p id="stop-description">
-                Working at the intersection of technology and operations at Crosby.
-              </p>
-              <a class="text-link station-link" id="stop-link" href="#work"
-                >Explore my work <span aria-hidden="true">↓</span></a
+            <div class="atlas-toolbar">
+              <div class="view-tabs" role="group" aria-label="Map view">
+                <button type="button" data-view="corridor" aria-pressed="true">The Corridor</button
+                ><button type="button" data-view="us" aria-pressed="false">United States</button>
+              </div>
+              <a class="travel-link" href="/travel.html"
+                >Travel atlas <span aria-hidden="true">↗</span></a
               >
             </div>
-          </div>
-          <div class="map-footer mono">
-            <span><span class="legend-line"></span> SELECT A STOP TO EXPLORE</span
-            ><span>SELECTED STOPS · NOT TO SCALE</span>
+            <div class="atlas-canvas" id="atlas-canvas">
+              <svg id="atlas-svg" viewBox="0 0 600 580" aria-hidden="true">
+                <defs>
+                  <pattern id="atlas-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+                    <path d="M36 0H0V36" fill="none" stroke="#cecec2" stroke-width=".65" />
+                  </pattern>
+                </defs>
+                <g id="corridor-layer">
+                  <rect x="-1200" y="-1160" width="3000" height="2900" fill="url(#atlas-grid)" />
+                  <path
+                    d="M476-300c-62 130 19 412-38 506s-7 135-60 215-24 409-50 478"
+                    class="atlas-river"
+                  />
+                  <path
+                    d="M-200 338h349q30 0 51-21L376 141q22-22 53-22h390M-200 358h357q30 0 51-21l177-176q22-22 53-22h380"
+                    class="atlas-road"
+                  />
+                  <path d="M322 284h78q25 0 25 25v83" class="atlas-path" />
+                  <path
+                    d="M42 486h120q27 0 46-19l92-92q22-22 22-52v-16q0-25 18-43l40-40q18-18 42-18h13q25 0 43-18l17-17V80"
+                    class="atlas-route"
+                  />
+                  <path d="M42 486h120" class="atlas-dinky" />
+                  <text x="30" y="260" class="atlas-state">NEW JERSEY</text>
+                  <text x="452" y="30" class="atlas-state">NEW YORK</text>
+                  <text x="470" y="355" class="atlas-water" transform="rotate(-68 470 355)">
+                    HUDSON RIVER
+                  </text>
+                </g>
+                <g id="geographic-layer" hidden>
+                  <image href="/world-land.svg" width="1000" height="500" />
+                  <path
+                    id="overview-route"
+                    d="M159.94 145.08Q220 78 294.46 136.8"
+                    class="atlas-flight"
+                  />
+                </g>
+              </svg>
+              <div class="atlas-pins" id="atlas-pins"></div>
+            </div>
+            <div class="map-controls" aria-label="Map controls">
+              <button type="button" id="zoom-in" aria-label="Zoom in">+</button
+              ><button type="button" id="zoom-out" aria-label="Zoom out">−</button
+              ><button type="button" id="reset-map" aria-label="Fit map to view">⌖</button>
+            </div>
+            <button type="button" class="pan-toggle" id="pan-toggle" aria-pressed="false">
+              Move map
+            </button>
+            <div class="atlas-caption">
+              <span class="mono" id="map-caption">SELECTED STOPS · SCHEMATIC, NOT TO SCALE</span
+              ><span class="map-gesture">Drag to explore · Ctrl + scroll to zoom</span>
+            </div>
           </div>
         </div>
+        <div class="journey-bottom">
+          <span class="mono"><i></i> A FEW PLACES THAT SHAPED THE PERSON</span>
+          <div>
+            <button id="previous-stop" type="button" aria-label="Previous journey stop">←</button
+            ><span class="mono" id="journey-count">04 / 04</span
+            ><button id="next-stop" type="button" aria-label="Next journey stop">→</button>
+          </div>
+        </div>
+        <noscript
+          ><p class="noscript-note">
+            The interactive map needs JavaScript. Continue to <a href="#about">About</a>,
+            <a href="#work">Work</a>, or <a href="#contact">Contact</a>.
+          </p></noscript
+        >
       </section>
       <div class="service-strip" aria-hidden="true">
         <span>↓ CONTINUING LOCAL SERVICE</span

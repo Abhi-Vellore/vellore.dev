@@ -1,6 +1,6 @@
 # Abhi Vellore · vellore.dev
 
-A personal website inspired by the Northeast Corridor, MTA wayfinding, and New Jersey road geometry. Original SVG illustrations, an interactive station map, and a lightweight static build; no runtime dependencies, analytics, or external font requests.
+A map-first personal website inspired by the Northeast Corridor, MTA wayfinding, and New Jersey road geometry. A guided personal journey, interactive pan/zoom maps, a separate Travel atlas, and a lightweight static build; no runtime dependencies, analytics, or external font requests.
 
 ## Run
 
@@ -19,7 +19,10 @@ Open http://localhost:3000. Set `PORT` to use another port. `npm run dev` serves
 ## Content
 
 - `site/index.html`: biography, experience, research, interests, and contact links.
-- `site/app.js`: station descriptions, email-copy feedback, and Eastern Time clock.
+- `site/app.js`: section wayfinding, email-copy feedback, and Eastern Time clock.
+- `site/journey.js` and `site/journey.css`: map cameras, controls, and responsive atlas layout.
+- `site/journey-data.js`: verified life chapters and an empty, extensible travel-stop layer.
+- `site/travel.html`: the separate World / United States travel atlas.
 - `site/styles.css`: responsive layout and visual identity, including reduced-motion handling.
 - `site/fonts/`: self-hosted DM Sans and Space Grotesk, each with its SIL Open Font License.
 
@@ -33,3 +36,9 @@ Checked December 22, 2026. Public profiles can be outdated; the owner should app
 - [arXiv paper](https://arxiv.org/abs/2604.08885): title, coauthors, and uncertainty-quantification research summary.
 
 The corridor map is a stylized illustration, not geographic navigation, live transit data, or a claim about a daily commute. No private repository content or invented projects are published. Contact email was provided by the requester’s dispatching session.
+
+Travel destinations are intentionally empty until confirmed by the owner. Add entries to `travelStops` as `{ id, label, coordinates: [longitude, latitude], description }`; they appear only on the Travel page. Geographic outlines use [Natural Earth public-domain land data](https://www.naturalearthdata.com/about/terms-of-use/), simplified into a self-contained SVG.
+
+### Map controls
+
+Drag with a mouse to explore. On touch screens, enable **Move map** to pan; otherwise swipes scroll the page. Use the zoom and Fit buttons, Ctrl/Command + wheel, or focus the map and use arrow keys, `+`, `-`, and `0`. Guided chapter buttons recenter the selected place; map pins show the matching detail. Reduced-motion preferences disable camera animation.

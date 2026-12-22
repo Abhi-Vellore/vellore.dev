@@ -33,6 +33,25 @@ test('HEAD returns the same metadata without sending a body', async () => {
   assert.equal(await response.text(), '');
 });
 
+test('the separate travel page and nested map modules ship with the correct content types', async () => {
+  const travel = await fetch(origin + '/travel.html');
+  const html = await travel.text();
+  assert.equal(travel.status, 200);
+  assert.match(html, /data-atlas="travel"/);
+  assert.match(html, /https:\/\/vellore.dev\/travel.html/);
+  for (const [path, type] of [
+    ['/journey.js', /javascript/],
+    ['/journey-data.js', /javascript/],
+    ['/journey.css', /text\/css/],
+    ['/world-land.svg', /image\/svg\+xml/],
+  ]) {
+    const response = await fetch(origin + path);
+    assert.equal(response.status, 200, path);
+    assert.match(response.headers.get('content-type'), type, path);
+    assert.ok((await response.arrayBuffer()).byteLength > 0, path);
+  }
+});
+
 test('missing assets stay 404 instead of silently serving the homepage', async () => {
   const response = await fetch(origin + '/missing.js');
   assert.equal(response.status, 404);

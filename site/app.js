@@ -1,69 +1,4 @@
-const stops = {
-  princeton: {
-    kicker: 'THE EDUCATION STOP',
-    title: 'Princeton, New Jersey.',
-    description:
-      'Electrical and Computer Engineering, Class of 2025. A route through robotics, research, Bhangra, and Butler College.',
-    href: '#about',
-    link: 'A little more about me',
-  },
-  junction: {
-    kicker: 'HOME TERRITORY',
-    title: 'West Windsor, New Jersey.',
-    description:
-      'Jersey roots, a soft spot for the Dinky, and an interest in the way places connect.',
-    href: '#about',
-    link: 'Explore my Jersey roots',
-  },
-  brunswick: {
-    kicker: 'ALONG THE CORRIDOR',
-    title: 'New Brunswick, New Jersey.',
-    description:
-      'One of the stops linking Princeton Junction and New York on NJ Transit’s Northeast Corridor line.',
-    href: '#detours',
-    link: 'Take a worthwhile detour',
-  },
-  newark: {
-    kicker: 'A GOOD CONNECTION',
-    title: 'Newark Penn Station.',
-    description:
-      'Where the Northeast Corridor meets PATH. Different routes, shared destinations — the appeal of a good system.',
-    href: '#contact',
-    link: 'Make a connection',
-  },
-  secaucus: {
-    kicker: 'THE TRANSFER STOP',
-    title: 'Secaucus Junction.',
-    description:
-      'A meeting point for New Jersey’s rail network, and one more connection before the Hudson.',
-    href: '#detours',
-    link: 'Explore beyond the main line',
-  },
-  nyc: {
-    kicker: 'CURRENT STOP',
-    title: 'New York, New York.',
-    description: 'Working at the intersection of technology and operations at Crosby.',
-    href: '#work',
-    link: 'Explore my work',
-  },
-};
-
-document.querySelectorAll('[data-stop]').forEach((button) => {
-  button.addEventListener('click', () => {
-    const stop = stops[button.dataset.stop];
-    document.querySelectorAll('[data-stop]').forEach((station) => {
-      const selected = station === button;
-      station.classList.toggle('selected', selected);
-      station.setAttribute('aria-pressed', String(selected));
-    });
-    document.querySelector('#stop-kicker').textContent = stop.kicker;
-    document.querySelector('#stop-title').textContent = stop.title;
-    document.querySelector('#stop-description').textContent = stop.description;
-    const link = document.querySelector('#stop-link');
-    link.href = stop.href;
-    link.textContent = `${stop.link} ↓`;
-  });
-});
+import './journey.js';
 
 const copyButton = document.querySelector('#copy-email');
 copyButton.addEventListener('click', async () => {
@@ -89,7 +24,7 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 60000);
 
-const navLinks = [...document.querySelectorAll('nav a')];
+const navLinks = [...document.querySelectorAll('nav a[href^="#"]')];
 const sections = navLinks.map((link) => document.querySelector(link.hash));
 function updateNavigation() {
   const marker = Math.min(200, window.innerHeight * 0.35);
