@@ -45,14 +45,23 @@ test('clusters preserve every destination and separate as the camera zooms in', 
     phoneClusters.length >= 3,
     'A phone world view must not chain all continents into one cluster',
   );
-  for (const group of phoneClusters) {
-    if (!group.members) continue;
-    for (const axis of [0, 1]) {
-      const values = group.members.map((p) => p.point[axis]);
-      assert.ok(
-        (Math.max(...values) - Math.min(...values)) * 0.297 < 62,
-        'Clusters must stay within a bounded screen footprint',
-      );
+  for (const scale of [0.297, 0.9]) {
+    const groups = clusterStops(travelStops, scale, scale);
+    for (const [i, group] of groups.entries()) {
+      if (group.members)
+        assert.ok(
+          fitStops(group.members, 1, 0.8).width < 950,
+          'Overview clusters must zoom in when opened',
+        );
+      for (const other of groups.slice(i + 1)) {
+        assert.ok(
+          Math.hypot(
+            (group.point[0] - other.point[0]) * scale,
+            (group.point[1] - other.point[1]) * scale,
+          ) >= 62,
+          'Cluster circles must not overlap',
+        );
+      }
     }
   }
   const chicago = travelStops.find((p) => p.id === 'chicago');

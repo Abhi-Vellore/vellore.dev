@@ -43,12 +43,15 @@ if (atlas) {
     if (!matrix) return;
     const rect = canvas.getBoundingClientRect();
     const occupied = [];
-    for (const { button, point } of [...pins].sort(
+    const positioned = pins.map((pin) => ({
+      ...pin,
+      position: new DOMPoint(...pin.point).matrixTransform(matrix),
+    }));
+    for (const { button, position } of [...positioned].sort(
       (a, b) =>
         Number(b.button.getAttribute('aria-pressed') === 'true') -
         Number(a.button.getAttribute('aria-pressed') === 'true'),
     )) {
-      const position = new DOMPoint(...point).matrixTransform(matrix);
       const left = position.x - rect.left;
       const top = position.y - rect.top;
       button.style.left = `${left}px`;
@@ -66,13 +69,22 @@ if (atlas) {
         label.style.translate = `${shift}px 0`;
         if (isTravel) {
           const box = label.getBoundingClientRect();
-          label.hidden = occupied.some(
-            (other) =>
-              box.left < other.right + 8 &&
-              box.right > other.left - 8 &&
-              box.top < other.bottom + 8 &&
-              box.bottom > other.top - 8,
-          );
+          label.hidden =
+            positioned.some(
+              (other) =>
+                other.button !== button &&
+                box.left < other.position.x + 22 &&
+                box.right > other.position.x - 22 &&
+                box.top < other.position.y + 22 &&
+                box.bottom > other.position.y - 22,
+            ) ||
+            occupied.some(
+              (other) =>
+                box.left < other.right + 8 &&
+                box.right > other.left - 8 &&
+                box.top < other.bottom + 8 &&
+                box.bottom > other.top - 8,
+            );
           if (!label.hidden) occupied.push(box);
         }
         const fact = button.querySelector('.pin-fact');

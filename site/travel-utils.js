@@ -35,20 +35,36 @@ export function fitStops(stops, aspect = 2, minimumWidth = 12) {
 // addressable in the index while the world view never becomes a pile of pins.
 export function clusterStops(stops, scaleX, scaleY) {
   const points = stops.map((stop) => ({ ...stop, point: project(stop.coordinates) }));
-  const groups = [];
-  for (const point of points) {
-    // Bound the whole group: transitive nearest-neighbor chains can otherwise
-    // connect every continent into a single unexpandable cluster on phones.
-    const group = groups.find((members) =>
-      [0, 1].every((axis) => {
-        const values = [...members, point].map((p) => p.point[axis]);
-        return (Math.max(...values) - Math.min(...values)) * (axis ? scaleY : scaleX) < 62;
-      }),
-    );
-    if (group) group.push(point);
-    else groups.push([point]);
+  const groups = points.map((point) => ({ members: [point], point: point.point }));
+  // Merge the closest displayed centers, not chains of adjacent destinations.
+  // Recompute after each merge so the final circles have separate hit targets.
+  for (;;) {
+    let closest;
+    let distance = 62;
+    for (let i = 0; i < groups.length; i++) {
+      for (let j = i + 1; j < groups.length; j++) {
+        const next = Math.hypot(
+          (groups[i].point[0] - groups[j].point[0]) * scaleX,
+          (groups[i].point[1] - groups[j].point[1]) * scaleY,
+        );
+        if (next < distance) {
+          distance = next;
+          closest = [i, j];
+        }
+      }
+    }
+    if (!closest) break;
+    const [i, j] = closest;
+    const members = [...groups[i].members, ...groups[j].members];
+    groups[i] = {
+      members,
+      point: [0, 1].map(
+        (axis) => members.reduce((sum, p) => sum + p.point[axis], 0) / members.length,
+      ),
+    };
+    groups.splice(j, 1);
   }
-  return groups.map((members) => {
+  return groups.map(({ members, point }) => {
     if (members.length === 1) return members[0];
     const countries = new Set(members.map((p) => p.country));
     const areas = new Set(members.map((p) => p.area));
@@ -62,9 +78,7 @@ export function clusterStops(stops, scaleX, scaleY) {
       id: `cluster-${members[0].id}`,
       label,
       members,
-      point: [0, 1].map(
-        (axis) => members.reduce((sum, p) => sum + p.point[axis], 0) / members.length,
-      ),
+      point,
     };
   });
 }
