@@ -1,6 +1,6 @@
 const stops = {
   princeton: { kicker: 'THE EDUCATION STOP', title: 'Princeton, New Jersey.', description: 'Electrical and Computer Engineering, Class of 2025. A route through robotics, research, Bhangra, and Butler College.' },
-  junction: { kicker: 'HOME TERRITORY', title: 'West Windsor, New Jersey.', description: 'Jersey roots, a soft spot for the Dinky, and a lifelong interest in the way places connect.' },
+  junction: { kicker: 'HOME TERRITORY', title: 'West Windsor, New Jersey.', description: 'Jersey roots, a soft spot for the Dinky, and an interest in the way places connect.' },
   brunswick: { kicker: 'ALONG THE CORRIDOR', title: 'New Brunswick, New Jersey.', description: 'One of the stops linking Princeton Junction and New York on NJ Transit’s Northeast Corridor line.' },
   newark: { kicker: 'A GOOD CONNECTION', title: 'Newark Penn Station.', description: 'Where the Northeast Corridor meets PATH. Different routes, shared destinations — the appeal of a good system.' },
   secaucus: { kicker: 'THE TRANSFER STOP', title: 'Secaucus Junction.', description: 'A meeting point for New Jersey’s rail network, and one more connection before the Hudson.' },
