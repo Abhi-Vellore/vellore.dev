@@ -152,6 +152,7 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
   });
   document.querySelector('#import-notes').addEventListener('change', async (event) => {
     const file = event.target.files[0];
+    event.target.value = '';
     if (!file) return;
     try {
       if (file.size > 3000000) throw new Error('Choose a notes file smaller than 3 MB.');
@@ -171,11 +172,12 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
       }
       persist(imported);
       renderNote();
-      status.textContent = 'Notes imported as browser drafts. Nothing has been published.';
+      status.textContent = storageAvailable
+        ? 'Notes imported as browser drafts. Nothing has been published.'
+        : 'Notes imported in memory only. Export them before leaving; browser storage is unavailable.';
     } catch (error) {
       status.textContent = error.message;
     }
-    event.target.value = '';
   });
   search.addEventListener('input', () => renderList());
   country.addEventListener('change', () => {
