@@ -18,6 +18,7 @@ jobs:
       - run: node --check site/app.js
       - run: node --check site/site.js
       - run: node --check site/home-map.js
+      - run: node --check site/home-camera.js
       - run: node --check site/journey.js
       - run: node --check site/journey-data.js
       - run: node --check site/travel-data.js

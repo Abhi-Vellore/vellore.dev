@@ -1,3 +1,5 @@
+import { fitCamera } from './home-camera.js';
+
 const stage = document.querySelector('#personal-map');
 const svg = document.querySelector('#personal-svg');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -5,6 +7,7 @@ const stops = {
   overview: {
     center: [720, 310],
     width: 1440,
+    height: 620,
     kicker: '01 / HOME TERRITORY',
     title: 'It started with a wrong turn.',
     copy: 'Growing up in West Windsor, I was the kid watching for passing trains and hoping we’d take the longer route.',
@@ -14,6 +17,7 @@ const stops = {
   home: {
     center: [410, 455],
     width: 660,
+    height: 360,
     kicker: '01 / WEST WINDSOR, NEW JERSEY',
     title: 'The passenger-seat years.',
     copy: 'Jughandles, five-way intersections, and a train just out of view. My fascination with how places connect started close to home.',
@@ -23,6 +27,7 @@ const stops = {
   princeton: {
     center: [330, 385],
     width: 680,
+    height: 340,
     kicker: '02 / PRINCETON · CLASS OF 2025',
     title: 'An education in connections.',
     copy: 'Electrical & Computer Engineering, but also Bhangra, Butler College, robotics, and helping other students find their feet.',
@@ -32,6 +37,7 @@ const stops = {
   nyc: {
     center: [1070, 185],
     width: 690,
+    height: 370,
     kicker: '03 / NEW YORK · THE CURRENT CHAPTER',
     title: 'A city of possible turns.',
     copy: 'Applied Operations at Crosby, after stops at Scale AI and WestBridge. One part of the route, with plenty left to explore.',
@@ -43,15 +49,16 @@ let camera;
 let animation;
 let selected = 'overview';
 function targetFor(stop) {
-  const width = stop.width;
-  const height = (width * stage.querySelector('svg').clientHeight) / stage.clientWidth;
-  return { x: stop.center[0] - width / 2, y: stop.center[1] - height / 2, width, height };
+  return fitCamera(stop, svg.clientWidth / svg.clientHeight);
+}
+function maxWidth() {
+  return Math.max(2100, targetFor(stops.overview).width * 1.5);
 }
 function draw() {
   svg.setAttribute('viewBox', [camera.x, camera.y, camera.width, camera.height].join(' '));
   stage.dataset.zoomed = String(camera.width < 1000);
   document.querySelector('#map-in').disabled = camera.width <= 320;
-  document.querySelector('#map-out').disabled = camera.width >= 2100;
+  document.querySelector('#map-out').disabled = camera.width >= maxWidth();
 }
 function move(next, animate = true) {
   cancelAnimationFrame(animation);
@@ -94,7 +101,7 @@ function zoom(
   center = { x: camera.x + camera.width / 2, y: camera.y + camera.height / 2 },
   animate = true,
 ) {
-  const width = Math.max(320, Math.min(2100, camera.width / factor));
+  const width = Math.max(320, Math.min(maxWidth(), camera.width / factor));
   const ratio = width / camera.width;
   move(
     {
