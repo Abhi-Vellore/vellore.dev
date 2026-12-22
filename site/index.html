@@ -1,99 +1,451 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f2e9">
-  <meta name="description" content="Abhi Vellore — Princeton-trained engineer, Applied Operations at Crosby, and a New Jerseyan with a soft spot for the Northeast Corridor. New Jersey roots. New York connections.">
-  <meta property="og:title" content="Abhi Vellore — Making connections.">
-  <meta property="og:description" content="Engineer by training. Curious by default. A personal route through work, research, and a few worthwhile detours.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="/social-card.png">
-  <meta property="og:image:alt" content="Abhi Vellore. Good things happen at the intersections. A red route connects New Jersey and New York.">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="manifest" href="/app.webmanifest" crossorigin="use-credentials">
-  <link rel="apple-touch-icon" href="/icon-192.png">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css">
-  <title>Abhi Vellore — Making connections.</title>
-  <script src="/app.js" type="module"></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="Abhi Vellore, home"><span class="brand-mark">av</span><span>Abhi Vellore<span class="brand-sub">A personal route.</span></span></a>
-    <nav aria-label="Main navigation"><a href="#about">About</a><a href="#work">Work</a><a href="#detours">Detours</a><a href="#contact" class="nav-contact">Say hello <span aria-hidden="true">↗</span></a></nav>
-  </header>
-  <main id="main">
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="status-dot"></span> NEW JERSEY ROOTS. NEW YORK CONNECTIONS.</div>
-        <h1 id="hero-title">Abhi<br>Vellore<span class="red-dot">.</span></h1>
-        <p class="hero-subtitle">Good things happen<br>at the <span class="underlined">intersections.</span></p>
-        <p class="hero-description">Engineer by training. Builder by instinct.<br>Currently in Applied Operations at <a href="https://www.crosby.ai/" target="_blank" rel="noopener noreferrer">Crosby <span aria-hidden="true">↗</span></a>.<br>Always taking the scenic route.</p>
-        <a class="text-link hero-link" href="#about"><span class="round-arrow" aria-hidden="true">↓</span> A little more about me</a>
-        <div class="hero-bottom"><span class="route-pill">NJ ↔ NY</span><span class="mono">LOCAL SERVICE · ALL STOPS WELCOME</span></div>
-      </div>
-      <div class="map-area">
-        <div class="map-header mono"><span>THE PERSONAL NORTHEAST CORRIDOR</span><span aria-hidden="true">↗ N</span></div>
-        <div class="route-map" aria-label="Interactive schematic of the Princeton to New York corridor">
-          <svg class="map-drawing" viewBox="0 0 600 580" role="img" aria-labelledby="map-title map-desc">
-            <title id="map-title">From Princeton to New York</title><desc id="map-desc">A schematic of the Northeast Corridor, via Princeton Junction, New Brunswick, Newark Penn, and Secaucus. Select the station buttons to explore.</desc>
-            <defs><pattern id="map-grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" class="map-grid-line" fill="none"/></pattern></defs>
-            <rect width="600" height="580" fill="url(#map-grid)"/>
-            <path class="river" d="M476-30c-62 130 19 142-38 236s-7 135-60 215-24 109-50 178"/>
-            <path class="river-bank" d="M499-30c-62 130 19 142-38 236s-7 135-60 215-24 109-50 178"/>
-            <text class="water-label" transform="translate(456 287) rotate(-68)">HUDSON RIVER</text>
-            <path class="road" d="M-15 338h164q30 0 51-21L376 141q22-22 53-22h190"/>
-            <path class="road-secondary" d="M-20 358h177q30 0 51-21l177-176q22-22 53-22h180"/>
-            <path class="local-route" d="M322 284h78q25 0 25 25v83"/>
-            <text x="438" y="388" class="small-map-label">TO WORLD</text><text x="438" y="402" class="small-map-label">TRADE CENTER</text>
-            <path class="main-route route-shadow" d="M83 486h79q27 0 46-19l92-92q22-22 22-52v-16q0-25 18-43l40-40q18-18 42-18h13q25 0 43-18l17-17V80"/>
-            <path class="main-route" d="M83 486h79q27 0 46-19l92-92q22-22 22-52v-16q0-25 18-43l40-40q18-18 42-18h13q25 0 43-18l17-17V80"/>
-            <path class="branch-route" d="M83 486h79"/>
-            <text x="35" y="414" class="state-label">NEW JERSEY</text><text x="474" y="39" class="state-label">NEW YORK</text>
-            <text x="29" y="545" class="small-map-label">THE DINKY</text><path d="M93 538h55" class="annotation-line"/>
-            <text x="220" y="442" class="small-map-label diagonal-label" transform="rotate(-45 220 442)">NORTHEAST CORRIDOR</text>
-            <rect x="410" y="449" width="107" height="65" rx="2" class="map-sign"/><text x="423" y="466" class="sign-small">NORTH</text><text x="424" y="495" class="sign-number">95</text><path d="m485 491 10-20 10 20m-10-18v30" class="sign-arrow"/>
-          </svg>
-          <button class="station princeton" data-stop="princeton" aria-pressed="false" aria-controls="station-info"><span class="station-dot"></span><span class="station-label">Princeton<span class="station-meta">WHERE IT STARTED</span></span></button>
-          <button class="station junction" data-stop="junction" aria-pressed="false" aria-controls="station-info"><span class="station-dot"></span><span class="station-label">Princeton Jct.<span class="station-meta">HOME TERRITORY</span></span></button>
-          <button class="station brunswick" data-stop="brunswick" aria-pressed="false" aria-controls="station-info"><span class="station-dot"></span><span class="station-label">New Brunswick</span></button>
-          <button class="station newark" data-stop="newark" aria-pressed="false" aria-controls="station-info"><span class="station-dot interchange"></span><span class="station-label">Newark Penn<span class="transfer-badge">PATH</span></span></button>
-          <button class="station secaucus" data-stop="secaucus" aria-pressed="false" aria-controls="station-info"><span class="station-dot"></span><span class="station-label">Secaucus Jct.</span></button>
-          <button class="station nyc selected" data-stop="nyc" aria-pressed="true" aria-controls="station-info"><span class="station-dot interchange"></span><span class="station-label">New York Penn<span class="station-meta">YOU'LL FIND ME HERE</span><span class="subway-bullets" aria-label="Subway lines A, C, E, 1, 2, 3"><i>A</i><i>C</i><i>E</i><i>1</i><i>2</i><i>3</i></span></span></button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f2e9" />
+    <meta
+      name="description"
+      content="Abhi Vellore — Princeton-trained engineer, Applied Operations at Crosby, and a New Jerseyan with a soft spot for the Northeast Corridor. New Jersey roots. New York connections."
+    />
+    <meta property="og:title" content="Abhi Vellore — Making connections." />
+    <meta
+      property="og:description"
+      content="Engineer by training. Curious by default. A personal route through work, research, and a few worthwhile detours."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/social-card.png" />
+    <meta
+      property="og:image:alt"
+      content="Abhi Vellore. Good things happen at the intersections. A red route connects New Jersey and New York."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="manifest" href="/app.webmanifest" crossorigin="use-credentials" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
+    <title>Abhi Vellore — Making connections.</title>
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Abhi Vellore, home"
+        ><span class="brand-mark">av</span
+        ><span>Abhi Vellore<span class="brand-sub">A personal route.</span></span></a
+      >
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a><a href="#work">Work</a><a href="#detours">Detours</a
+        ><a href="#contact" class="nav-contact">Say hello <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="status-dot"></span> NEW JERSEY ROOTS. NEW YORK CONNECTIONS.
+          </div>
+          <h1 id="hero-title">Abhi<br />Vellore<span class="red-dot">.</span></h1>
+          <p class="hero-subtitle">
+            Good things happen<br />at the <span class="underlined">intersections.</span>
+          </p>
+          <p class="hero-description">
+            Engineer by training. Builder by instinct.<br />Currently in Applied Operations at
+            <a href="https://www.crosby.ai/" target="_blank" rel="noopener noreferrer"
+              >Crosby <span aria-hidden="true">↗</span></a
+            >.<br />Always taking the scenic route.
+          </p>
+          <a class="text-link hero-link" href="#about"
+            ><span class="round-arrow" aria-hidden="true">↓</span> A little more about me</a
+          >
+          <div class="hero-bottom">
+            <span class="route-pill">NJ ↔ NY</span
+            ><span class="mono">LOCAL SERVICE · ALL STOPS WELCOME</span>
+          </div>
         </div>
-        <div class="station-info" id="station-info" aria-live="polite" aria-atomic="true"><span class="info-icon" aria-hidden="true">↗</span><div><span class="mono" id="stop-kicker">CURRENT STOP</span><p id="stop-title">New York, New York.</p><p id="stop-description">Working at the intersection of technology and operations at Crosby.</p></div></div>
-        <div class="map-footer mono"><span><span class="legend-line"></span> SELECT A STOP TO EXPLORE</span><span>SCHEMATIC, NOT TO SCALE</span></div>
+        <div class="map-area">
+          <div class="map-header mono">
+            <span>THE PERSONAL NORTHEAST CORRIDOR</span><span aria-hidden="true">↗ N</span>
+          </div>
+          <div
+            class="route-map"
+            aria-label="Interactive schematic of the Princeton to New York corridor"
+          >
+            <svg
+              class="map-drawing"
+              viewBox="0 0 600 580"
+              role="img"
+              aria-labelledby="map-title map-desc"
+            >
+              <title id="map-title">From Princeton to New York</title>
+              <desc id="map-desc">
+                A schematic of the Northeast Corridor, via Princeton Junction, New Brunswick, Newark
+                Penn, and Secaucus. Select the station buttons to explore.
+              </desc>
+              <defs>
+                <pattern id="map-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+                  <path d="M36 0H0V36" class="map-grid-line" fill="none" />
+                </pattern>
+              </defs>
+              <rect width="600" height="580" fill="url(#map-grid)" />
+              <path class="river" d="M476-30c-62 130 19 142-38 236s-7 135-60 215-24 109-50 178" />
+              <path
+                class="river-bank"
+                d="M499-30c-62 130 19 142-38 236s-7 135-60 215-24 109-50 178"
+              />
+              <text class="water-label" transform="translate(456 287) rotate(-68)">
+                HUDSON RIVER
+              </text>
+              <path class="road" d="M-15 338h164q30 0 51-21L376 141q22-22 53-22h190" />
+              <path class="road-secondary" d="M-20 358h177q30 0 51-21l177-176q22-22 53-22h180" />
+              <path class="local-route" d="M322 284h78q25 0 25 25v83" />
+              <text x="438" y="388" class="small-map-label">TO WORLD</text>
+              <text x="438" y="402" class="small-map-label">TRADE CENTER</text>
+              <path
+                class="main-route route-shadow"
+                d="M83 486h79q27 0 46-19l92-92q22-22 22-52v-16q0-25 18-43l40-40q18-18 42-18h13q25 0 43-18l17-17V80"
+              />
+              <path
+                class="main-route"
+                d="M83 486h79q27 0 46-19l92-92q22-22 22-52v-16q0-25 18-43l40-40q18-18 42-18h13q25 0 43-18l17-17V80"
+              />
+              <path class="branch-route" d="M83 486h79" />
+              <text x="35" y="414" class="state-label">NEW JERSEY</text>
+              <text x="474" y="39" class="state-label">NEW YORK</text>
+              <text x="29" y="545" class="small-map-label">THE DINKY</text>
+              <path d="M93 538h55" class="annotation-line" />
+              <text
+                x="220"
+                y="442"
+                class="small-map-label diagonal-label"
+                transform="rotate(-45 220 442)"
+              >
+                NORTHEAST CORRIDOR
+              </text>
+              <rect x="410" y="449" width="107" height="65" rx="2" class="map-sign" />
+              <text x="423" y="466" class="sign-small">NORTH</text>
+              <text x="424" y="495" class="sign-number">95</text>
+              <path d="m485 491 10-20 10 20m-10-18v30" class="sign-arrow" />
+            </svg>
+            <button
+              class="station princeton"
+              data-stop="princeton"
+              aria-pressed="false"
+              aria-controls="station-info"
+            >
+              <span class="station-dot"></span
+              ><span class="station-label"
+                >Princeton<span class="station-meta">WHERE IT STARTED</span></span
+              >
+            </button>
+            <button
+              class="station junction"
+              data-stop="junction"
+              aria-pressed="false"
+              aria-controls="station-info"
+            >
+              <span class="station-dot"></span
+              ><span class="station-label"
+                >Princeton Jct.<span class="station-meta">HOME TERRITORY</span></span
+              >
+            </button>
+            <button
+              class="station brunswick"
+              data-stop="brunswick"
+              aria-pressed="false"
+              aria-controls="station-info"
+            >
+              <span class="station-dot"></span><span class="station-label">New Brunswick</span>
+            </button>
+            <button
+              class="station newark"
+              data-stop="newark"
+              aria-pressed="false"
+              aria-controls="station-info"
+            >
+              <span class="station-dot interchange"></span
+              ><span class="station-label"
+                >Newark Penn<span class="transfer-badge">PATH</span></span
+              >
+            </button>
+            <button
+              class="station secaucus"
+              data-stop="secaucus"
+              aria-pressed="false"
+              aria-controls="station-info"
+            >
+              <span class="station-dot"></span><span class="station-label">Secaucus Jct.</span>
+            </button>
+            <button
+              class="station nyc selected"
+              data-stop="nyc"
+              aria-pressed="true"
+              aria-controls="station-info"
+            >
+              <span class="station-dot interchange"></span
+              ><span class="station-label"
+                >New York Penn<span class="station-meta">YOU'LL FIND ME HERE</span
+                ><span class="subway-bullets" aria-label="Subway lines A, C, E, 1, 2, 3"
+                  ><i>A</i><i>C</i><i>E</i><i>1</i><i>2</i><i>3</i></span
+                ></span
+              >
+            </button>
+          </div>
+          <div class="station-info" id="station-info" aria-live="polite" aria-atomic="true">
+            <span class="info-icon" aria-hidden="true">↗</span>
+            <div>
+              <span class="mono" id="stop-kicker">CURRENT STOP</span>
+              <p id="stop-title">New York, New York.</p>
+              <p id="stop-description">
+                Working at the intersection of technology and operations at Crosby.
+              </p>
+            </div>
+          </div>
+          <div class="map-footer mono">
+            <span><span class="legend-line"></span> SELECT A STOP TO EXPLORE</span
+            ><span>SCHEMATIC, NOT TO SCALE</span>
+          </div>
+        </div>
+      </section>
+      <div class="service-strip" aria-hidden="true">
+        <span>↓ CONTINUING LOCAL SERVICE</span
+        ><span>TECHNOLOGY <b>×</b> PEOPLE <b>×</b> PLACES</span
+        ><span>NEXT STOP: A LITTLE CONTEXT</span>
       </div>
-    </section>
-    <div class="service-strip" aria-hidden="true"><span>↓ CONTINUING LOCAL SERVICE</span><span>TECHNOLOGY <b>×</b> PEOPLE <b>×</b> PLACES</span><span>NEXT STOP: A LITTLE CONTEXT</span></div>
-    <section class="section about-section" id="about" aria-labelledby="about-title">
-      <div class="section-label"><span class="line-disc red">01</span><span class="mono">THE PERSON BEHIND THE MAP</span></div>
-      <div class="about-layout"><h2 id="about-title">A little context.<br>A lot of curiosity.</h2><div class="about-body"><p class="large-copy">I’m Abhi, a New Jerseyan in New York, drawn to how things connect — from people and ideas to the train lines that bring them together.</p><p>I studied Electrical and Computer Engineering at Princeton. These days, I work in Applied Operations at Crosby, bringing an engineering mindset to the real-world work of building a company.</p><p>My route has taken me through AI, investing, and robotics. The common thread? Understanding a system, getting into the details, and finding a better way through.</p><div class="personal-facts"><div><span class="mono">ORIGIN</span><strong>West Windsor, NJ</strong></div><div><span class="mono">EDUCATION</span><strong>Princeton ECE ’25</strong></div><div><span class="mono">CURRENT BASE</span><strong>New York, NY</strong></div><div><span class="mono">PERENNIAL INTEREST</span><strong>How it all connects</strong></div></div></div></div>
-    </section>
-    <section class="section work-section" id="work" aria-labelledby="work-title">
-      <div class="section-label"><span class="line-disc blue">02</span><span class="mono">WORK & EXPLORATIONS</span></div>
-      <div class="section-heading"><h2 id="work-title">A few stops<br>along the way.</h2><a class="text-link" href="https://www.linkedin.com/in/abhi-vellore/" target="_blank" rel="noopener noreferrer">The full route on LinkedIn <span aria-hidden="true">↗</span></a></div>
-      <div class="work-layout">
-        <div class="timeline"><article class="career-stop"><span class="timeline-point active"></span><div class="career-date mono">2025 — NOW <span class="current-tag">CURRENT</span></div><h3>Crosby</h3><p>Applied Operations</p><span class="career-location">New York, NY</span></article><article class="career-stop"><span class="timeline-point"></span><div class="career-date mono">SUMMER 2025</div><h3>Scale AI</h3><p>Strategic Project Lead</p><span class="career-location">New York, NY</span></article><article class="career-stop"><span class="timeline-point"></span><div class="career-date mono">SUMMER 2024</div><h3>WestBridge Capital</h3><p>Growth Investor</p><span class="career-location">San Francisco Bay Area</span></article><article class="career-stop"><span class="timeline-point"></span><div class="career-date mono">2023</div><h3>Princeton University</h3><p>Engineering Intern · Robotics</p><span class="career-location">With Professor Jaime Fernández Fisac</span></article></div>
-        <a class="research-card" href="https://arxiv.org/abs/2604.08885" target="_blank" rel="noopener noreferrer"><div class="research-top mono"><span>RESEARCH / MACHINE LEARNING</span><span aria-hidden="true">↗</span></div><div class="research-diagram" aria-hidden="true"><span class="research-node">?</span><span class="research-connector"></span><div class="prediction-set"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="diagram-caption mono">LESS GUESSWORK.<br>MORE CONFIDENCE.</span></div><span class="mono research-date">PRINCETON · CO-AUTHORED WITH NIRAJ K. JHA</span><h3>What if a model knew<br>what it didn’t know?</h3><p>Uncertainty-Aware Transformers: Conformal Prediction for Language Models.</p><span class="research-description">Exploring more trustworthy language models through uncertainty quantification.</span><span class="text-link">Read the paper <span aria-hidden="true">↗</span></span></a>
-      </div>
-      <div class="github-note"><span class="mono">ALSO ON THE NETWORK</span><p>A few experiments, some code, and the occasional rabbit hole.</p><a class="text-link" href="https://github.com/Abhi-Vellore" target="_blank" rel="noopener noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a></div>
-    </section>
-    <section class="section detours-section" id="detours" aria-labelledby="detours-title">
-      <div class="section-label"><span class="line-disc green">03</span><span class="mono">OFF THE CLOCK, ON THE MAP</span></div>
-      <div class="section-heading"><h2 id="detours-title">Worth the detour.</h2><p>Not everything needs to be a project.<br>Some things are just really interesting.</p></div>
-      <div class="detour-grid">
-        <article class="detour-card jughandle-card"><div class="card-top mono"><span>01 / A VERY JERSEY THING</span><span aria-hidden="true">↱</span></div><div class="jughandle-art"><svg viewBox="0 0 340 235" aria-hidden="true"><path class="road-bed" d="M-20 90H360M159-20V255"/><path class="road-center" d="M-20 90H360M159-20V255"/><path class="jughandle-road" d="M92 90C122 90 95 163 55 163S11 211 62 211H120Q159 211 159 171"/><path class="jughandle-route" d="M-20 90H92C122 90 95 163 55 163S11 211 62 211H120Q159 211 159 171V-20"/><circle class="car" r="7"><animateMotion dur="4s" repeatCount="indefinite" path="M-20 90H92C122 90 95 163 55 163S11 211 62 211H120Q159 211 159 171V-20"/></circle><text x="197" y="170" class="road-art-label">ALL TURNS</text><text x="197" y="188" class="road-art-label">FROM RIGHT LANE ↗</text></svg></div><h3>Right to go left.</h3><p>Jughandles, cloverleafs, and the beautiful weirdness of New Jersey road design. Home is a very particular kind of intersection.</p><span class="card-foot mono">YES, THE JUGHANDLE IS ON PURPOSE.</span></article>
-        <article class="detour-card subway-card"><div class="card-top mono"><span>02 / A SYSTEM TO GET LOST IN</span><span aria-hidden="true">↗</span></div><div class="subway-art" aria-hidden="true"><div class="subway-sign"><span>Uptown &<br>The Bronx</span><b>↑</b><div><i>A</i><i>C</i><i>E</i></div></div><div class="subway-rail"></div></div><h3>There’s a map for that.</h3><p>The Northeast Corridor. The MTA. The small decisions that move millions of people. I can happily spend too long staring at a map.</p><span class="card-foot mono">LOCAL, EXPRESS, OR JUST CURIOUS.</span></article>
-        <article class="detour-card offmap-card"><div class="card-top mono"><span>03 / NO FIXED ROUTE</span><span aria-hidden="true">✳</span></div><div class="offmap-art" aria-hidden="true"><span class="basketball"><i></i></span><span class="starburst">✳</span><span class="offmap-type">Out of<br>office<span>↗</span></span></div><h3>Away from the screen.</h3><p>Basketball, singing, and finding somewhere new to go. At Princeton, that also meant Bhangra and being a Butler College RCA.</p><span class="card-foot mono">A LITTLE ROOM FOR SERENDIPITY.</span></article>
-      </div>
-    </section>
-    <section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="contact-top"><div class="section-label"><span class="line-disc cream">04</span><span class="mono">THE NEXT CONNECTION</span></div><span class="mono contact-time" id="nyc-time">NEW YORK · EASTERN TIME</span></div><div class="contact-body"><h2 id="contact-title">Our paths<br>should cross<span>↗</span></h2><div class="contact-right"><p>Building something interesting?<br>Have a good map?<br>Just want to say hello?</p><a class="email-link" href="mailto:abhi.vellore@gmail.com">abhi.vellore@gmail.com <span aria-hidden="true">↗</span></a><button id="copy-email" class="copy-email" type="button">Copy email address <span aria-hidden="true">⧉</span></button><span class="copy-status" id="copy-status" role="status"></span><div class="contact-socials"><a href="https://www.linkedin.com/in/abhi-vellore/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/Abhi-Vellore" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></div><footer><a href="#home">© <span id="year">2026</span> Abhi Vellore</a><span class="mono">BUILT WITH A NEW JERSEY STATE OF MIND.</span><a class="back-top" href="#home">Back to the start ↑</a></footer></section>
-  </main>
-  <noscript><p class="noscript-note">All stops are open. Enable JavaScript for the interactive route map and copy-email button.</p></noscript>
-</body>
+      <section class="section about-section" id="about" aria-labelledby="about-title">
+        <div class="section-label">
+          <span class="line-disc red">01</span><span class="mono">THE PERSON BEHIND THE MAP</span>
+        </div>
+        <div class="about-layout">
+          <h2 id="about-title">A little context.<br />A lot of curiosity.</h2>
+          <div class="about-body">
+            <p class="large-copy">
+              I’m Abhi, a New Jerseyan in New York, drawn to how things connect — from people and
+              ideas to the train lines that bring them together.
+            </p>
+            <p>
+              I studied Electrical and Computer Engineering at Princeton. These days, I work in
+              Applied Operations at Crosby, bringing an engineering mindset to the real-world work
+              of building a company.
+            </p>
+            <p>
+              My route has taken me through AI, investing, and robotics. The common thread?
+              Understanding a system, getting into the details, and finding a better way through.
+            </p>
+            <div class="personal-facts">
+              <div><span class="mono">ORIGIN</span><strong>West Windsor, NJ</strong></div>
+              <div><span class="mono">EDUCATION</span><strong>Princeton ECE ’25</strong></div>
+              <div><span class="mono">CURRENT BASE</span><strong>New York, NY</strong></div>
+              <div>
+                <span class="mono">PERENNIAL INTEREST</span><strong>How it all connects</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="section work-section" id="work" aria-labelledby="work-title">
+        <div class="section-label">
+          <span class="line-disc blue">02</span><span class="mono">WORK & EXPLORATIONS</span>
+        </div>
+        <div class="section-heading">
+          <h2 id="work-title">A few stops<br />along the way.</h2>
+          <a
+            class="text-link"
+            href="https://www.linkedin.com/in/abhi-vellore/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >The full route on LinkedIn <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div class="work-layout">
+          <div class="timeline">
+            <article class="career-stop">
+              <span class="timeline-point active"></span>
+              <div class="career-date mono">
+                2025 — NOW <span class="current-tag">CURRENT</span>
+              </div>
+              <h3>Crosby</h3>
+              <p>Applied Operations</p>
+              <span class="career-location">New York, NY</span>
+            </article>
+            <article class="career-stop">
+              <span class="timeline-point"></span>
+              <div class="career-date mono">SUMMER 2025</div>
+              <h3>Scale AI</h3>
+              <p>Strategic Project Lead</p>
+              <span class="career-location">New York, NY</span>
+            </article>
+            <article class="career-stop">
+              <span class="timeline-point"></span>
+              <div class="career-date mono">SUMMER 2024</div>
+              <h3>WestBridge Capital</h3>
+              <p>Growth Investor</p>
+              <span class="career-location">San Francisco Bay Area</span>
+            </article>
+            <article class="career-stop">
+              <span class="timeline-point"></span>
+              <div class="career-date mono">2023</div>
+              <h3>Princeton University</h3>
+              <p>Engineering Intern · Robotics</p>
+              <span class="career-location">With Professor Jaime Fernández Fisac</span>
+            </article>
+          </div>
+          <a
+            class="research-card"
+            href="https://arxiv.org/abs/2604.08885"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><div class="research-top mono">
+              <span>RESEARCH / MACHINE LEARNING</span><span aria-hidden="true">↗</span>
+            </div>
+            <div class="research-diagram" aria-hidden="true">
+              <span class="research-node">?</span><span class="research-connector"></span>
+              <div class="prediction-set">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <span class="diagram-caption mono">LESS GUESSWORK.<br />MORE CONFIDENCE.</span>
+            </div>
+            <span class="mono research-date">PRINCETON · CO-AUTHORED WITH NIRAJ K. JHA</span>
+            <h3>What if a model knew<br />what it didn’t know?</h3>
+            <p>Uncertainty-Aware Transformers: Conformal Prediction for Language Models.</p>
+            <span class="research-description"
+              >Exploring more trustworthy language models through uncertainty quantification.</span
+            ><span class="text-link">Read the paper <span aria-hidden="true">↗</span></span></a
+          >
+        </div>
+        <div class="github-note">
+          <span class="mono">ALSO ON THE NETWORK</span>
+          <p>A few experiments, some code, and the occasional rabbit hole.</p>
+          <a
+            class="text-link"
+            href="https://github.com/Abhi-Vellore"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Find me on GitHub <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+      <section class="section detours-section" id="detours" aria-labelledby="detours-title">
+        <div class="section-label">
+          <span class="line-disc green">03</span><span class="mono">OFF THE CLOCK, ON THE MAP</span>
+        </div>
+        <div class="section-heading">
+          <h2 id="detours-title">Worth the detour.</h2>
+          <p>Not everything needs to be a project.<br />Some things are just really interesting.</p>
+        </div>
+        <div class="detour-grid">
+          <article class="detour-card jughandle-card">
+            <div class="card-top mono">
+              <span>01 / A VERY JERSEY THING</span><span aria-hidden="true">↱</span>
+            </div>
+            <div class="jughandle-art">
+              <svg viewBox="0 0 340 235" aria-hidden="true">
+                <path class="road-bed" d="M-20 90H360M159-20V255" />
+                <path class="road-center" d="M-20 90H360M159-20V255" />
+                <path
+                  class="jughandle-road"
+                  d="M92 90C122 90 95 163 55 163S11 211 62 211H120Q159 211 159 171"
+                />
+                <path
+                  class="jughandle-route"
+                  d="M-20 90H92C122 90 95 163 55 163S11 211 62 211H120Q159 211 159 171V-20"
+                />
+                <circle class="car" r="7">
+                  <animateMotion
+                    dur="4s"
+                    repeatCount="indefinite"
+                    path="M-20 90H92C122 90 95 163 55 163S11 211 62 211H120Q159 211 159 171V-20"
+                  />
+                </circle>
+                <text x="197" y="170" class="road-art-label">ALL TURNS</text>
+                <text x="197" y="188" class="road-art-label">FROM RIGHT LANE ↗</text>
+              </svg>
+            </div>
+            <h3>Right to go left.</h3>
+            <p>
+              Jughandles, cloverleafs, and the beautiful weirdness of New Jersey road design. Home
+              is a very particular kind of intersection.
+            </p>
+            <span class="card-foot mono">YES, THE JUGHANDLE IS ON PURPOSE.</span>
+          </article>
+          <article class="detour-card subway-card">
+            <div class="card-top mono">
+              <span>02 / A SYSTEM TO GET LOST IN</span><span aria-hidden="true">↗</span>
+            </div>
+            <div class="subway-art" aria-hidden="true">
+              <div class="subway-sign">
+                <span>Uptown &<br />The Bronx</span><b>↑</b>
+                <div><i>A</i><i>C</i><i>E</i></div>
+              </div>
+              <div class="subway-rail"></div>
+            </div>
+            <h3>There’s a map for that.</h3>
+            <p>
+              The Northeast Corridor. The MTA. The small decisions that move millions of people. I
+              can happily spend too long staring at a map.
+            </p>
+            <span class="card-foot mono">LOCAL, EXPRESS, OR JUST CURIOUS.</span>
+          </article>
+          <article class="detour-card offmap-card">
+            <div class="card-top mono">
+              <span>03 / NO FIXED ROUTE</span><span aria-hidden="true">✳</span>
+            </div>
+            <div class="offmap-art" aria-hidden="true">
+              <span class="basketball"><i></i></span><span class="starburst">✳</span
+              ><span class="offmap-type">Out of<br />office<span>↗</span></span>
+            </div>
+            <h3>Away from the screen.</h3>
+            <p>
+              Basketball, singing, and finding somewhere new to go. At Princeton, that also meant
+              Bhangra and being a Butler College RCA.
+            </p>
+            <span class="card-foot mono">A LITTLE ROOM FOR SERENDIPITY.</span>
+          </article>
+        </div>
+      </section>
+      <section class="contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="contact-top">
+          <div class="section-label">
+            <span class="line-disc cream">04</span><span class="mono">THE NEXT CONNECTION</span>
+          </div>
+          <span class="mono contact-time" id="nyc-time">NEW YORK · EASTERN TIME</span>
+        </div>
+        <div class="contact-body">
+          <h2 id="contact-title">Our paths<br />should cross<span>↗</span></h2>
+          <div class="contact-right">
+            <p>
+              Building something interesting?<br />Have a good map?<br />Just want to say hello?
+            </p>
+            <a class="email-link" href="mailto:abhi.vellore@gmail.com"
+              >abhi.vellore@gmail.com <span aria-hidden="true">↗</span></a
+            ><button id="copy-email" class="copy-email" type="button">
+              Copy email address <span aria-hidden="true">⧉</span></button
+            ><span class="copy-status" id="copy-status" role="status"></span>
+            <div class="contact-socials">
+              <a
+                href="https://www.linkedin.com/in/abhi-vellore/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >LinkedIn ↗</a
+              ><a href="https://github.com/Abhi-Vellore" target="_blank" rel="noopener noreferrer"
+                >GitHub ↗</a
+              >
+            </div>
+          </div>
+        </div>
+        <footer>
+          <a href="#home">© <span id="year">2026</span> Abhi Vellore</a
+          ><span class="mono">BUILT WITH A NEW JERSEY STATE OF MIND.</span
+          ><a class="back-top" href="#home">Back to the start ↑</a>
+        </footer>
+      </section>
+    </main>
+    <noscript
+      ><p class="noscript-note">
+        All stops are open. Enable JavaScript for the interactive route map and copy-email button.
+      </p></noscript
+    >
+  </body>
 </html>

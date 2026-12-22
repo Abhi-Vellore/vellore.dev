@@ -15,9 +15,9 @@ test('the public entry point and all local stylesheet, script, image, and font a
   assert.match(home.headers.get('content-type'), /text\/html/);
   const html = await home.text();
   assert.match(html, /Abhi Vellore/);
-  const paths = [...html.matchAll(/(?:href|src)="(\/[^"#]+)"/g)].map(match => match[1]);
+  const paths = [...html.matchAll(/(?:href|src)="(\/[^"#]+)"/g)].map((match) => match[1]);
   const css = await (await fetch(`${origin}/styles.css`)).text();
-  paths.push(...[...css.matchAll(/url\('(\/[^']+)'\)/g)].map(match => match[1]));
+  paths.push(...[...css.matchAll(/url\('(\/[^']+)'\)/g)].map((match) => match[1]));
   for (const path of new Set(paths)) {
     const response = await fetch(origin + path);
     assert.equal(response.status, 200, path);
