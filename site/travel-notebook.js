@@ -55,6 +55,10 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
   }
   function renderList(notify = true) {
     const filtered = filterStops(travelStops, search.value, country.value);
+    const focused = list.contains(document.activeElement)
+      ? document.activeElement.dataset.place
+      : null;
+    const scrollTop = list.scrollTop;
     list.replaceChildren();
     for (const place of filtered) {
       const button = document.createElement('button');
@@ -73,6 +77,9 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
       button.addEventListener('click', () => onSelect(place.id));
       list.append(button);
     }
+    list.scrollTop = scrollTop;
+    if (focused)
+      list.querySelector(`[data-place="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
     count.textContent = `${filtered.length} of ${travelStops.length} places`;
     document.querySelector('#no-results').hidden = filtered.length > 0;
     if (notify) onFilter(filtered);
