@@ -316,11 +316,11 @@ p {
 }
 .map-postcard {
   position: absolute;
-  top: 20px;
+  top: 16px;
   left: 44px;
   background: #faf8eeda;
   border: 1px solid #bdc5ae;
-  padding: 23px 26px;
+  padding: 16px 26px;
   width: 322px;
   box-shadow: 4px 5px 0 #71806815;
   backdrop-filter: blur(8px);
