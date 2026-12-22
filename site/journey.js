@@ -78,6 +78,12 @@ if (atlas) {
         const fact = button.querySelector('.pin-fact');
         if (fact && stage.dataset.detail === 'close') {
           fact.style.translate = 'none';
+          fact.style.top = '62px';
+          fact.style.bottom = 'auto';
+          if (fact.getBoundingClientRect().bottom > rect.bottom - 12) {
+            fact.style.top = 'auto';
+            fact.style.bottom = '62px';
+          }
           const box = fact.getBoundingClientRect();
           fact.style.translate = `${box.left < rect.left + 8 ? rect.left + 8 - box.left : Math.min(0, rect.right - 8 - box.right)}px 0`;
         }
