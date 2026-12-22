@@ -111,6 +111,13 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
   }
   function persist(changes) {
     drafts = { ...drafts, ...changes };
+    // After any storage failure, keep this tab's recovery copy authoritative.
+    // Saving a different note must not let later refreshes erase unsaved imports.
+    if (!storageAvailable) {
+      status.textContent =
+        'Recovery mode: notes are held in this tab. Export before leaving, then reload to resume browser saves.';
+      return false;
+    }
     let failure;
     try {
       // Only write the edited destinations. Independent tabs cannot replace
