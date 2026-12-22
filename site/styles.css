@@ -38,7 +38,7 @@
   box-sizing: border-box;
 }
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: 100px;
 }
 body {
@@ -86,7 +86,7 @@ p {
 }
 .mono {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 1px;
   line-height: 1.5;
@@ -200,7 +200,7 @@ p {
 }
 .eyebrow {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 1.2px;
   font-weight: 700;
   display: flex;
@@ -293,11 +293,11 @@ h1 {
   border: 1px solid var(--text);
   border-radius: 30px;
   padding: 5px 10px;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
 }
 .hero-bottom .mono {
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.8px;
 }
 .map-area {
@@ -311,7 +311,7 @@ h1 {
 .map-header {
   display: flex;
   justify-content: space-between;
-  font-size: 8px;
+  font-size: 11px;
 }
 .map-header > span:last-child {
   font-size: 13px;
@@ -349,7 +349,7 @@ h1 {
 .water-label {
   fill: var(--green);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 4px;
 }
 .road {
@@ -388,13 +388,13 @@ h1 {
 .state-label {
   fill: var(--muted);
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 2px;
 }
 .small-map-label {
   fill: var(--muted);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 1px;
 }
 .annotation-line {
@@ -402,7 +402,7 @@ h1 {
   stroke-width: 1;
 }
 .diagonal-label {
-  font-size: 8px;
+  font-size: 11px;
   fill: var(--red-ink);
 }
 .map-sign {
@@ -411,7 +411,7 @@ h1 {
 .sign-small {
   fill: var(--bg);
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 2px;
 }
 .sign-number {
@@ -477,13 +477,13 @@ h1 {
 .station-meta {
   display: block;
   font-family: var(--mono);
-  font-size: 7px;
+  font-size: 11px;
   font-weight: 400;
   letter-spacing: 1.1px;
   margin-top: 5px;
 }
 .station.princeton {
-  left: 13.83%;
+  left: 7%;
   top: 83.79%;
 }
 .princeton .station-label {
@@ -515,8 +515,8 @@ h1 {
 }
 .newark .station-label {
   position: absolute;
-  left: 41px;
-  top: 11px;
+  right: 40px;
+  top: 8px;
 }
 .station.secaucus {
   left: 70.67%;
@@ -551,7 +551,7 @@ h1 {
   display: grid;
   place-items: center;
   font-family: Arial, sans-serif;
-  font-size: 8px;
+  font-size: 11px;
   font-weight: 700;
   font-style: normal;
   width: 15px;
@@ -562,7 +562,7 @@ h1 {
   text-shadow: none;
 }
 .subway-bullets i:nth-child(n + 4) {
-  background: var(--red);
+  background: var(--red-ink);
 }
 .transfer-badge {
   display: inline-block;
@@ -570,7 +570,7 @@ h1 {
   border: 1px solid var(--blue);
   border-radius: 3px;
   color: var(--blue);
-  font-size: 8px;
+  font-size: 11px;
   font-family: var(--mono);
   padding: 2px 3px;
   vertical-align: middle;
@@ -594,7 +594,7 @@ h1 {
   font-size: 21px;
 }
 .station-info .mono {
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 1px;
 }
 .station-info #stop-title {
@@ -615,7 +615,7 @@ h1 {
   justify-content: space-between;
   padding: 14px 0 25px;
   gap: 8px;
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 0.6px;
 }
 .map-footer > span:first-child {
@@ -635,7 +635,7 @@ h1 {
   justify-content: space-between;
   padding: 16px 5.2%;
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 1px;
   line-height: 1.4;
 }
@@ -658,7 +658,7 @@ h1 {
   margin-bottom: 43px;
 }
 .section-label .mono {
-  font-size: 9px;
+  font-size: 11px;
 }
 .line-disc {
   width: 30px;
@@ -694,7 +694,7 @@ h2 {
 }
 .about-layout {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 80px;
 }
 .about-body > p {
@@ -721,7 +721,7 @@ h2 {
 }
 .personal-facts .mono {
   display: block;
-  font-size: 8px;
+  font-size: 11px;
   color: var(--muted);
   margin-bottom: 6px;
 }
@@ -784,7 +784,7 @@ h2 {
 }
 .career-date {
   color: var(--muted);
-  font-size: 8px;
+  font-size: 11px;
   display: flex;
   gap: 15px;
   align-items: center;
@@ -794,7 +794,7 @@ h2 {
   background: var(--text);
   color: var(--bg);
   padding: 1px 6px;
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 0.8px;
 }
 .career-stop h3 {
@@ -829,7 +829,7 @@ h2 {
 .research-top {
   display: flex;
   justify-content: space-between;
-  font-size: 8px;
+  font-size: 11px;
 }
 .research-top > span:last-child {
   font-size: 21px;
@@ -889,13 +889,13 @@ h2 {
 }
 .diagram-caption {
   color: var(--blue);
-  font-size: 8px;
+  font-size: 11px;
   margin-left: 23px;
   line-height: 1.7;
   letter-spacing: 0.4px;
 }
 .research-date {
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 0.5px;
   color: var(--muted);
 }
@@ -932,7 +932,7 @@ h2 {
   gap: 30px;
 }
 .github-note > .mono {
-  font-size: 8px;
+  font-size: 11px;
   white-space: nowrap;
 }
 .github-note p {
@@ -968,10 +968,10 @@ h2 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.5px;
 }
-.card-top > span:last-child {
+.card-top > span + span {
   font-size: 22px;
   line-height: 1;
 }
@@ -989,7 +989,7 @@ h2 {
   margin-bottom: 23px;
 }
 .card-foot {
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 0.6px;
   margin-top: auto;
 }
@@ -1004,8 +1004,8 @@ h2 {
 }
 .jughandle-art svg {
   width: 100%;
-  max-height: 100%;
-  overflow: visible;
+  height: 100%;
+  overflow: hidden;
 }
 .road-bed {
   stroke: #d3d5c8;
@@ -1035,7 +1035,7 @@ h2 {
 }
 .road-art-label {
   font-family: var(--mono);
-  font-size: 8px;
+  font-size: 11px;
   fill: var(--muted);
   letter-spacing: 0.6px;
 }
@@ -1133,9 +1133,9 @@ h2 {
 .starburst {
   position: absolute;
   right: 7px;
-  bottom: 20px;
+  top: 24px;
   color: var(--blue);
-  font-size: 96px;
+  font-size: 70px;
   line-height: 1;
 }
 .offmap-type {
@@ -1171,7 +1171,7 @@ h2 {
   margin-bottom: 0;
 }
 .contact-time {
-  font-size: 8px;
+  font-size: 11px;
   color: #c4c8b9;
 }
 .contact-body {
@@ -1222,7 +1222,7 @@ h2 {
   background: none;
   color: #c4c8b9;
   padding: 12px 0 0;
-  font-size: 10px;
+  font-size: 11px;
 }
 .copy-email span {
   margin-left: 6px;
@@ -1232,7 +1232,7 @@ h2 {
 }
 .copy-status {
   display: block;
-  font-size: 10px;
+  font-size: 11px;
   color: var(--yellow);
   max-width: 290px;
   min-height: 24px;
@@ -1255,12 +1255,12 @@ footer {
   align-items: center;
   border-top: 1px solid #505549;
   padding: 22px 0;
-  font-size: 10px;
+  font-size: 11px;
   color: #c4c8b9;
   gap: 20px;
 }
 footer .mono {
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 0.8px;
 }
 footer a:hover {
@@ -1304,7 +1304,7 @@ footer a:hover {
     font-size: 15px;
   }
   .station-meta {
-    font-size: 8px;
+    font-size: 11px;
   }
   .station-info {
     min-height: 125px;
@@ -1317,16 +1317,16 @@ footer a:hover {
     font-size: 12px;
   }
   .map-header {
-    font-size: 9px;
+    font-size: 11px;
   }
   .map-footer {
-    font-size: 8px;
+    font-size: 11px;
   }
   .hero-bottom {
     padding-top: 50px;
   }
   .eyebrow {
-    font-size: 10px;
+    font-size: 11px;
   }
 }
 @media (max-width: 1050px) {
@@ -1338,7 +1338,7 @@ footer a:hover {
     padding-top: 40px;
   }
   .eyebrow {
-    font-size: 7px;
+    font-size: 11px;
     letter-spacing: 0.7px;
   }
   h1 {
@@ -1356,7 +1356,7 @@ footer a:hover {
     padding-left: 18px;
   }
   .map-header {
-    font-size: 6px;
+    font-size: 11px;
   }
   .route-map {
     margin-top: 45px;
@@ -1365,7 +1365,7 @@ footer a:hover {
     font-size: 11px;
   }
   .station-meta {
-    font-size: 6px;
+    font-size: 11px;
     letter-spacing: 0.5px;
   }
   .station-dot {
@@ -1385,7 +1385,7 @@ footer a:hover {
     min-height: 130px;
   }
   .map-footer {
-    font-size: 5px;
+    font-size: 11px;
   }
   .subway-bullets {
     gap: 2px;
@@ -1393,10 +1393,10 @@ footer a:hover {
   .subway-bullets i {
     width: 12px;
     height: 12px;
-    font-size: 7px;
+    font-size: 11px;
   }
   .hero-bottom .mono {
-    font-size: 6px;
+    font-size: 11px;
   }
   .hero-bottom {
     gap: 9px;
@@ -1416,7 +1416,7 @@ footer a:hover {
     gap: 45px;
   }
   .diagram-caption {
-    font-size: 6px;
+    font-size: 11px;
     margin-left: 12px;
   }
   .research-node {
@@ -1445,13 +1445,13 @@ footer a:hover {
     gap: 20px;
   }
   .github-note p {
-    font-size: 10px;
+    font-size: 11px;
   }
   .github-note .text-link {
-    font-size: 10px;
+    font-size: 11px;
   }
   .card-top {
-    font-size: 6px;
+    font-size: 11px;
   }
   .detour-card {
     padding-left: 18px;
@@ -1501,7 +1501,7 @@ footer a:hover {
     font-size: 25px;
   }
   .brand-sub {
-    font-size: 9px;
+    font-size: 11px;
   }
   .site-header nav {
     gap: 20px;
@@ -1518,7 +1518,7 @@ footer a:hover {
     margin-left: 10px;
   }
   .hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 0 6%;
     overflow: hidden;
   }
@@ -1526,7 +1526,7 @@ footer a:hover {
     padding-top: 35px;
   }
   .eyebrow {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 0.8px;
   }
   h1 {
@@ -1551,7 +1551,7 @@ footer a:hover {
     gap: 12px;
   }
   .hero-bottom .mono {
-    font-size: 7px;
+    font-size: 11px;
   }
   .map-area {
     border-left: 0;
@@ -1560,7 +1560,7 @@ footer a:hover {
     padding: 23px 0 0;
   }
   .map-header {
-    font-size: 8px;
+    font-size: 11px;
   }
   .route-map {
     width: 100%;
@@ -1571,7 +1571,7 @@ footer a:hover {
     font-size: clamp(11px, 2.3vw, 15px);
   }
   .station-meta {
-    font-size: 7px;
+    font-size: 11px;
   }
   .station.nyc .station-label {
     top: 2px;
@@ -1583,7 +1583,7 @@ footer a:hover {
   .subway-bullets i {
     width: 14px;
     height: 14px;
-    font-size: 8px;
+    font-size: 11px;
   }
   .station-info {
     min-height: 115px;
@@ -1597,15 +1597,15 @@ footer a:hover {
     font-size: 20px;
   }
   .station-info .mono {
-    font-size: 8px;
+    font-size: 11px;
   }
   .map-footer {
-    font-size: 6px;
+    font-size: 11px;
     padding-bottom: 25px;
   }
   .service-strip {
     padding: 15px 6%;
-    font-size: 7px;
+    font-size: 11px;
     gap: 15px;
   }
   .service-strip > span:nth-child(2) {
@@ -1621,7 +1621,7 @@ footer a:hover {
     margin-bottom: 30px;
   }
   .section-label .mono {
-    font-size: 8px;
+    font-size: 11px;
   }
   .line-disc {
     width: 28px;
@@ -1634,7 +1634,7 @@ footer a:hover {
     line-height: 1.12;
   }
   .about-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 30px;
   }
   .about-body > .large-copy {
@@ -1657,7 +1657,7 @@ footer a:hover {
     font-size: 12px;
   }
   .work-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 30px;
   }
   .career-stop {
@@ -1670,7 +1670,7 @@ footer a:hover {
     font-size: 26px;
   }
   .career-date {
-    font-size: 8px;
+    font-size: 11px;
   }
   .research-card {
     padding: 25px;
@@ -1692,17 +1692,17 @@ footer a:hover {
     gap: 9px;
   }
   .diagram-caption {
-    font-size: 8px;
+    font-size: 11px;
     margin-left: 20px;
   }
   .research-card h3 {
     font-size: 30px;
   }
   .research-top {
-    font-size: 8px;
+    font-size: 11px;
   }
   .research-date {
-    font-size: 7px;
+    font-size: 11px;
   }
   .github-note {
     display: block;
@@ -1722,7 +1722,7 @@ footer a:hover {
     margin-top: 19px;
   }
   .detour-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     border-bottom: 0;
   }
   .detour-card,
@@ -1735,7 +1735,7 @@ footer a:hover {
     border-top: 1px solid var(--border);
   }
   .card-top {
-    font-size: 8px;
+    font-size: 11px;
   }
   .detour-card h3 {
     font-size: 27px;
@@ -1746,7 +1746,7 @@ footer a:hover {
     margin-bottom: 19px;
   }
   .card-foot {
-    font-size: 8px;
+    font-size: 11px;
   }
   .jughandle-art,
   .subway-art,
@@ -1783,20 +1783,20 @@ footer a:hover {
     height: 76px;
   }
   .starburst {
-    font-size: 110px;
+    font-size: 80px;
   }
   .contact-section {
     padding: 30px 6% 0;
   }
   .contact-time {
-    font-size: 6px;
+    font-size: 11px;
     letter-spacing: 0;
   }
   .contact-top .section-label {
     gap: 9px;
   }
   .contact-top .mono {
-    font-size: 7px;
+    font-size: 11px;
   }
   .contact-body {
     display: block;
@@ -1835,13 +1835,13 @@ footer a:hover {
   footer {
     flex-wrap: wrap;
     gap: 16px;
-    font-size: 9px;
+    font-size: 11px;
     padding: 21px 0;
   }
   footer > .mono {
     order: 3;
     width: 100%;
-    font-size: 7px;
+    font-size: 11px;
   }
   footer .back-top {
     margin-left: auto;
@@ -1889,7 +1889,227 @@ footer a:hover {
     animation: none !important;
     transition: none !important;
   }
-  .car {
+}
+
+/* Wayfinding stays legible and operable without relying on animation. */
+.brand,
+.site-header nav a,
+.text-link,
+.copy-email,
+.contact-socials a,
+footer a {
+  min-height: 44px;
+  min-width: 44px;
+}
+.site-header nav a,
+.contact-socials a,
+footer a {
+  display: inline-flex;
+  align-items: center;
+}
+.site-header .nav-contact[aria-current] {
+  background: var(--text);
+  color: var(--bg);
+}
+.map-header,
+.map-footer,
+.hero-bottom {
+  flex-wrap: wrap;
+}
+.map-footer {
+  letter-spacing: 0;
+}
+.state-label,
+.water-label,
+.small-map-label,
+.sign-small {
+  font-size: 16px;
+  letter-spacing: 0.6px;
+}
+.water-label {
+  fill: var(--green);
+}
+.station.selected .station-dot {
+  background: var(--red-ink);
+  border-color: var(--red-ink);
+  box-shadow:
+    0 0 0 4px var(--bg),
+    0 0 0 6px var(--red-ink);
+}
+.station.selected .station-label {
+  color: var(--red-ink);
+  font-weight: 700;
+}
+.subway-bullets i {
+  width: 18px;
+  height: 18px;
+  font-size: 11px;
+}
+.station-info #stop-description {
+  font-size: 12px;
+}
+.station-info {
+  padding-bottom: 0;
+}
+.station-link {
+  font-size: 12px;
+  color: var(--red-ink);
+}
+.work-layout {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.research-card,
+.timeline {
+  min-width: 0;
+}
+.jughandle-art {
+  margin: 14px 0;
+}
+.route-direction {
+  fill: var(--red-ink);
+  stroke: var(--bg);
+  stroke-width: 1px;
+}
+.road-art-label {
+  font-size: 14px;
+}
+.route-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin-bottom: 10px;
+}
+.route-controls .mono {
+  letter-spacing: 0;
+}
+.route-controls button {
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-size: 11px;
+  background: var(--bg);
+}
+.route-controls button:hover {
+  border-color: var(--text);
+}
+.route-controls button[hidden] {
+  display: none;
+}
+.car {
+  visibility: hidden;
+}
+.motion-started .car {
+  visibility: visible;
+}
+.offmap-type {
+  font-size: clamp(34px, 4vw, 50px);
+}
+.offmap-type > span {
+  font-size: 0.85em;
+}
+@media (min-width: 1100px) and (max-height: 800px) {
+  .site-header {
+    height: 76px;
+  }
+  .hero {
+    min-height: 0;
+  }
+  .hero-copy {
+    padding-top: 24px;
+    padding-bottom: 16px;
+  }
+  h1 {
+    font-size: clamp(90px, 7.9vw, 115px);
+    margin-top: 24px;
+    margin-bottom: 18px;
+  }
+  .hero-subtitle {
+    font-size: 28px;
+  }
+  .hero-description {
+    font-size: 13px;
+    margin-top: 16px;
+  }
+  .hero-link {
+    margin-top: 18px;
+  }
+  .hero-bottom {
+    padding-top: 14px;
+  }
+  .map-area {
+    padding-top: 14px;
+  }
+  .route-map {
+    width: min(100%, calc((100svh - 320px) * 600 / 580));
+    margin: 8px auto 0;
+  }
+  .station-info {
+    margin-top: 0;
+    min-height: 0;
+    padding-top: 10px;
+  }
+  .station-info #stop-title {
+    font-size: 18px;
+  }
+  .map-footer {
+    padding-top: 8px;
+    padding-bottom: 14px;
+  }
+}
+@media (max-width: 1050px) {
+  /* Nonessential labels are omitted instead of becoming 5px SVG text. */
+  .state-label,
+  .water-label,
+  .small-map-label,
+  .sign-small,
+  .annotation-line {
     display: none;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .detour-card p {
+    font-size: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .hero,
+  .work-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .site-header nav {
+    gap: 8px;
+  }
+  .site-header nav a {
+    justify-content: center;
+  }
+  .site-header nav a:not(.nav-contact) {
+    display: inline-flex;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  .offmap-type {
+    font-size: 60px;
+  }
+  .contact-top {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+}
+@media (max-width: 400px) {
+  .princeton .station-meta {
+    display: none;
+  }
+  .research-diagram {
+    flex-wrap: wrap;
+    align-content: center;
+    height: 180px;
+  }
+  .diagram-caption {
+    flex-basis: 100%;
+    margin: 10px 0 0;
   }
 }

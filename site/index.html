@@ -14,7 +14,9 @@
       content="Engineer by training. Curious by default. A personal route through work, research, and a few worthwhile detours."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/social-card.png" />
+    <meta property="og:url" content="https://vellore.dev/" />
+    <meta property="og:image" content="https://vellore.dev/social-card.png" />
+    <link rel="canonical" href="https://vellore.dev/" />
     <meta
       property="og:image:alt"
       content="Abhi Vellore. Good things happen at the intersections. A red route connects New Jersey and New York."
@@ -31,9 +33,9 @@
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <a class="brand" href="#home" aria-label="Abhi Vellore, home"
-        ><span class="brand-mark">av</span
+    <header class="site-header" id="home">
+      <a class="brand" href="#home"
+        ><span class="brand-mark" aria-hidden="true">av</span
         ><span>Abhi Vellore<span class="brand-sub">A personal route.</span></span></a
       >
       <nav aria-label="Main navigation">
@@ -42,7 +44,7 @@
       </nav>
     </header>
     <main id="main">
-      <section class="hero" id="home" aria-labelledby="hero-title">
+      <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <div class="eyebrow">
             <span class="status-dot"></span> NEW JERSEY ROOTS. NEW YORK CONNECTIONS.
@@ -52,17 +54,17 @@
             Good things happen<br />at the <span class="underlined">intersections.</span>
           </p>
           <p class="hero-description">
-            Engineer by training. Builder by instinct.<br />Currently in Applied Operations at
+            Princeton ECE ’25. New Jerseyan in New York.<br />Currently in Applied Operations at
             <a href="https://www.crosby.ai/" target="_blank" rel="noopener noreferrer"
               >Crosby <span aria-hidden="true">↗</span></a
-            >.<br />Always taking the scenic route.
+            >.
           </p>
           <a class="text-link hero-link" href="#about"
             ><span class="round-arrow" aria-hidden="true">↓</span> A little more about me</a
           >
           <div class="hero-bottom">
             <span class="route-pill">NJ ↔ NY</span
-            ><span class="mono">LOCAL SERVICE · ALL STOPS WELCOME</span>
+            ><span class="mono">A PERSONAL ROUTE, NOT A TRAIN SCHEDULE</span>
           </div>
         </div>
         <div class="map-area">
@@ -71,6 +73,7 @@
           </div>
           <div
             class="route-map"
+            role="group"
             aria-label="Interactive schematic of the Princeton to New York corridor"
           >
             <svg
@@ -95,35 +98,27 @@
                 class="river-bank"
                 d="M499-30c-62 130 19 142-38 236s-7 135-60 215-24 109-50 178"
               />
-              <text class="water-label" transform="translate(456 287) rotate(-68)">
+              <text class="water-label" transform="translate(524 330) rotate(-68)">
                 HUDSON RIVER
               </text>
               <path class="road" d="M-15 338h164q30 0 51-21L376 141q22-22 53-22h190" />
               <path class="road-secondary" d="M-20 358h177q30 0 51-21l177-176q22-22 53-22h180" />
               <path class="local-route" d="M322 284h78q25 0 25 25v83" />
-              <text x="438" y="388" class="small-map-label">TO WORLD</text>
+              <text x="438" y="370" class="small-map-label">PATH TO</text>
+              <text x="438" y="388" class="small-map-label">WORLD</text>
               <text x="438" y="402" class="small-map-label">TRADE CENTER</text>
               <path
                 class="main-route route-shadow"
-                d="M83 486h79q27 0 46-19l92-92q22-22 22-52v-16q0-25 18-43l40-40q18-18 42-18h13q25 0 43-18l17-17V80"
+                d="M42 486h120q27 0 46-19l92-92q22-22 22-52v-16q0-25 18-43l40-40q18-18 42-18h13q25 0 43-18l17-17V80"
               />
               <path
                 class="main-route"
-                d="M83 486h79q27 0 46-19l92-92q22-22 22-52v-16q0-25 18-43l40-40q18-18 42-18h13q25 0 43-18l17-17V80"
+                d="M42 486h120q27 0 46-19l92-92q22-22 22-52v-16q0-25 18-43l40-40q18-18 42-18h13q25 0 43-18l17-17V80"
               />
-              <path class="branch-route" d="M83 486h79" />
-              <text x="35" y="414" class="state-label">NEW JERSEY</text>
+              <path class="branch-route" d="M42 486h120" />
+              <text x="30" y="270" class="state-label">NEW JERSEY</text>
               <text x="474" y="39" class="state-label">NEW YORK</text>
               <text x="29" y="545" class="small-map-label">THE DINKY</text>
-              <path d="M93 538h55" class="annotation-line" />
-              <text
-                x="220"
-                y="442"
-                class="small-map-label diagonal-label"
-                transform="rotate(-45 220 442)"
-              >
-                NORTHEAST CORRIDOR
-              </text>
               <rect x="410" y="449" width="107" height="65" rx="2" class="map-sign" />
               <text x="423" y="466" class="sign-small">NORTH</text>
               <text x="424" y="495" class="sign-number">95</text>
@@ -201,11 +196,14 @@
               <p id="stop-description">
                 Working at the intersection of technology and operations at Crosby.
               </p>
+              <a class="text-link station-link" id="stop-link" href="#work"
+                >Explore my work <span aria-hidden="true">↓</span></a
+              >
             </div>
           </div>
           <div class="map-footer mono">
             <span><span class="legend-line"></span> SELECT A STOP TO EXPLORE</span
-            ><span>SCHEMATIC, NOT TO SCALE</span>
+            ><span>SELECTED STOPS · NOT TO SCALE</span>
           </div>
         </div>
       </section>
@@ -222,24 +220,24 @@
           <h2 id="about-title">A little context.<br />A lot of curiosity.</h2>
           <div class="about-body">
             <p class="large-copy">
-              I’m Abhi, a New Jerseyan in New York, drawn to how things connect — from people and
-              ideas to the train lines that bring them together.
+              I’m Abhi Vellore, a Princeton electrical and computer engineering graduate working in
+              Applied Operations at Crosby in New York.
             </p>
             <p>
-              I studied Electrical and Computer Engineering at Princeton. These days, I work in
-              Applied Operations at Crosby, bringing an engineering mindset to the real-world work
-              of building a company.
+              My work has taken me through AI data workflows, investing, and robotics. At Princeton,
+              I researched uncertainty in language models with Professor Niraj K. Jha.
             </p>
             <p>
-              My route has taken me through AI, investing, and robotics. The common thread?
-              Understanding a system, getting into the details, and finding a better way through.
+              Away from work, I’m interested in another kind of system: the trains, roads, and maps
+              connecting New Jersey and New York.
             </p>
             <div class="personal-facts">
               <div><span class="mono">ORIGIN</span><strong>West Windsor, NJ</strong></div>
               <div><span class="mono">EDUCATION</span><strong>Princeton ECE ’25</strong></div>
               <div><span class="mono">CURRENT BASE</span><strong>New York, NY</strong></div>
               <div>
-                <span class="mono">PERENNIAL INTEREST</span><strong>How it all connects</strong>
+                <span class="mono">PERENNIAL INTEREST</span
+                ><strong>Transit maps & wayfinding</strong>
               </div>
             </div>
           </div>
@@ -311,8 +309,8 @@
             <h3>What if a model knew<br />what it didn’t know?</h3>
             <p>Uncertainty-Aware Transformers: Conformal Prediction for Language Models.</p>
             <span class="research-description"
-              >Exploring more trustworthy language models through uncertainty quantification.</span
-            ><span class="text-link">Read the paper <span aria-hidden="true">↗</span></span></a
+              >An arXiv preprint on language-model uncertainty, coauthored with Niraj K. Jha.</span
+            ><span class="text-link">Read the preprint <span aria-hidden="true">↗</span></span></a
           >
         </div>
         <div class="github-note">
@@ -341,7 +339,7 @@
               <span>01 / A VERY JERSEY THING</span><span aria-hidden="true">↱</span>
             </div>
             <div class="jughandle-art">
-              <svg viewBox="0 0 340 235" aria-hidden="true">
+              <svg id="jughandle-svg" viewBox="0 0 340 235" aria-hidden="true">
                 <path class="road-bed" d="M-20 90H360M159-20V255" />
                 <path class="road-center" d="M-20 90H360M159-20V255" />
                 <path
@@ -354,14 +352,32 @@
                 />
                 <circle class="car" r="7">
                   <animateMotion
+                    id="jughandle-motion"
+                    begin="indefinite"
                     dur="4s"
                     repeatCount="indefinite"
                     path="M-20 90H92C122 90 95 163 55 163S11 211 62 211H120Q159 211 159 171V-20"
                   />
                 </circle>
-                <text x="197" y="170" class="road-art-label">ALL TURNS</text>
-                <text x="197" y="188" class="road-art-label">FROM RIGHT LANE ↗</text>
+                <path
+                  class="route-direction"
+                  d="m100 110 10 2-8 10zM74 206l11 5-11 5zm79-141 6-11 6 11z"
+                />
+                <text x="197" y="170" class="road-art-label">EXIT RIGHT</text>
+                <text x="197" y="190" class="road-art-label">TO TURN LEFT</text>
               </svg>
+            </div>
+            <div class="route-controls">
+              <span class="mono">EXIT RIGHT → LOOP → CROSS</span>
+              <button
+                id="toggle-motion"
+                type="button"
+                aria-controls="jughandle-svg"
+                aria-pressed="false"
+                hidden
+              >
+                Pause motion
+              </button>
             </div>
             <h3>Right to go left.</h3>
             <p>
@@ -372,7 +388,7 @@
           </article>
           <article class="detour-card subway-card">
             <div class="card-top mono">
-              <span>02 / A SYSTEM TO GET LOST IN</span><span aria-hidden="true">↗</span>
+              <span>02 / A SYSTEM TO GET LOST IN</span>
             </div>
             <div class="subway-art" aria-hidden="true">
               <div class="subway-sign">
