@@ -105,3 +105,31 @@ export function validateNotes(value, stopIds) {
   }
   return result;
 }
+
+export function writeDrafts(storage, key, changes) {
+  const previous = [];
+  try {
+    for (const [id, note] of Object.entries(changes)) {
+      const name = `${key}:${id}`;
+      const value = storage.getItem(name);
+      storage.setItem(name, JSON.stringify(note));
+      previous.push([name, value]);
+    }
+  } catch {
+    let restored = true;
+    // Reverse successful writes back through states that already fit in storage.
+    for (const [name, value] of previous.reverse()) {
+      try {
+        if (value === null) storage.removeItem(name);
+        else storage.setItem(name, value);
+      } catch {
+        restored = false;
+      }
+    }
+    throw new Error(
+      restored
+        ? 'Could not save browser drafts. Earlier changes were restored. Export your notes before leaving.'
+        : 'Could not save or fully restore browser drafts. Some changes may be saved. Export your notes before leaving.',
+    );
+  }
+}

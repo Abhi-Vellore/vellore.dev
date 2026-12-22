@@ -2,7 +2,47 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { travelStops } from '../site/travel-data.js';
 import { places } from '../site/journey-data.js';
-import { clusterStops, filterStops, fitStops, validateNotes } from '../site/travel-utils.js';
+import {
+  clusterStops,
+  filterStops,
+  fitStops,
+  validateNotes,
+  writeDrafts,
+} from '../site/travel-utils.js';
+
+test('a failed multi-destination import restores every earlier saved draft', () => {
+  for (const existing of [false, true]) {
+    const data = new Map(
+      existing
+        ? [
+            ['draft:chicago', 'old Chicago'],
+            ['draft:cancun', 'old Cancun'],
+          ]
+        : [],
+    );
+    const before = new Map(data);
+    let writes = 0;
+    const storage = {
+      getItem: (key) => data.get(key) ?? null,
+      setItem(key, value) {
+        if (++writes === 2) throw new Error('Storage full');
+        data.set(key, value);
+      },
+      removeItem: (key) => data.delete(key),
+    };
+    assert.throws(() =>
+      writeDrafts(storage, 'draft', {
+        chicago: { body: 'new Chicago' },
+        cancun: { body: 'new Cancun' },
+      }),
+    );
+    assert.deepEqual(
+      data,
+      before,
+      'Reload must show the complete original notebook, not a partial import',
+    );
+  }
+});
 
 test('the complete place index includes owner-named stops without mixing travel into the homepage', () => {
   assert.equal(travelStops.length, 140);

@@ -1,5 +1,5 @@
 import { travelStops, travelCountries } from './travel-data.js';
-import { filterStops, validateNotes } from './travel-utils.js';
+import { filterStops, validateNotes, writeDrafts } from './travel-utils.js';
 
 const storageKey = 'vellore-travel-notes-v1';
 const ids = travelStops.map((p) => p.id);
@@ -111,19 +111,18 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
   }
   function persist(changes) {
     drafts = { ...drafts, ...changes };
+    let failure;
     try {
       // Only write the edited destinations. Independent tabs cannot replace
       // each other's unrelated notes with their own stale notebook snapshot.
-      for (const [id, note] of Object.entries(changes)) {
-        localStorage.setItem(`${storageKey}:${id}`, JSON.stringify(note));
-      }
+      writeDrafts(localStorage, storageKey, changes);
       storageAvailable = true;
-    } catch {
+    } catch (error) {
       storageAvailable = false;
+      failure = error.message;
     }
-    status.textContent = storageAvailable
-      ? 'Draft saved in this browser. Not published.'
-      : 'Could not save in this browser. Export your notes before leaving.';
+    status.textContent = storageAvailable ? 'Draft saved in this browser. Not published.' : failure;
+    return storageAvailable;
   }
   form.addEventListener('submit', (event) => event.preventDefault());
   form.addEventListener('input', () => {
@@ -170,11 +169,12 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
         status.textContent = 'Import canceled. Existing drafts are unchanged.';
         return;
       }
-      persist(imported);
+      const saved = persist(imported);
+      const saveStatus = status.textContent;
       renderNote();
-      status.textContent = storageAvailable
+      status.textContent = saved
         ? 'Notes imported as browser drafts. Nothing has been published.'
-        : 'Notes imported in memory only. Export them before leaving; browser storage is unavailable.';
+        : `Imported notes remain in memory. ${saveStatus}`;
     } catch (error) {
       status.textContent = error.message;
     }
