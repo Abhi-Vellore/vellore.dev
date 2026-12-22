@@ -42,6 +42,10 @@ test('the separate travel page and nested map modules ship with the correct cont
   for (const [path, type] of [
     ['/journey.js', /javascript/],
     ['/journey-data.js', /javascript/],
+    ['/travel-data.js', /javascript/],
+    ['/travel-notebook.js', /javascript/],
+    ['/travel-utils.js', /javascript/],
+    ['/travel-stories.json', /application\/json/],
     ['/journey.css', /text\/css/],
     ['/world-land.svg', /image\/svg\+xml/],
   ]) {

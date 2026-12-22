@@ -1,0 +1,80 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { travelStops } from '../site/travel-data.js';
+import { places } from '../site/journey-data.js';
+import { clusterStops, filterStops, fitStops, validateNotes } from '../site/travel-utils.js';
+
+test('the complete place index includes owner-named stops without mixing travel into the homepage', () => {
+  assert.equal(travelStops.length, 140);
+  assert.equal(new Set(travelStops.map((p) => p.id)).size, travelStops.length);
+  for (const name of ['Chicago', 'Shenandoah', 'Cancún']) {
+    assert.ok(
+      travelStops.some((p) => p.label === name),
+      name,
+    );
+    assert.ok(!Object.values(places).some((p) => p.label === name), name);
+  }
+  for (const stop of travelStops) {
+    const [lng, lat] = stop.coordinates;
+    assert.ok(Number.isFinite(lng) && Math.abs(lng) <= 180, stop.label);
+    assert.ok(Number.isFinite(lat) && Math.abs(lat) <= 90, stop.label);
+  }
+  assert.equal(travelStops.find((p) => p.countryCode === 'DE').kind, 'transit');
+  assert.equal(
+    new Set(travelStops.filter((p) => p.kind !== 'transit').map((p) => p.countryCode)).size,
+    7,
+  );
+});
+
+test('search is accent-insensitive and combines with country filters', () => {
+  assert.equal(filterStops(travelStops, 'cancun')[0].label, 'Cancún');
+  assert.equal(filterStops(travelStops, 'CHICAGO')[0].id, 'chicago');
+  assert.equal(filterStops(travelStops, 'shenandoah', 'US')[0].id, 'shenandoah');
+  assert.equal(filterStops(travelStops, 'Chicago', 'JP').length, 0);
+  assert.equal(filterStops(travelStops, 'not-a-real-destination').length, 0);
+});
+
+test('clusters preserve every destination and separate as the camera zooms in', () => {
+  const coarse = clusterStops(travelStops, 0.7, 0.7);
+  const expanded = coarse.flatMap((p) => p.members || [p]);
+  assert.equal(expanded.length, travelStops.length);
+  assert.equal(new Set(expanded.map((p) => p.id)).size, travelStops.length);
+  assert.ok(coarse.length < travelStops.length);
+  const chicago = travelStops.find((p) => p.id === 'chicago');
+  const kyoto = travelStops.find((p) => p.id === 'kyoto');
+  assert.equal(clusterStops([chicago, kyoto], 10, 10).length, 2);
+});
+
+test('fitted cameras contain all filtered destinations, including Hawaii in the US view', () => {
+  for (const stops of [filterStops(travelStops, '', 'US'), [travelStops[0]], []]) {
+    const camera = fitStops(stops, 1.5);
+    assert.ok(camera.width > 0 && camera.height > 0);
+    assert.ok(camera.width >= 12, 'Keep useful regional context around selected places');
+    for (const stop of stops) {
+      const x = ((stop.coordinates[0] + 180) * 1000) / 360;
+      const y = ((90 - stop.coordinates[1]) * 500) / 180;
+      assert.ok(x >= camera.x && x <= camera.x + camera.width, stop.label);
+      assert.ok(y >= camera.y && y <= camera.y + camera.height, stop.label);
+    }
+  }
+});
+
+test('note imports accept known destinations and reject malformed or oversized content', () => {
+  const ids = travelStops.map((p) => p.id);
+  const note = {
+    title: 'A detour',
+    date: 'Summer',
+    body: '<script>plain text, never HTML</script>',
+  };
+  assert.deepEqual(validateNotes({ version: 1, notes: { chicago: note } }, ids), { chicago: note });
+  for (const invalid of [
+    null,
+    [],
+    { nowhere: note },
+    { chicago: { body: 123 } },
+    { chicago: { body: 'x'.repeat(20001) } },
+  ]) {
+    assert.throws(() => validateNotes(invalid, ids));
+  }
+  assert.deepEqual(validateNotes({}, ids), {});
+});

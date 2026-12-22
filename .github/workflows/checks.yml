@@ -18,5 +18,8 @@ jobs:
       - run: node --check site/app.js
       - run: node --check site/journey.js
       - run: node --check site/journey-data.js
+      - run: node --check site/travel-data.js
+      - run: node --check site/travel-notebook.js
+      - run: node --check site/travel-utils.js
       - run: npm run build
       - run: npm test

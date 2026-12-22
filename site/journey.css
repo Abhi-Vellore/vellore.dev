@@ -206,6 +206,360 @@
     linear-gradient(90deg, #cecec244 1px, transparent 1px);
   background-size: 40px 40px;
 }
+.pin-fact {
+  display: none;
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 200px;
+  padding: 8px 10px;
+  background: var(--text);
+  color: var(--bg);
+  font: 11px/1.5 var(--mono);
+  border-left: 3px solid var(--yellow);
+  text-align: left;
+}
+.atlas-stage[data-detail='close'] .map-pin[aria-pressed='true'] .pin-fact {
+  display: block;
+}
+.cluster-pin .pin-dot {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: var(--text);
+  color: var(--bg);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 1px var(--text);
+  font: 13px var(--mono);
+}
+.cluster-pin .pin-label {
+  bottom: 49px;
+}
+[data-atlas='travel'] .atlas-shell {
+  grid-template-columns: 290px minmax(0, 1fr);
+}
+[data-atlas='travel'] .atlas-canvas {
+  background-color: #e3eae2;
+}
+.travel-index > label {
+  color: #c4c8b9;
+  font-size: 11px;
+  margin: 4px 0 8px;
+}
+.travel-index input,
+.travel-index select {
+  border: 1px solid #72766a;
+  border-radius: 0;
+  padding: 10px;
+  min-height: 44px;
+  font: 13px var(--font);
+  min-width: 0;
+  width: 100%;
+  color: var(--bg);
+  background: var(--text);
+  flex: none;
+}
+.travel-index input::placeholder {
+  color: #c4c8b9;
+  opacity: 1;
+}
+.travel-index select {
+  margin-top: 8px;
+}
+.travel-index #filter-count {
+  color: #c4c8b9;
+  font-size: 11px;
+  margin: 16px 0 8px;
+}
+.travel-stop-list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  display: block;
+  scrollbar-width: thin;
+}
+[data-atlas='travel'] .travel-stop-list {
+  display: block;
+}
+.transit-pin .pin-dot {
+  border-style: dashed;
+}
+.travel-stop {
+  position: relative;
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #505549;
+  background: none;
+  color: var(--bg);
+  text-align: left;
+  padding: 12px 28px 12px 4px;
+  min-height: 60px;
+}
+.travel-stop strong {
+  display: block;
+  font: 500 14px/1.3 var(--display);
+}
+.travel-stop small {
+  display: block;
+  font: 11px/1.5 var(--mono);
+  color: #c4c8b9;
+  margin-top: 3px;
+}
+.travel-stop > span {
+  position: absolute;
+  right: 7px;
+  top: 18px;
+}
+.travel-stop[aria-current] {
+  border-left: 3px solid var(--yellow);
+  padding-left: 10px;
+  color: var(--yellow);
+}
+.travel-stop:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.index-notes-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 10px;
+  color: var(--yellow);
+  font-size: 12px;
+  flex: none;
+}
+#no-results {
+  padding: 20px 0;
+  font-size: 14px;
+}
+#clear-filters {
+  margin-top: 12px;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: var(--yellow);
+  border: 0;
+  color: var(--text);
+}
+.field-notes {
+  margin: 30px 5.2% 64px;
+  padding-top: 32px;
+  border-top: 2px solid var(--text);
+  scroll-margin-top: 24px;
+}
+.notes-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+.notes-heading-row .mono {
+  color: var(--muted);
+  font-size: 11px;
+}
+.notes-heading-row h2 {
+  font: 500 clamp(28px, 3.6vw, 48px) / 1.1 var(--display);
+  letter-spacing: -1.6px;
+  margin: 14px 0 0;
+}
+.notes-heading-row a {
+  flex: none;
+  font-size: 13px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.notes-intro {
+  margin: 20px 0 30px;
+  max-width: 700px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.notes-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  border-top: 1px solid var(--border);
+  padding-top: 32px;
+  gap: 40px;
+}
+.notes-location > .mono {
+  font-size: 11px;
+  color: var(--red-ink);
+}
+.notes-location h3 {
+  margin: 14px 0 12px;
+  font: 500 30px/1.1 var(--display);
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
+}
+.notes-location p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+#notes-empty h3,
+#story-title {
+  font: 500 24px/1.25 var(--display);
+  letter-spacing: -0.6px;
+  margin-bottom: 16px;
+}
+#notes-empty p,
+#story-body {
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 640px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#story-date {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+#travel-editor label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+#travel-editor label > span {
+  color: var(--muted);
+  font-weight: 400;
+}
+#travel-editor input,
+#travel-editor textarea {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: #faf9f4;
+  color: var(--text);
+  font: 16px/1.7 var(--font);
+  min-height: 46px;
+  padding: 12px;
+  margin-bottom: 24px;
+}
+#travel-editor textarea {
+  resize: vertical;
+}
+.notebook-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.notebook-actions button,
+.import-notes-label {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--text);
+  color: var(--bg);
+  border: 1px solid var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+.import-notes-label {
+  position: relative;
+  background: transparent;
+  color: var(--text);
+}
+.import-notes-label input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.import-notes-label:focus-within {
+  outline: 2px solid var(--red-ink);
+  outline-offset: 4px;
+}
+#draft-status {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 16px;
+}
+.map-credits {
+  font-size: 11px;
+}
+.map-selection {
+  position: absolute;
+  z-index: 3;
+  bottom: 56px;
+  left: 16px;
+  max-width: calc(100% - 96px);
+  padding: 12px 16px;
+  border-left: 3px solid var(--red-ink);
+  background: var(--bg);
+  box-shadow: 0 2px 8px #22251f12;
+}
+.map-selection[hidden] {
+  display: none;
+}
+.map-selection strong {
+  display: block;
+  font: 500 16px/1.3 var(--display);
+}
+.map-selection span {
+  display: block;
+  margin-top: 4px;
+  color: var(--red-ink);
+  font-size: 12px;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 1050px) {
+  [data-atlas='travel'] .atlas-shell {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+  .notes-heading-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+@media (max-width: 760px) {
+  [data-atlas='travel'] .atlas-stage {
+    height: 460px;
+  }
+  .travel-stop-list {
+    max-height: 290px;
+  }
+  .field-notes {
+    margin: 24px 6% 50px;
+  }
+  .notes-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .notes-heading-row h2 {
+    font-size: 34px;
+  }
+  .notes-location h3 {
+    font-size: 28px;
+  }
+  .pin-fact {
+    max-width: 150px;
+    font-size: 11px;
+  }
+}
 .atlas-canvas.dragging {
   cursor: grabbing;
 }

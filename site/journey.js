@@ -1,4 +1,7 @@
-import { places, chapters, travelStops, project } from './journey-data.js';
+import { places, chapters, project } from './journey-data.js';
+import { travelStops } from './travel-data.js';
+import { clusterStops, fitStops } from './travel-utils.js';
+import { initTravel } from './travel-notebook.js';
 
 const atlas = document.querySelector('[data-atlas]');
 if (atlas) {
@@ -15,12 +18,14 @@ if (atlas) {
   };
   let region = isTravel ? 'world' : 'corridor';
   let camera = { ...presets[region] };
-  let selected = isTravel ? travelStops[0]?.id : 'junction';
+  let selected = isTravel ? undefined : 'junction';
+  let filteredTravel = travelStops;
+  let travel;
   let lastCorridorPlace = 'junction';
   let cameraFrame;
   let pins = [];
   const stepContainer = document.querySelector('#journey-steps');
-  const stepIds = isTravel ? travelStops.map((place) => place.id) : chapters;
+  let stepIds = isTravel ? travelStops.map((place) => place.id) : chapters;
   const data = isTravel
     ? Object.fromEntries(travelStops.map((place) => [place.id, place]))
     : places;
@@ -37,7 +42,12 @@ if (atlas) {
     const matrix = svg.getScreenCTM();
     if (!matrix) return;
     const rect = canvas.getBoundingClientRect();
-    for (const { button, point } of pins) {
+    const occupied = [];
+    for (const { button, point } of [...pins].sort(
+      (a, b) =>
+        Number(b.button.getAttribute('aria-pressed') === 'true') -
+        Number(a.button.getAttribute('aria-pressed') === 'true'),
+    )) {
       const position = new DOMPoint(...point).matrixTransform(matrix);
       const left = position.x - rect.left;
       const top = position.y - rect.top;
@@ -46,6 +56,7 @@ if (atlas) {
       button.hidden = left < -22 || top < -22 || left > rect.width + 22 || top > rect.height + 22;
       if (!button.hidden) {
         const label = button.querySelector('.pin-label');
+        label.hidden = false;
         label.style.translate = 'none';
         const bounds = label.getBoundingClientRect();
         const shift =
@@ -53,11 +64,29 @@ if (atlas) {
             ? rect.left + 8 - bounds.left
             : Math.min(0, rect.right - 8 - bounds.right);
         label.style.translate = `${shift}px 0`;
+        if (isTravel) {
+          const box = label.getBoundingClientRect();
+          label.hidden = occupied.some(
+            (other) =>
+              box.left < other.right + 8 &&
+              box.right > other.left - 8 &&
+              box.top < other.bottom + 8 &&
+              box.bottom > other.top - 8,
+          );
+          if (!label.hidden) occupied.push(box);
+        }
+        const fact = button.querySelector('.pin-fact');
+        if (fact && stage.dataset.detail === 'close') {
+          fact.style.translate = 'none';
+          const box = fact.getBoundingClientRect();
+          fact.style.translate = `${box.left < rect.left + 8 ? rect.left + 8 - box.left : Math.min(0, rect.right - 8 - box.right)}px 0`;
+        }
       }
     }
   }
   function draw() {
     svg.setAttribute('viewBox', `${camera.x} ${camera.y} ${camera.width} ${camera.height}`);
+    stage.dataset.detail = camera.width < presets[region].width * 0.8 ? 'close' : 'overview';
     updatePins();
   }
   function moveCamera(next, animate = false) {
@@ -65,6 +94,7 @@ if (atlas) {
     if (!animate || reducedMotion.matches) {
       camera = next;
       draw();
+      if (isTravel) makePins();
       return;
     }
     const from = { ...camera };
@@ -76,20 +106,21 @@ if (atlas) {
         camera[key] = from[key] + (next[key] - from[key]) * eased;
       draw();
       if (t < 1) cameraFrame = requestAnimationFrame(frame);
+      else if (isTravel) makePins();
     }
     cameraFrame = requestAnimationFrame(frame);
   }
   function makePins() {
+    const focused = pinLayer.contains(document.activeElement)
+      ? document.activeElement.dataset.place
+      : null;
     pinLayer.replaceChildren();
     pins = [];
     let visiblePlaces;
-    if (isTravel)
-      visiblePlaces = Object.entries(data).map(([id, place]) => ({
-        id,
-        ...place,
-        point: project(place.coordinates),
-      }));
-    else if (region === 'corridor')
+    if (isTravel) {
+      const matrix = svg.getScreenCTM();
+      visiblePlaces = clusterStops(filteredTravel, matrix?.a || 1, matrix?.d || 1);
+    } else if (region === 'corridor')
       visiblePlaces = Object.entries(places)
         .filter(([, place]) => place.point)
         .map(([id, place]) => ({ id, ...place }));
@@ -109,22 +140,54 @@ if (atlas) {
       button.type = 'button';
       button.className = `map-pin pin-${place.labelPosition || 'above'}`;
       button.dataset.place = place.id;
-      button.setAttribute('aria-controls', place.cluster ? 'atlas-canvas' : 'place-details');
-      if (!place.cluster) button.setAttribute('aria-pressed', String(selected === place.id));
+      if (place.members) {
+        button.classList.add('cluster-pin');
+        button.setAttribute(
+          'aria-label',
+          `${place.label}: ${place.members.length} places. Zoom in to explore.`,
+        );
+      } else button.setAttribute('aria-label', place.label);
+      button.setAttribute(
+        'aria-controls',
+        place.cluster || place.members ? 'atlas-canvas' : 'place-details',
+      );
+      if (!place.cluster)
+        button.setAttribute(
+          'aria-pressed',
+          String(selected === place.id || !!place.members?.some((p) => p.id === selected)),
+        );
+      if (place.kind === 'transit') button.classList.add('transit-pin');
       const dot = document.createElement('span');
       dot.className = 'pin-dot';
       dot.setAttribute('aria-hidden', 'true');
+      if (place.members) dot.textContent = place.members.length;
       const label = document.createElement('span');
       label.className = 'pin-label';
       label.textContent = place.label;
       button.append(dot, label);
-      button.addEventListener('click', () =>
-        place.cluster ? selectPlace(lastCorridorPlace) : selectPlace(place.id),
-      );
+      if (!isTravel && place.note) {
+        const fact = document.createElement('span');
+        fact.className = 'pin-fact';
+        fact.textContent = place.note;
+        fact.setAttribute('aria-hidden', 'true');
+        button.append(fact);
+      }
+      button.addEventListener('click', () => {
+        if (place.members) {
+          const next = fitStops(place.members, canvas.clientWidth / canvas.clientHeight, 0.8);
+          if (next.width >= camera.width * 0.95) selectPlace(place.members[0].id, true);
+          else moveCamera(next, true);
+        } else if (place.cluster) selectPlace(lastCorridorPlace);
+        else selectPlace(place.id);
+      });
       pinLayer.append(button);
       pins.push({ button, point: place.point });
     }
     updatePins();
+    if (focused)
+      (pinLayer.querySelector(`[data-place="${CSS.escape(focused)}"]`) || stage).focus({
+        preventScroll: true,
+      });
   }
   function setView(nextRegion) {
     cancelAnimationFrame(cameraFrame);
@@ -144,14 +207,23 @@ if (atlas) {
       region === 'corridor'
         ? 'SELECTED STOPS · SCHEMATIC, NOT TO SCALE'
         : isTravel
-          ? 'A LITTLE FURTHER AFIELD'
+          ? 'ALL THE PLACES · CLUSTERS OPEN AS YOU ZOOM'
           : 'HOME, SCHOOL & WORK · TWO COASTS';
     if (changed) {
-      camera = { ...presets[region] };
+      camera =
+        isTravel && (region === 'us' || filteredTravel.length < travelStops.length)
+          ? fitStops(filteredTravel, canvas.clientWidth / canvas.clientHeight)
+          : { ...presets[region] };
       draw();
       if (!reducedMotion.matches)
         svg.animate([{ opacity: 0.3 }, { opacity: 1 }], { duration: 360 });
-    } else moveCamera({ ...presets[region] }, true);
+    } else
+      moveCamera(
+        isTravel && (region === 'us' || filteredTravel.length < travelStops.length)
+          ? fitStops(filteredTravel, canvas.clientWidth / canvas.clientHeight)
+          : { ...presets[region] },
+        true,
+      );
     makePins();
   }
   function selectPlace(id, recenter = false) {
@@ -162,12 +234,16 @@ if (atlas) {
     else if (recenter) {
       const point = place.point || project(place.coordinates);
       moveCamera(
-        { ...camera, x: point[0] - camera.width / 2, y: point[1] - camera.height / 2 },
+        isTravel
+          ? fitStops([place], canvas.clientWidth / canvas.clientHeight)
+          : { ...camera, x: point[0] - camera.width / 2, y: point[1] - camera.height / 2 },
         true,
       );
     }
     if (!isTravel && place.region === 'corridor') lastCorridorPlace = id;
-    document.querySelector('#place-kicker').textContent = place.kicker || 'TRAVEL NOTES';
+    document.querySelector('#place-kicker').textContent =
+      place.kicker ||
+      `${place.country} / ${place.kind === 'transit' ? 'IN TRANSIT' : 'FIELD NOTES'}`;
     document.querySelector('#place-title').textContent = place.title || place.label;
     document.querySelector('#place-description').textContent = place.description;
     const link = document.querySelector('#place-link');
@@ -198,8 +274,9 @@ if (atlas) {
     const next = document.querySelector('#next-stop');
     if (previous) previous.disabled = chapter <= 0;
     if (next) next.disabled = chapter === stepIds.length - 1;
+    if (isTravel) travel?.select(id);
   }
-  for (const [index, id] of stepIds.entries()) {
+  for (const [index, id] of (isTravel ? [] : stepIds).entries()) {
     const place = data[id];
     const button = document.createElement('button');
     button.type = 'button';
@@ -224,7 +301,10 @@ if (atlas) {
     animate = true,
   ) {
     const base = presets[region];
-    const width = Math.max(base.width / 5, Math.min(base.width * 1.8, camera.width / factor));
+    const width = Math.max(
+      isTravel ? 0.8 : base.width / 5,
+      Math.min(base.width * 1.8, camera.width / factor),
+    );
     const ratio = width / camera.width;
     moveCamera(
       {
@@ -247,7 +327,10 @@ if (atlas) {
         places[selected]?.region !== 'corridor'
       )
         selectPlace(lastCorridorPlace);
-      else setView(button.dataset.view);
+      else {
+        if (isTravel) travel.filter(button.dataset.view === 'us' ? 'US' : 'all');
+        setView(button.dataset.view);
+      }
     }),
   );
   document
@@ -338,8 +421,41 @@ if (atlas) {
       region === 'corridor' && window.innerWidth <= 760 ? 'none' : 'xMidYMid meet',
     );
     updatePins();
+    if (isTravel) makePins();
+  }
+  if (isTravel) {
+    travel = initTravel({
+      onSelect: (id) => selectPlace(id, true),
+      onFilter: (filtered) => {
+        filteredTravel = filtered;
+        stepIds = filtered.map((p) => p.id);
+        if (selected && !stepIds.includes(selected)) {
+          selected = undefined;
+          travel?.clear();
+        }
+        makePins();
+        const chapter = stepIds.indexOf(selected);
+        document.querySelector('#journey-count').textContent =
+          chapter < 0 ? `${stepIds.length} PLACES` : `${chapter + 1} / ${stepIds.length}`;
+        document.querySelector('#previous-stop').disabled = chapter <= 0;
+        document.querySelector('#next-stop').disabled =
+          !stepIds.length || chapter === stepIds.length - 1;
+      },
+      onCountry: (country) => {
+        if (country === 'all') setView('world');
+        else moveCamera(fitStops(filteredTravel, canvas.clientWidth / canvas.clientHeight), true);
+      },
+    });
   }
   new ResizeObserver(updateProjection).observe(canvas);
   setView(region);
+  if (isTravel) {
+    const id = new URLSearchParams(location.search).get('place') || location.hash.slice(1);
+    if (data[id]) selectPlace(id, true);
+    else {
+      document.querySelector('#previous-stop').disabled = true;
+      document.querySelector('#next-stop').disabled = false;
+    }
+  }
   if (selected) selectPlace(selected);
 }

@@ -1,0 +1,203 @@
+import { travelStops, travelCountries } from './travel-data.js';
+import { filterStops, validateNotes } from './travel-utils.js';
+
+const storageKey = 'vellore-travel-notes-v1';
+const ids = travelStops.map((p) => p.id);
+
+export function initTravel({ onSelect, onFilter, onCountry }) {
+  const writing = new URLSearchParams(location.search).get('write') === '1';
+  const search = document.querySelector('#place-search');
+  const country = document.querySelector('#country-filter');
+  const list = document.querySelector('#journey-steps');
+  const count = document.querySelector('#filter-count');
+  const form = document.querySelector('#travel-editor');
+  const status = document.querySelector('#draft-status');
+  const fields = ['title', 'date', 'body'];
+  let selected;
+  let published = {};
+  let drafts = {};
+  let storageAvailable = true;
+  if (writing) {
+    try {
+      drafts = validateNotes(JSON.parse(localStorage.getItem(storageKey) || '{}'), ids);
+    } catch {
+      storageAvailable = false;
+    }
+  }
+  document.querySelector('#notebook-tools').hidden = !writing;
+  document.querySelector('#writing-intro').hidden = !writing;
+  document.querySelector('#reading-intro').hidden = writing;
+  document.querySelector('#notebook-link').textContent = writing
+    ? 'Read the atlas ↗'
+    : 'Open writing notebook ↗';
+  document.querySelector('#notebook-link').href = writing
+    ? '/travel.html'
+    : '/travel.html?write=1#field-notes';
+  const countriesVisited = new Set(
+    travelStops.filter((p) => p.kind !== 'transit').map((p) => p.countryCode),
+  ).size;
+  document.querySelector('#travel-total').textContent =
+    `${travelStops.length} places · ${countriesVisited} countries · every stop counts.`;
+  for (const [code, label] of Object.entries(travelCountries)) {
+    const option = document.createElement('option');
+    option.value = code;
+    option.textContent = code === 'DE' ? 'Germany · in transit' : label;
+    country.append(option);
+  }
+  function renderList(notify = true) {
+    const filtered = filterStops(travelStops, search.value, country.value);
+    list.replaceChildren();
+    for (const place of filtered) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'travel-stop';
+      button.dataset.place = place.id;
+      if (place.id === selected) button.setAttribute('aria-current', 'step');
+      const title = document.createElement('strong');
+      title.textContent = place.label;
+      const area = document.createElement('small');
+      area.textContent = `${place.area}${place.kind === 'transit' ? ' · In transit' : ''}`;
+      const arrow = document.createElement('span');
+      arrow.textContent = '↗';
+      arrow.setAttribute('aria-hidden', 'true');
+      button.append(title, area, arrow);
+      button.addEventListener('click', () => onSelect(place.id));
+      list.append(button);
+    }
+    count.textContent = `${filtered.length} of ${travelStops.length} places`;
+    document.querySelector('#no-results').hidden = filtered.length > 0;
+    if (notify) onFilter(filtered);
+  }
+  function renderNote() {
+    if (!selected) return;
+    const story = published[selected];
+    const note = writing ? drafts[selected] || story || {} : story || {};
+    form.hidden = !writing;
+    document.querySelector('#published-note').hidden = writing;
+    for (const field of fields) form.elements[field].value = note[field] || '';
+    document.querySelector('#story-title').textContent = story?.title || 'A story still to tell.';
+    document.querySelector('#story-date').textContent = story?.date || '';
+    document.querySelector('#story-body').textContent =
+      story?.body ||
+      'This place is on the map. The memories and field notes will go here, in my own words.';
+    status.textContent = !storageAvailable
+      ? 'Browser storage is unavailable. Export your notes before leaving.'
+      : drafts[selected]
+        ? 'Draft saved in this browser. Not published.'
+        : 'Write a memory. Drafts stay in this browser until you export them.';
+  }
+  function persist() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(drafts));
+      storageAvailable = true;
+    } catch {
+      storageAvailable = false;
+    }
+    status.textContent = storageAvailable
+      ? 'Draft saved in this browser. Not published.'
+      : 'Could not save in this browser. Export your notes before leaving.';
+  }
+  form.addEventListener('submit', (event) => event.preventDefault());
+  form.addEventListener('input', () => {
+    if (!selected) return;
+    drafts[selected] = Object.fromEntries(
+      fields.map((field) => [field, form.elements[field].value]),
+    );
+    persist();
+  });
+  document.querySelector('#export-notes').addEventListener('click', () => {
+    const blob = new Blob(
+      [JSON.stringify({ version: 1, notes: { ...published, ...drafts } }, null, 2)],
+      { type: 'application/json' },
+    );
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'abhi-travel-notes.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    status.textContent = 'Notes exported. Send the file to publish your writing on the site.';
+  });
+  document.querySelector('#import-notes').addEventListener('change', async (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+      if (file.size > 3000000) throw new Error('Choose a notes file smaller than 3 MB.');
+      const imported = validateNotes(JSON.parse(await file.text()), ids);
+      drafts = { ...drafts, ...imported };
+      persist();
+      renderNote();
+      status.textContent = 'Notes imported as browser drafts. Nothing has been published.';
+    } catch (error) {
+      status.textContent = error.message;
+    }
+    event.target.value = '';
+  });
+  search.addEventListener('input', () => renderList());
+  country.addEventListener('change', () => {
+    renderList();
+    onCountry(country.value);
+  });
+  document.querySelector('#clear-filters').addEventListener('click', () => {
+    search.value = '';
+    country.value = 'all';
+    renderList();
+    onCountry('all');
+    search.focus();
+  });
+  fetch('/travel-stories.json')
+    .then((response) => {
+      if (!response.ok) throw new Error('Unable to load notes');
+      return response.json();
+    })
+    .then((notes) => {
+      published = validateNotes(notes, ids);
+      renderNote();
+    })
+    .catch(() => {
+      document.querySelector('#story-body').textContent =
+        'The published notes could not load. Please try again.';
+    });
+  renderList(false);
+  return {
+    clear() {
+      selected = undefined;
+      document.querySelector('#selected-place-link').hidden = true;
+      document.querySelector('#notes-empty').hidden = false;
+      document.querySelector('#notes-content').hidden = true;
+      document.querySelector('#place-kicker').textContent = 'A PAGE FOR EVERY STOP';
+      document.querySelector('#place-title').textContent = 'Where shall we go?';
+      document.querySelector('#place-description').textContent =
+        'Choose a pin or find a destination in the place index.';
+      const url = new URL(location.href);
+      url.searchParams.delete('place');
+      if (ids.includes(url.hash.slice(1))) url.hash = '';
+      history.replaceState(null, '', url);
+      document.querySelector('#notebook-link').href = writing
+        ? '/travel.html#field-notes'
+        : '/travel.html?write=1#field-notes';
+      status.textContent = 'Choose a destination to continue. Your browser drafts are kept.';
+      renderList(false);
+    },
+    select(id) {
+      selected = id;
+      document.querySelector('#selected-place-link').hidden = false;
+      document.querySelector('#selected-place-name').textContent = travelStops.find(
+        (p) => p.id === id,
+      ).label;
+      document.querySelector('#notes-empty').hidden = true;
+      document.querySelector('#notes-content').hidden = false;
+      const url = new URL(location.href);
+      url.searchParams.set('place', id);
+      history.replaceState(null, '', url);
+      document.querySelector('#notebook-link').href =
+        `/travel.html?${writing ? '' : 'write=1&'}place=${encodeURIComponent(id)}#field-notes`;
+      renderList(false);
+      renderNote();
+    },
+    filter(code) {
+      country.value = code;
+      search.value = '';
+      renderList();
+    },
+  };
+}

@@ -91,10 +91,6 @@ export const places = {
 
 export const chapters = ['junction', 'princeton', 'sf', 'nyc'];
 
-// Owner-confirmed travel destinations belong only on the separate travel page.
-// Each entry: { id, label, coordinates: [longitude, latitude], description }.
-export const travelStops = [];
-
 export const project = ([longitude, latitude]) => [
   ((longitude + 180) * 1000) / 360,
   ((90 - latitude) * 500) / 180,

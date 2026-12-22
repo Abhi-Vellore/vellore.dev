@@ -21,7 +21,9 @@ Open http://localhost:3000. Set `PORT` to use another port. `npm run dev` serves
 - `site/index.html`: biography, experience, research, interests, and contact links.
 - `site/app.js`: section wayfinding, email-copy feedback, and Eastern Time clock.
 - `site/journey.js` and `site/journey.css`: map cameras, controls, and responsive atlas layout.
-- `site/journey-data.js`: verified life chapters and an empty, extensible travel-stop layer.
+- `site/journey-data.js`: verified homepage life chapters.
+- `site/travel-data.js`: the owner-authorized place index, separate from the homepage.
+- `site/travel-notebook.js`, `site/travel-utils.js`, and `site/travel-stories.json`: search, clustering, browser drafts, and published field notes.
 - `site/travel.html`: the separate World / United States travel atlas.
 - `site/styles.css`: responsive layout and visual identity, including reduced-motion handling.
 - `site/fonts/`: self-hosted DM Sans and Space Grotesk, each with its SIL Open Font License.
@@ -37,7 +39,15 @@ Checked December 22, 2026. Public profiles can be outdated; the owner should app
 
 The corridor map is a stylized illustration, not geographic navigation, live transit data, or a claim about a daily commute. No private repository content or invented projects are published. Contact email was provided by the requester’s dispatching session.
 
-Travel destinations are intentionally empty until confirmed by the owner. Add entries to `travelStops` as `{ id, label, coordinates: [longitude, latitude], description }`; they appear only on the Travel page. Geographic outlines use [Natural Earth public-domain land data](https://www.naturalearthdata.com/about/terms-of-use/), simplified into a self-contained SVG.
+Travel destinations live only on the separate Travel page. The 140 place entries comprise owner-authorized Google Photos Places labels plus the owner-named Shenandoah stop. These are place groups, not a claim of 140 separate trips. Local places are retained; an airplane-window-only Germany group is explicitly marked in transit and not counted as a ground visit. Coordinates are generalized city/area centers, not private photo GPS. No photos, private search links, trip dates, or invented personal stories are published.
+
+The index supports accent-insensitive search, country filters, shareable destination URLs, and screen-space clustering. Every entry has a field-notes page, including Chicago, Shenandoah, and Cancún. Place-center data is adapted from [GeoNames](https://www.geonames.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with generalized area centers for small localities. Geographic outlines use [Natural Earth public-domain land data](https://www.naturalearthdata.com/about/terms-of-use/), simplified into a self-contained SVG.
+
+### Writing travel notes
+
+Open `/travel.html?write=1` and choose a destination. Titles, optional dates, and stories save as **drafts in that browser only**. Export notes to keep a backup or send the JSON file for publication; import restores an exported notebook on another browser. This is not an authenticated publishing CMS, and drafts do not update the public site automatically. Published stories are read from `site/travel-stories.json`, keyed by destination ID with `{ title, date, body }`. All note text is rendered as text, never HTML. The Photos extraction and analysis artifacts remain ignored and are not shipped.
+
+The homepage remains a separate work-and-school journey; zooming in reveals basic facts on the selected chapter pin.
 
 ### Map controls
 
