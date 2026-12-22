@@ -17,9 +17,18 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
   let published = {};
   let drafts = {};
   let storageAvailable = true;
+  function readDrafts() {
+    // Read the original single-key format too, so existing browser drafts survive.
+    const saved = validateNotes(JSON.parse(localStorage.getItem(storageKey) || '{}'), ids);
+    for (const id of ids) {
+      const value = localStorage.getItem(`${storageKey}:${id}`);
+      if (value !== null) Object.assign(saved, validateNotes({ [id]: JSON.parse(value) }, ids));
+    }
+    return saved;
+  }
   if (writing) {
     try {
-      drafts = validateNotes(JSON.parse(localStorage.getItem(storageKey) || '{}'), ids);
+      drafts = readDrafts();
     } catch {
       storageAvailable = false;
     }
@@ -70,6 +79,13 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
   }
   function renderNote() {
     if (!selected) return;
+    if (writing && storageAvailable) {
+      try {
+        drafts = { ...drafts, ...readDrafts() };
+      } catch {
+        storageAvailable = false;
+      }
+    }
     const story = published[selected];
     const note = writing ? drafts[selected] || story || {} : story || {};
     form.hidden = !writing;
@@ -86,9 +102,14 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
         ? 'Draft saved in this browser. Not published.'
         : 'Write a memory. Drafts stay in this browser until you export them.';
   }
-  function persist() {
+  function persist(changes) {
+    drafts = { ...drafts, ...changes };
     try {
-      localStorage.setItem(storageKey, JSON.stringify(drafts));
+      // Only write the edited destinations. Independent tabs cannot replace
+      // each other's unrelated notes with their own stale notebook snapshot.
+      for (const [id, note] of Object.entries(changes)) {
+        localStorage.setItem(`${storageKey}:${id}`, JSON.stringify(note));
+      }
       storageAvailable = true;
     } catch {
       storageAvailable = false;
@@ -100,12 +121,17 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
   form.addEventListener('submit', (event) => event.preventDefault());
   form.addEventListener('input', () => {
     if (!selected) return;
-    drafts[selected] = Object.fromEntries(
-      fields.map((field) => [field, form.elements[field].value]),
-    );
-    persist();
+    const note = Object.fromEntries(fields.map((field) => [field, form.elements[field].value]));
+    persist({ [selected]: note });
   });
   document.querySelector('#export-notes').addEventListener('click', () => {
+    if (storageAvailable) {
+      try {
+        drafts = { ...drafts, ...readDrafts() };
+      } catch {
+        storageAvailable = false;
+      }
+    }
     const blob = new Blob(
       [JSON.stringify({ version: 1, notes: { ...published, ...drafts } }, null, 2)],
       { type: 'application/json' },
@@ -123,8 +149,20 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
     try {
       if (file.size > 3000000) throw new Error('Choose a notes file smaller than 3 MB.');
       const imported = validateNotes(JSON.parse(await file.text()), ids);
-      drafts = { ...drafts, ...imported };
-      persist();
+      if (storageAvailable) drafts = { ...drafts, ...readDrafts() };
+      const replaced = Object.keys(imported).filter(
+        (id) => drafts[id] && JSON.stringify(drafts[id]) !== JSON.stringify(imported[id]),
+      );
+      if (
+        replaced.length &&
+        !window.confirm(
+          `Replace ${replaced.length} existing travel draft(s)? Cancel and export your current notes first if you want to keep both versions.`,
+        )
+      ) {
+        status.textContent = 'Import canceled. Existing drafts are unchanged.';
+        return;
+      }
+      persist(imported);
       renderNote();
       status.textContent = 'Notes imported as browser drafts. Nothing has been published.';
     } catch (error) {
