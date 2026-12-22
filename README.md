@@ -1,6 +1,6 @@
 # Abhi Vellore · vellore.dev
 
-A map-first personal website inspired by the Northeast Corridor, MTA wayfinding, and New Jersey road geometry. A guided personal journey, interactive pan/zoom maps, a separate Travel atlas, and a lightweight static build; no runtime dependencies, analytics, or external font requests.
+A multi-page personal atlas inspired by the Northeast Corridor, New Jersey roads, and the unexpected turn. Illustrated pan/zoom maps, work, interests, a notebook, and a separate Travel atlas; no runtime dependencies, analytics, or external font requests.
 
 ## Run
 
@@ -18,10 +18,14 @@ Open http://localhost:3000. Set `PORT` to use another port. `npm run dev` serves
 
 ## Content
 
-- `site/index.html`: biography, experience, research, interests, and contact links.
-- `site/app.js`: section wayfinding, email-copy feedback, and Eastern Time clock.
-- `site/journey.js` and `site/journey.css`: map cameras, controls, and responsive atlas layout.
-- `site/journey-data.js`: verified homepage life chapters.
+- `site/index.html`: full-width illustrated personal map, introduction, and career highlights.
+- `site/home-map.js` and `site/home-map.svg`: pan/zoom camera and original local illustrations (Princeton, West Windsor, and New York).
+- `site/detours.html`: maps, Bhangra, music, basketball, NFL modeling, and SchoolPool.
+- `site/work.html`: selected career stops, projects, and research.
+- `site/notebook.html`: explicitly coming-soon space for writing, thoughts, and photos; no invented posts.
+- `site/now.html`: current chapter and contact details.
+- `site/site.js` and `site/atlas-site.css`: shared page behavior and visual identity.
+- `site/journey.js` and `site/journey.css`: Travel map cameras, controls, and responsive atlas layout.
 - `site/travel-data.js`: the owner-authorized place index, separate from the homepage.
 - `site/travel-notebook.js`, `site/travel-utils.js`, and `site/travel-stories.json`: search, clustering, browser drafts, and published field notes.
 - `site/travel.html`: the separate World / United States travel atlas.
@@ -47,7 +51,7 @@ The index supports accent-insensitive search, country filters, shareable destina
 
 Open `/travel.html?write=1` and choose a destination. Titles, optional dates, and stories save as **drafts in that browser only**. Export notes to keep a backup or send the JSON file for publication; import restores an exported notebook on another browser. This is not an authenticated publishing CMS, and drafts do not update the public site automatically. Published stories are read from `site/travel-stories.json`, keyed by destination ID with `{ title, date, body }`. All note text is rendered as text, never HTML. The Photos extraction and analysis artifacts remain ignored and are not shipped.
 
-The homepage remains a separate work-and-school journey; zooming in reveals basic facts on the selected chapter pin.
+The homepage is a separate personal geography, not the travel log. Place buttons zoom into original illustrated local scenes and show personal context, including a concise career thread. These are schematic illustrations, not street-accurate maps. No Secaucus stop or left sidebar appears on Home. The owner-provided college essay and master résumé informed the copy; the private documents, private contact fields, and résumé metrics are not shipped. The Notebook is intentionally a coming-soon page rather than fabricated writing or photos.
 
 ### Map controls
 

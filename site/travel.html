@@ -29,20 +29,20 @@
     <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/journey.css" />
+    <link rel="stylesheet" href="/atlas-site.css" />
     <title>Travel atlas — Abhi Vellore</title>
     <script src="/journey.js" type="module"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header" id="home">
-      <a class="brand" href="/#home"
-        ><span class="brand-mark" aria-hidden="true">av</span
-        ><span>Abhi Vellore<span class="brand-sub">A personal route.</span></span></a
+    <header class="atlas-header">
+      <a class="wordmark" href="/" aria-label="Abhi Vellore, home"
+        >abhi vellore<span aria-hidden="true">↗</span></a
       >
       <nav aria-label="Main navigation">
-        <a href="/#about">About</a><a href="/#work">Work</a
-        ><a href="/travel.html" aria-current="page">Travel</a
-        ><a href="/#contact" class="nav-contact">Say hello <span aria-hidden="true">↗</span></a>
+        <a href="/">Home</a><a href="/detours.html">Detours</a
+        ><a href="/travel.html" aria-current="page">Travel</a><a href="/work.html">Work & things</a
+        ><a href="/notebook.html">Notebook</a><a href="/now.html">Now / hello</a>
       </nav>
     </header>
     <main id="main">
@@ -53,7 +53,7 @@
             <h1 id="hero-title">Further afield<span>.</span></h1>
           </div>
           <div class="atlas-intro">
-            <p>Not just the highlights.<br />Every stop along the way.</p>
+            <p>Not just the highlights. <br />Every stop along the way.</p>
             <span id="travel-total">A growing collection of places and field notes.</span>
           </div>
         </div>
@@ -99,9 +99,7 @@
                 <button type="button" data-view="world" aria-pressed="true">The World</button
                 ><button type="button" data-view="us" aria-pressed="false">United States</button>
               </div>
-              <a class="travel-link" href="/#home"
-                >Personal route <span aria-hidden="true">↗</span></a
-              >
+              <a class="travel-link" href="/">Personal route <span aria-hidden="true">↗</span></a>
             </div>
             <div class="atlas-canvas" id="atlas-canvas">
               <svg id="atlas-svg" viewBox="0 0 1000 500" aria-hidden="true">
@@ -173,8 +171,8 @@
           ><p class="noscript-note">
             The interactive map and place index need JavaScript. Destinations include Chicago,
             Shenandoah, Cancún, Japan, India, the Canadian Rockies, Ireland, Norway, Hawaii, and
-            many places close to home. Continue to <a href="/#about">About</a>,
-            <a href="/#work">Work</a>, or <a href="/#contact">Contact</a>.
+            many places close to home. Continue to <a href="/detours.html">Detours</a>,
+            <a href="/work.html">Work</a>, or <a href="/now.html">Say hello</a>.
           </p></noscript
         >
       </section>
@@ -258,7 +256,7 @@
       </section>
     </main>
     <footer class="travel-footer">
-      <a href="/#home">← Back to the personal route</a
+      <a href="/">← Back to the personal route</a
       ><span class="map-credits"
         >Map: Natural Earth · Places:
         <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> /
