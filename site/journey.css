@@ -655,7 +655,6 @@
   transform: translate(-50%, -50%);
 }
 .pin-label {
-  pointer-events: none;
   position: absolute;
   bottom: 36px;
   left: 50%;
