@@ -40,6 +40,21 @@ test('clusters preserve every destination and separate as the camera zooms in', 
   assert.equal(expanded.length, travelStops.length);
   assert.equal(new Set(expanded.map((p) => p.id)).size, travelStops.length);
   assert.ok(coarse.length < travelStops.length);
+  const phoneClusters = clusterStops(travelStops, 0.297, 0.297);
+  assert.ok(
+    phoneClusters.length >= 3,
+    'A phone world view must not chain all continents into one cluster',
+  );
+  for (const group of phoneClusters) {
+    if (!group.members) continue;
+    for (const axis of [0, 1]) {
+      const values = group.members.map((p) => p.point[axis]);
+      assert.ok(
+        (Math.max(...values) - Math.min(...values)) * 0.297 < 62,
+        'Clusters must stay within a bounded screen footprint',
+      );
+    }
+  }
   const chicago = travelStops.find((p) => p.id === 'chicago');
   const kyoto = travelStops.find((p) => p.id === 'kyoto');
   assert.equal(clusterStops([chicago, kyoto], 10, 10).length, 2);

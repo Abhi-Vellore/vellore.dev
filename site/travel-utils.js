@@ -35,28 +35,20 @@ export function fitStops(stops, aspect = 2, minimumWidth = 12) {
 // addressable in the index while the world view never becomes a pile of pins.
 export function clusterStops(stops, scaleX, scaleY) {
   const points = stops.map((stop) => ({ ...stop, point: project(stop.coordinates) }));
-  const parents = points.map((_, i) => i);
-  const root = (i) => {
-    while (parents[i] !== i) i = parents[i];
-    return i;
-  };
-  for (let i = 0; i < points.length; i++) {
-    for (let j = i + 1; j < points.length; j++) {
-      if (
-        Math.abs(points[i].point[0] - points[j].point[0]) * scaleX < 62 &&
-        Math.abs(points[i].point[1] - points[j].point[1]) * scaleY < 62
-      ) {
-        parents[root(j)] = root(i);
-      }
-    }
+  const groups = [];
+  for (const point of points) {
+    // Bound the whole group: transitive nearest-neighbor chains can otherwise
+    // connect every continent into a single unexpandable cluster on phones.
+    const group = groups.find((members) =>
+      [0, 1].every((axis) => {
+        const values = [...members, point].map((p) => p.point[axis]);
+        return (Math.max(...values) - Math.min(...values)) * (axis ? scaleY : scaleX) < 62;
+      }),
+    );
+    if (group) group.push(point);
+    else groups.push([point]);
   }
-  const groups = new Map();
-  points.forEach((point, i) => {
-    const key = root(i);
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(point);
-  });
-  return [...groups.values()].map((members) => {
+  return groups.map((members) => {
     if (members.length === 1) return members[0];
     const countries = new Set(members.map((p) => p.country));
     const areas = new Set(members.map((p) => p.area));
