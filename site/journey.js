@@ -3,6 +3,7 @@ import { travelDestinations, destinationFor } from './travel-destinations.js';
 import { clusterStops, fitStops } from './travel-utils.js';
 import { initTravel } from './travel-notebook.js';
 import { worldCamera, constrainCamera } from './travel-camera.js';
+import { touchIntent } from './travel-gestures.js';
 
 const stage = document.querySelector('#atlas-stage');
 const canvas = document.querySelector('#atlas-canvas');
@@ -150,17 +151,37 @@ document
 
 let drag;
 canvas.addEventListener('pointerdown', (event) => {
+  if (event.pointerType === 'touch' && !event.isPrimary) {
+    drag = undefined;
+    return;
+  }
   if (event.target.closest('button') || event.button !== 0) return;
   cancelAnimationFrame(animation);
-  drag = { id: event.pointerId, x: event.clientX, y: event.clientY, camera: { ...camera } };
+  drag = {
+    id: event.pointerId,
+    x: event.clientX,
+    y: event.clientY,
+    camera: { ...camera },
+    touch: event.pointerType === 'touch',
+  };
   canvas.setPointerCapture(event.pointerId);
 });
 canvas.addEventListener('pointermove', (event) => {
   if (!drag || event.pointerId !== drag.id) return;
+  const dx = event.clientX - drag.x;
+  const dy = event.clientY - drag.y;
+  if (drag.touch) {
+    if (!drag.intent || drag.intent === 'pending') drag.intent = touchIntent(dx, dy);
+    if (drag.intent === 'scroll') {
+      drag = undefined;
+      return;
+    }
+    if (drag.intent === 'pending') return;
+  }
   camera = {
     ...drag.camera,
     x: drag.camera.x - ((event.clientX - drag.x) * drag.camera.width) / canvas.clientWidth,
-    y: drag.camera.y - ((event.clientY - drag.y) * drag.camera.height) / canvas.clientHeight,
+    y: drag.touch ? drag.camera.y : drag.camera.y - (dy * drag.camera.height) / canvas.clientHeight,
   };
   draw();
 });

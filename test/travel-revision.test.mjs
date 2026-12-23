@@ -4,6 +4,15 @@ import { travelStops } from '../site/travel-data.js';
 import { travelDestinations, destinationFor } from '../site/travel-destinations.js';
 import { clusterStops, validateNotes } from '../site/travel-utils.js';
 import { constrainCamera, worldCamera } from '../site/travel-camera.js';
+import { touchIntent } from '../site/travel-gestures.js';
+
+test('touch intent leaves vertical scrolling and small initial jitter out of map panning', () => {
+  assert.equal(touchIntent(2, 3), 'pending');
+  assert.equal(touchIntent(4, -120), 'scroll');
+  assert.equal(touchIntent(-7, 14), 'scroll');
+  assert.equal(touchIntent(120, 4), 'pan');
+  assert.equal(touchIntent(-120, -4), 'pan');
+});
 
 test('public destinations consolidate geotags without discarding original places or old links', () => {
   const sources = travelDestinations.flatMap((p) => p.sources.map((s) => s.id));
