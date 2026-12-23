@@ -387,21 +387,23 @@ p {
   margin: 0;
 }
 .connections {
-  padding-top: 92px;
-  padding-bottom: 85px;
+  padding-top: 54px;
+  padding-bottom: 24px;
 }
 .section-intro {
-  display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  gap: 0 80px;
-  margin-bottom: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  margin-bottom: 22px;
 }
 .section-intro .eyebrow {
   grid-column: 1/-1;
   margin-bottom: 18px;
 }
 .section-intro h2 {
-  max-width: 400px;
+  font-size: 26px;
+  margin: 0;
 }
 .section-intro > p:last-child {
   color: #64705d;
@@ -414,26 +416,29 @@ p {
   border-top: 1px solid var(--line);
 }
 .thread {
-  padding: 30px 25px 0 0;
+  padding: 25px 28px 0 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
 }
 .thread + .thread {
-  padding-left: 25px;
+  padding-left: 28px;
   border-left: 1px solid var(--line);
 }
 .thread-no {
   font: 9px var(--mono);
   letter-spacing: 1px;
   color: var(--muted);
-  margin-bottom: 23px;
+  margin-bottom: 15px;
 }
 .thread h3 {
   font-size: 25px;
+  margin: 0 0 14px;
 }
 .thread p {
-  font-size: 14px;
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0 0 21px;
   color: var(--muted);
   flex: 1;
 }
@@ -1020,8 +1025,8 @@ p {
     font-size: 8px;
   }
   .connections {
-    padding-top: 50px;
-    padding-bottom: 45px;
+    padding-top: 34px;
+    padding-bottom: 12px;
   }
   .section-intro {
     display: block;
@@ -1031,9 +1036,8 @@ p {
     font-size: 9px;
   }
   .section-intro h2 {
-    font-size: 36px;
-    margin-top: 17px;
-    margin-bottom: 18px;
+    font-size: 25px;
+    margin: 0 0 10px;
   }
   .section-intro > p:last-child {
     font-size: 14px;
@@ -1051,7 +1055,7 @@ p {
     margin-bottom: 15px;
   }
   .thread h3 {
-    font-size: 27px;
+    font-size: 24px;
     margin-bottom: 14px;
   }
   .thread p {

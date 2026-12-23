@@ -1,6 +1,6 @@
 # Abhi Vellore · vellore.dev
 
-A multi-page personal atlas inspired by the Northeast Corridor, New Jersey roads, and the unexpected turn. Illustrated pan/zoom maps, work, interests, a notebook, and a separate Travel atlas; no runtime dependencies, analytics, or external font requests.
+A multi-page personal site with illustrated maps and a light transit influence. Work, interests, a notebook, and a separate Travel atlas; no runtime dependencies, analytics, or external font requests.
 
 ## Run
 
@@ -73,3 +73,7 @@ The homepage is a separate personal geography, not the travel log. Place buttons
 ### Map controls
 
 Drag with a mouse to explore. On Travel’s touch map, swipe horizontally to pan; vertical gestures scroll the page and native pinch zoom remains available. There is no map-mode toggle. Use the zoom and Fit buttons, Ctrl/Command + wheel, or focus the map and use arrow keys, `+`, `-`, and `0`. Zoom-out stops at the world frame rather than shrinking the map into empty space. The Home map retains its own local scene controls. Reduced-motion preferences disable camera and page-transition animations. Navigation remains ordinary links, with modifier-click/new-tab and back/forward behavior preserved.
+
+The shared page directory borrows the black housing, amber dot-matrix lettering, numbered rows, route circles, and white header rule of MTA platform countdown clocks. It is navigation, not a live transit feed: NOW means a page is available; SOON identifies the empty Notebook. The displayed clock is real New York time. References: [MTA countdown-clock program](https://web.archive.org/web/20140714214034/http:/web.mta.info/countdwn_clocks.htm) and [PA/CIS rollout](https://secondavenuesagas.com/2010/04/12/transits-pacis-rollout-enters-brooklyn/). No reference photos or MTA logos ship.
+
+Page changes use a fast lateral blur followed by a 260 ms fade into the destination, with a brief station-name caption—not a train interior. Native cross-document transitions retain arrival state until their actual completion; skipped/unsupported transitions use a short CSS fallback. There is no artificial departure delay.

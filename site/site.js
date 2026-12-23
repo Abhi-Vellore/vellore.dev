@@ -2,6 +2,14 @@ import './departures.js';
 
 const clock = document.querySelector('#local-time');
 function tick() {
+  const departureClock = document.querySelector('[data-departure-clock]');
+  if (departureClock)
+    departureClock.textContent =
+      new Intl.DateTimeFormat('en-US', {
+        timeZone: 'America/New_York',
+        hour: 'numeric',
+        minute: '2-digit',
+      }).format(new Date()) + ' ET';
   if (clock)
     clock.textContent =
       'NEW YORK · ' +
