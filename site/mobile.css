@@ -6,6 +6,12 @@
 body {
   font-size: 1rem;
 }
+h1,
+h2,
+h3 {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
 main,
 main > section,
 .home-intro > div,
@@ -42,7 +48,12 @@ main > section,
 }
 .atlas-header nav {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* Three columns normally; larger user text automatically gets fewer. */
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, max(5.25rem, calc((100% - 8px) / 3))), 1fr)
+  );
+  align-items: stretch;
   gap: 4px;
   margin-top: 12px;
 }
@@ -57,6 +68,8 @@ main > section,
   line-height: 1.25;
   white-space: normal;
   text-align: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .atlas-header nav a[aria-current='page'] {
   background: #e7e9df;
@@ -459,9 +472,27 @@ button {
   text-align: left;
 }
 .travel-map-toolbar {
+  position: relative;
+  flex-shrink: 0;
   padding-block: 3px;
 }
+.travel-map {
+  display: flex;
+  flex-direction: column;
+}
+.travel-map-toolbar > div {
+  width: 100%;
+  min-width: 0;
+}
+#atlas-canvas {
+  position: relative;
+  inset: auto;
+  flex: 1;
+  min-height: 0;
+}
 .travel-map-toolbar button {
+  flex: 1;
+  min-width: 0;
   min-height: 44px;
   font-size: 0.75rem;
 }
@@ -626,14 +657,26 @@ button {
   font-size: 0.8125rem;
 }
 .departure-row {
-  grid-template-columns: 20px 24px minmax(0, 1fr) 46px;
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   min-height: 56px;
 }
+.departure-ordinal {
+  flex: 0 0 20px;
+}
+.departure-row .route-bullet {
+  flex: 0 0 24px;
+}
 .departure-destination {
+  flex: 1 1 min-content;
+  max-width: 100%;
+  overflow-wrap: break-word;
   font-size: clamp(1rem, 4.8vw, 1.375rem);
 }
 .departure-status {
+  flex: 0 0 auto;
+  margin-left: auto;
   font-size: 0.875rem;
 }
 .departure-footer {
