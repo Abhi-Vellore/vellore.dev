@@ -131,6 +131,8 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
       heading.textContent = place.label;
       link.append(heading);
       link.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+          return;
         event.preventDefault();
         onSelect(place.id);
         document.querySelector('#notebook-page').scrollIntoView({ block: 'start' });

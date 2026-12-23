@@ -2,6 +2,34 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { initTravel } from '../site/travel-notebook.js';
 
+test('gallery links preserve modified clicks while ordinary clicks select the notebook', async (t) => {
+  const env = browser(t, {
+    notes: { tokyo: { photos: [{ src: '/photos/one.jpg', alt: '', caption: '' }] } },
+  });
+  const selections = [];
+  initTravel({ onSelect: (id) => selections.push(id), onFilter() {}, onCountry() {} });
+  await env.settle();
+  const link = env.get('#notebook-gallery').children[0].children[0];
+  for (const modifier of [
+    { ctrlKey: true },
+    { metaKey: true },
+    { shiftKey: true },
+    { altKey: true },
+    { button: 1 },
+  ]) {
+    const click = new Event('click', { cancelable: true });
+    Object.assign(click, { button: 0, ...modifier });
+    link.dispatchEvent(click);
+    assert.equal(click.defaultPrevented, false);
+  }
+  assert.deepEqual(selections, []);
+  const ordinary = new Event('click', { cancelable: true });
+  Object.assign(ordinary, { button: 0 });
+  link.dispatchEvent(ordinary);
+  assert.equal(ordinary.defaultPrevented, true);
+  assert.deepEqual(selections, ['tokyo']);
+});
+
 test('the first resize notification cannot interrupt a shared destination zoom', async (t) => {
   const env = browser(t, { query: '?place=chicago' });
   await import('../site/journey.js?initial-resize-regression');
