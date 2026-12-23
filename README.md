@@ -25,6 +25,7 @@ Open http://localhost:3000. Set `PORT` to use another port. `npm run dev` serves
 - `site/notebook.html`: explicitly coming-soon space for writing, thoughts, and photos; no invented posts.
 - `site/now.html`: current chapter and contact details.
 - `site/site.js` and `site/atlas-site.css`: shared page behavior and visual identity.
+- `site/mobile.css`: shared phone/tablet composition below 760px, loaded after component styles; single-column reading frames and larger controls without changing map artwork or camera logic.
 - `site/journey.js`, `site/travel-camera.js`, and `site/travel.css`: Travel map cameras, controls, and photo-notebook layout.
 - `site/travel-destinations.js`: editorial destination groups, folding small neighboring places into city/region pages without deleting the underlying index.
 - `site/departures.js` and `site/transit.css`: shared incoming-trains board, track/junction details, and train-car page transitions. These are personal navigation, not live transit information.
@@ -51,7 +52,7 @@ The public notebook groups the original 140 place labels into 48 city/region des
 
 ### Writing travel notes
 
-Open `/travel.html?write=1` and choose a destination under **All destinations**. Titles, optional dates, stories, photo paths, descriptions, and captions save as **drafts in that browser only**. **All captions** is a single editing desk across every destination’s photo captions. Export the notebook to keep a backup or send the JSON for publication; import restores it on another browser. This is not an authenticated publishing CMS, and drafts do not update the public site automatically. Existing browser drafts and legacy imports still work.
+Open `/travel.html?write=1` and choose a destination under **All destinations**. Titles, optional dates, stories, photo paths, descriptions, and captions save as **drafts in that browser only**. **All captions** is a single editing desk across every destination’s photo captions. Open **Backup & restore** to export the notebook or import a backup on another browser. This is not an authenticated publishing CMS, and drafts do not update the public site automatically. Existing browser drafts and legacy imports still work.
 
 All published wording lives in **`site/travel-stories.json`**, keyed by destination ID. To publish, put owner-approved photo files in `site/photos/`, then replace the JSON with the exported file (both the `{ version, notes }` export envelope and a plain destination dictionary are supported). For example, the shape of one entry is:
 

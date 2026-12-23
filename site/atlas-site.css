@@ -222,6 +222,9 @@ p {
   border-color: var(--red);
   color: var(--red);
 }
+.mobile-contact-link {
+  display: none;
+}
 .home-map {
   border-block: 1px solid var(--line);
 }

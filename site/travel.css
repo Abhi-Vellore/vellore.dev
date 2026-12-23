@@ -475,6 +475,19 @@
   margin-top: 10px;
   font: 10px var(--mono);
 }
+.notebook-backups summary {
+  border: 1px solid var(--ink);
+  padding: 11px 15px;
+  min-height: 40px;
+  font: 11px var(--mono);
+  cursor: pointer;
+}
+.backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
 #draft-status {
   font: 11px/1.6 var(--mono);
   max-width: 700px;

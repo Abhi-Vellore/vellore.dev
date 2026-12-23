@@ -16,6 +16,7 @@
     <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/atlas-site.css" />
     <link rel="stylesheet" href="/travel.css" />
+    <link rel="stylesheet" href="/mobile.css" media="(max-width: 760px)" />
     <title>Further afield — Abhi Vellore</title>
     <script src="/site.js" type="module" blocking="render"></script>
     <script src="/journey.js" type="module"></script>
@@ -41,7 +42,7 @@
           </div>
           <div class="travel-preface">
             <span class="route-stamp" aria-hidden="true">AWAY<br />↗</span>
-            <p>A few frames.<br />A few words.<br />A way back to a place.</p>
+            <p>A few frames. A few words. A way back to a place.</p>
             <small id="travel-total">A growing collection of places.</small>
           </div>
         </div>
@@ -172,13 +173,19 @@
           </section>
           <div id="notebook-tools" hidden>
             <div class="notebook-actions">
-              <button type="button" id="export-notes">Export notebook ↓</button
-              ><label for="import-notes"
-                >Import notebook ↑<input
-                  id="import-notes"
-                  type="file"
-                  accept=".json,application/json" /></label
-              ><button type="button" id="open-caption-desk">All captions ↗</button>
+              <button type="button" id="open-caption-desk">All captions ↗</button>
+              <details class="notebook-backups">
+                <summary>Backup & restore</summary>
+                <div class="backup-actions">
+                  <button type="button" id="export-notes">Export notebook ↓</button>
+                  <label for="import-notes"
+                    >Import notebook ↑<input
+                      id="import-notes"
+                      type="file"
+                      accept=".json,application/json"
+                  /></label>
+                </div>
+              </details>
             </div>
             <p id="draft-status" role="status">Choose a destination to begin.</p>
             <section id="caption-desk" hidden>
