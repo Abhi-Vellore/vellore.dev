@@ -2,6 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { initTravel } from '../site/travel-notebook.js';
 
+test('the first resize notification cannot interrupt a shared destination zoom', async (t) => {
+  const env = browser(t, { query: '?place=chicago' });
+  await import('../site/journey.js?initial-resize-regression');
+  await env.settle();
+  env.resize[0]();
+  env.flushFrames();
+  const [, , width] = env.get('#atlas-svg').getAttribute('viewBox').split(' ').map(Number);
+  assert.equal(width, 24);
+  assert.equal(env.get('#place-title').textContent, 'Chicago');
+});
+
 test('legacy public links keep the original published note inside its destination group', async (t) => {
   const env = browser(t, {
     query: '?place=mahwah',

@@ -225,8 +225,12 @@ stage.addEventListener('keydown', (event) => {
   }
 });
 new ResizeObserver(() => {
-  cancelAnimationFrame(animation);
-  camera = constrainCamera(camera, aspect());
+  // ResizeObserver also reports the initial, unchanged box. Do not cancel a
+  // deep-link camera animation unless the viewport's aspect really changed.
+  if (Math.abs(camera.width / camera.height - aspect()) > 0.000001) {
+    cancelAnimationFrame(animation);
+    camera = constrainCamera(camera, aspect());
+  }
   makePins();
 }).observe(canvas);
 makePins();
