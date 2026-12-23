@@ -8,13 +8,17 @@ export const normalizeSearch = (value) =>
 
 export function filterStops(stops, query = '', country = 'all') {
   const words = normalizeSearch(query.trim()).split(/\s+/);
-  return stops.filter(
-    (stop) =>
+  return stops.filter((stop) => {
+    const names = normalizeSearch(
+      [stop, ...(stop.sources || [])]
+        .map((place) => `${place.label} ${place.area} ${place.country}`)
+        .join(' '),
+    );
+    return (
       (country === 'all' || stop.countryCode === country) &&
-      words.every((word) =>
-        normalizeSearch(`${stop.label} ${stop.area} ${stop.country}`).includes(word),
-      ),
-  );
+      words.every((word) => names.includes(word))
+    );
+  });
 }
 
 export function fitStops(stops, aspect = 2, minimumWidth = 12) {

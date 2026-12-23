@@ -2,9 +2,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { travelStops } from '../site/travel-data.js';
 import { travelDestinations, destinationFor } from '../site/travel-destinations.js';
-import { clusterStops, validateNotes } from '../site/travel-utils.js';
+import { clusterStops, validateNotes, filterStops } from '../site/travel-utils.js';
 import { constrainCamera, worldCamera } from '../site/travel-camera.js';
 import { touchIntent } from '../site/travel-gestures.js';
+
+test('grouped destination search still finds every underlying place label', () => {
+  for (const [query, id] of [
+    ['Shibuya', 'tokyo'],
+    ['Bærums Verk', 'oslo'],
+    ['Mahwah', 'new-jersey'],
+  ]) {
+    assert.equal(filterStops(travelDestinations, query)[0]?.id, id);
+  }
+  assert.deepEqual(filterStops(travelDestinations, 'Shibuya', 'US'), []);
+});
 
 test('touch intent leaves vertical scrolling and small initial jitter out of map panning', () => {
   assert.equal(touchIntent(2, 3), 'pending');
