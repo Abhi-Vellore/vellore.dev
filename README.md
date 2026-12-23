@@ -25,7 +25,9 @@ Open http://localhost:3000. Set `PORT` to use another port. `npm run dev` serves
 - `site/notebook.html`: explicitly coming-soon space for writing, thoughts, and photos; no invented posts.
 - `site/now.html`: current chapter and contact details.
 - `site/site.js` and `site/atlas-site.css`: shared page behavior and visual identity.
-- `site/journey.js` and `site/journey.css`: Travel map cameras, controls, and responsive atlas layout.
+- `site/journey.js`, `site/travel-camera.js`, and `site/travel.css`: Travel map cameras, controls, and photo-notebook layout.
+- `site/travel-destinations.js`: editorial destination groups, folding small neighboring places into city/region pages without deleting the underlying index.
+- `site/departures.js` and `site/transit.css`: shared incoming-trains board, track/junction details, and train-car page transitions. These are personal navigation, not live transit information.
 - `site/travel-data.js`: the owner-authorized place index, separate from the homepage.
 - `site/travel-notebook.js`, `site/travel-utils.js`, and `site/travel-stories.json`: search, clustering, browser drafts, and published field notes.
 - `site/travel.html`: the separate World / United States travel atlas.
@@ -45,14 +47,29 @@ The corridor map is a stylized illustration, not geographic navigation, live tra
 
 Travel destinations live only on the separate Travel page. The 140 place entries comprise owner-authorized Google Photos Places labels plus the owner-named Shenandoah stop. These are place groups, not a claim of 140 separate trips. Local places are retained; an airplane-window-only Germany group is explicitly marked in transit and not counted as a ground visit. Coordinates are generalized city/area centers, not private photo GPS. No photos, private search links, trip dates, or invented personal stories are published.
 
-The index supports accent-insensitive search, country filters, shareable destination URLs, and screen-space clustering. Every entry has a field-notes page, including Chicago, Shenandoah, and Cancún. Place-center data is adapted from [GeoNames](https://www.geonames.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with generalized area centers for small localities. Geographic outlines use [Natural Earth public-domain land data](https://www.naturalearthdata.com/about/terms-of-use/), simplified into a self-contained SVG.
+The public notebook groups the original 140 place labels into 48 city/region destinations: for example, Mahwah belongs to New Jersey, Bærums Verk to Oslo, and Tokyo’s wards to Tokyo. This is an editorial grouping, not a claim of 48 separate trips. Original IDs remain in the source index and accepted in imports/old links; writer links to original IDs can still open their individual drafts. The public destination index supports accent-insensitive search, country filters, shareable URLs, and screen-space clustering that separates as you zoom. Place-center data is adapted from [GeoNames](https://www.geonames.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Geographic outlines use [Natural Earth public-domain land and lake data](https://www.naturalearthdata.com/about/terms-of-use/), including the Great Lakes, in self-contained SVGs. Lakes use the Natural Earth 110m lakes dataset, equirectangular projection matching the land layer.
 
 ### Writing travel notes
 
-Open `/travel.html?write=1` and choose a destination. Titles, optional dates, and stories save as **drafts in that browser only**. Export notes to keep a backup or send the JSON file for publication; import restores an exported notebook on another browser. This is not an authenticated publishing CMS, and drafts do not update the public site automatically. Published stories are read from `site/travel-stories.json`, keyed by destination ID with `{ title, date, body }`. All note text is rendered as text, never HTML. The Photos extraction and analysis artifacts remain ignored and are not shipped.
+Open `/travel.html?write=1` and choose a destination under **All destinations**. Titles, optional dates, stories, photo paths, descriptions, and captions save as **drafts in that browser only**. **All captions** is a single editing desk across every destination’s photo captions. Export the notebook to keep a backup or send the JSON for publication; import restores it on another browser. This is not an authenticated publishing CMS, and drafts do not update the public site automatically. Existing browser drafts and legacy imports still work.
+
+All published wording lives in **`site/travel-stories.json`**, keyed by destination ID. To publish, put owner-approved photo files in `site/photos/`, then replace the JSON with the exported file (both the `{ version, notes }` export envelope and a plain destination dictionary are supported). For example, the shape of one entry is:
+
+```json
+{
+  "tokyo": {
+    "title": "",
+    "date": "",
+    "body": "",
+    "photos": [{ "src": "/photos/tokyo-01.jpg", "alt": "", "caption": "" }]
+  }
+}
+```
+
+Photo URLs may be local root-relative paths or HTTPS URLs. Use optimized JPG/WebP/AVIF files with sensitive metadata removed; no private album links or GPS are needed. Captions stay directly beside their photo paths in this one JSON file. The published gallery uses full-width and paired photo spreads, with original aspect ratios and captions underneath. No owner-approved photo assets were supplied for this revision, so the published notebook deliberately remains empty rather than using stock pictures or made-up memories. The Photos extraction and analysis artifacts remain ignored and are not shipped. All note and caption text is rendered as text, never HTML.
 
 The homepage is a separate personal geography, not the travel log. Place buttons zoom into original illustrated local scenes and show personal context, including a concise career thread. These are schematic illustrations, not street-accurate maps. No Secaucus stop or left sidebar appears on Home. The owner-provided college essay and master résumé informed the copy; the private documents, private contact fields, and résumé metrics are not shipped. The Notebook is intentionally a coming-soon page rather than fabricated writing or photos.
 
 ### Map controls
 
-Drag with a mouse to explore. On touch screens, enable **Move map** to pan; otherwise swipes scroll the page. Use the zoom and Fit buttons, Ctrl/Command + wheel, or focus the map and use arrow keys, `+`, `-`, and `0`. Guided chapter buttons recenter the selected place; map pins show the matching detail. Reduced-motion preferences disable camera animation.
+Drag with a mouse to explore. On Travel’s touch map, swipe horizontally to pan; vertical gestures scroll the page and native pinch zoom remains available. There is no map-mode toggle. Use the zoom and Fit buttons, Ctrl/Command + wheel, or focus the map and use arrow keys, `+`, `-`, and `0`. Zoom-out stops at the world frame rather than shrinking the map into empty space. The Home map retains its own local scene controls. Reduced-motion preferences disable camera and page-transition animations. Navigation remains ordinary links, with modifier-click/new-tab and back/forward behavior preserved.

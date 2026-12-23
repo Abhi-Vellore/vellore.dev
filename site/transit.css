@@ -1,0 +1,402 @@
+/* A system of tracks and junctions, not just a transit palette. */
+.atlas-header nav {
+  position: relative;
+}
+.atlas-header nav::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  bottom: -7px;
+  height: 2px;
+  background: var(--line);
+  pointer-events: none;
+}
+.atlas-header nav a {
+  position: relative;
+}
+.atlas-header nav a::before {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  bottom: -10px;
+  left: calc(50% - 3px);
+  z-index: 1;
+}
+.atlas-header nav a[aria-current]::before {
+  border-color: var(--ink);
+  background: var(--ink);
+  box-shadow: 0 0 0 3px var(--paper);
+}
+.thread-no,
+.interest-no {
+  display: inline-block;
+  border-left: 4px solid var(--red);
+  padding-left: 10px;
+}
+.section-heading .eyebrow {
+  position: relative;
+  padding-left: 26px;
+}
+.section-heading .eyebrow::before {
+  content: '';
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  left: 0;
+  top: 1px;
+  box-shadow:
+    0 0 0 3px var(--paper),
+    0 0 0 4px var(--line);
+}
+.atlas-footer {
+  position: relative;
+  border-top: 5px double var(--ink);
+}
+.atlas-footer::before {
+  content: '';
+  width: 30px;
+  height: 17px;
+  position: absolute;
+  left: 44px;
+  top: -18px;
+  border: 3px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+  background: var(--paper);
+}
+.departures {
+  padding-top: 64px;
+  padding-bottom: 70px;
+}
+.departures-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.departures-heading h2 {
+  margin: 15px 0 0;
+  font: 500 clamp(30px, 4vw, 48px) / 1.1 var(--display);
+  letter-spacing: -0.04em;
+}
+.departures-heading h2 span {
+  font-size: 0.65em;
+  vertical-align: top;
+}
+.junction-mark {
+  width: 130px;
+  height: 72px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.junction-mark i {
+  display: block;
+  height: 9px;
+  width: 135px;
+  background: var(--ink);
+  position: absolute;
+  top: 55px;
+  border-radius: 8px;
+}
+.junction-mark i:nth-child(2) {
+  width: 100px;
+  height: 57px;
+  top: 8px;
+  left: 25px;
+  background: transparent;
+  border: 9px solid var(--ink);
+  border-top: 0;
+  border-right: 0;
+  border-radius: 0 0 0 39px;
+}
+.junction-mark i:nth-child(3) {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 3px solid var(--paper);
+  top: 53px;
+  left: 79px;
+  box-shadow: 0 0 0 2px var(--ink);
+}
+.departure-panel {
+  background: #293025;
+  color: #f4f2e9;
+  padding: 0 28px;
+  border-top: 7px solid var(--yellow);
+}
+.departure-columns,
+.departure-row {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 170px 65px;
+  gap: 22px;
+  align-items: center;
+}
+.departure-columns {
+  padding: 19px 0;
+  border-bottom: 2px solid #717566;
+  font: 10px var(--mono);
+  letter-spacing: 1.2px;
+  color: #bfc1b4;
+}
+.departure-row {
+  padding: 21px 0;
+  min-height: 97px;
+  position: relative;
+  border-bottom: 1px solid #575d4e;
+  transition: background 0.18s;
+}
+.departure-row:last-child {
+  border-bottom: 0;
+}
+.departure-row::after {
+  content: '';
+  position: absolute;
+  height: 2px;
+  background: var(--yellow);
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  transition: width 0.4s ease;
+}
+.departure-row:hover::after,
+.departure-row:focus-visible::after {
+  width: 100%;
+}
+.departure-row:focus-visible {
+  outline-color: var(--yellow);
+  outline-offset: 4px;
+}
+.route-bullet {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-content: center;
+  background: #d6b65d;
+  color: #293025;
+  border-radius: 50%;
+  font: 700 23px var(--display);
+}
+.line-green .route-bullet {
+  background: #c4d2ad;
+}
+.line-red .route-bullet {
+  background: #de987c;
+}
+.departure-destination strong {
+  display: block;
+  font: 500 25px var(--display);
+  letter-spacing: -0.025em;
+}
+.departure-destination small {
+  display: block;
+  margin-top: 6px;
+  color: #bfc1b4;
+  font: 11px/1.5 var(--mono);
+}
+.departure-service {
+  font: 10px/1.6 var(--mono);
+  letter-spacing: 0.8px;
+  color: #e9cc68;
+}
+.departure-track {
+  font: 15px var(--mono);
+  text-align: right;
+  white-space: nowrap;
+}
+.departure-footnote {
+  font: 11px var(--mono);
+  color: var(--muted);
+  margin: 18px 0 0;
+}
+.train-crossing {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  pointer-events: none;
+  overflow: hidden;
+  background: #293025;
+  color: var(--paper);
+  display: grid;
+  align-content: center;
+  gap: 45px;
+}
+.train-station-sign {
+  padding: 0 10vw;
+}
+.train-station-sign small {
+  display: block;
+  font: 11px var(--mono);
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+  color: var(--yellow);
+}
+.train-station-sign strong {
+  font: 500 clamp(35px, 6vw, 80px) var(--display);
+  letter-spacing: -0.04em;
+}
+.train-car {
+  position: relative;
+  height: 120px;
+  width: 130vw;
+  margin-left: -15vw;
+  background: #d7d9ca;
+  border-block: 7px solid #f4f2e9;
+  display: flex;
+  align-items: center;
+  gap: 4vw;
+  padding: 0 12vw;
+  box-shadow:
+    inset 0 -12px var(--red),
+    0 15px 0 -12px var(--paper);
+}
+.train-windows {
+  height: 46px;
+  flex: 1;
+  background: repeating-linear-gradient(90deg, #293025 0 65px, transparent 65px 80px);
+  border-radius: 6px;
+}
+.train-door {
+  width: 47px;
+  height: 85px;
+  border: 2px solid #293025;
+  border-bottom: 0;
+  border-radius: 5px 5px 0 0;
+  align-self: flex-end;
+  background: linear-gradient(90deg, transparent 49%, #293025 49% 52%, transparent 52%);
+  flex-shrink: 0;
+}
+.train-car i {
+  position: absolute;
+  bottom: -20px;
+  left: 25%;
+  width: 20px;
+  height: 20px;
+  background: #293025;
+  border: 4px solid var(--paper);
+  border-radius: 50%;
+}
+.train-car i:last-child {
+  left: 75%;
+}
+.train-departing {
+  animation: train-darken 0.15s both;
+}
+.train-departing .train-car {
+  animation: train-enter 0.48s cubic-bezier(0.2, 0.65, 0.4, 1) both;
+}
+.train-arriving {
+  animation: train-reveal 0.55s both;
+}
+.train-arriving .train-car {
+  animation: train-exit 0.5s cubic-bezier(0.5, 0, 0.8, 0.4) both;
+}
+@keyframes train-enter {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes train-exit {
+  to {
+    transform: translateX(110%);
+  }
+}
+@keyframes train-darken {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes train-reveal {
+  0%,
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (max-width: 760px) {
+  .atlas-header nav::after,
+  .atlas-header nav a::before {
+    display: none;
+  }
+  .departures {
+    padding-top: 40px;
+    padding-bottom: 45px;
+  }
+  .departures-heading {
+    align-items: center;
+    margin-bottom: 22px;
+  }
+  .departures-heading .eyebrow {
+    max-width: 200px;
+    font-size: 9px;
+  }
+  .junction-mark {
+    width: 60px;
+    transform: scale(0.75);
+    transform-origin: right center;
+  }
+  .departure-panel {
+    padding: 0 15px;
+  }
+  .departure-columns,
+  .departure-row {
+    grid-template-columns: 32px minmax(0, 1fr) 39px;
+    gap: 12px;
+  }
+  .departure-columns {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+  .departure-columns span:nth-child(3) {
+    display: none;
+  }
+  .departure-row {
+    min-height: 100px;
+    padding: 18px 0;
+  }
+  .route-bullet {
+    width: 31px;
+    height: 31px;
+    font-size: 19px;
+  }
+  .departure-destination strong {
+    font-size: 21px;
+  }
+  .departure-destination small {
+    font-size: 10px;
+  }
+  .departure-service {
+    display: none;
+  }
+  .departure-track {
+    font-size: 11px;
+  }
+  .atlas-footer::before {
+    left: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .departure-row,
+  .departure-row::after {
+    transition: none;
+  }
+  .train-crossing {
+    display: none;
+  }
+}

@@ -1,3 +1,5 @@
+@import url('/transit.css');
+
 @font-face {
   font-family: DM;
   src: url('/fonts/dm-sans.woff2') format('woff2');

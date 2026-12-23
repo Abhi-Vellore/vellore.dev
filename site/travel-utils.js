@@ -68,12 +68,26 @@ export function clusterStops(stops, scaleX, scaleY) {
     if (members.length === 1) return members[0];
     const countries = new Set(members.map((p) => p.country));
     const areas = new Set(members.map((p) => p.area));
+    const allCountry = stops.filter((p) => p.country === members[0].country).length;
+    const shortName = (p) => p.label.split(' & ')[0];
+    const specificLabel =
+      members.length === 2
+        ? members.map(shortName).join(' & ')
+        : `${shortName(members[0])} + ${members.length - 1}`;
     const label =
-      areas.size === 1
-        ? members[0].area
-        : countries.size === 1
-          ? members[0].country
-          : 'Explore these places';
+      countries.size === 1 && members.length === allCountry
+        ? members[0].country
+        : areas.size === 1 && members[0].area !== members[0].country
+          ? members[0].area
+          : countries.size === 1
+            ? specificLabel
+            : members.every((p) => p.coordinates[0] < -30)
+              ? `${point[0] < 230 ? 'Western' : 'Eastern'} N. America`
+              : members.every((p) => p.coordinates[0] > 40)
+                ? 'Asia'
+                : members.every((p) => p.coordinates[0] < 40)
+                  ? 'Europe'
+                  : 'Europe & Asia';
     return {
       id: `cluster-${members[0].id}`,
       label,
@@ -102,6 +116,24 @@ export function validateNotes(value, stopIds) {
         throw new Error('A note has an invalid or oversized field.');
     }
     result[id] = { title: note.title || '', date: note.date || '', body: note.body || '' };
+    if (note.photos !== undefined) {
+      if (!Array.isArray(note.photos) || note.photos.length > 40)
+        throw new Error('A destination can have up to 40 photos.');
+      result[id].photos = note.photos.map((photo) => {
+        if (!photo || typeof photo !== 'object') throw new Error('Invalid photo.');
+        for (const [key, limit] of [
+          ['src', 2000],
+          ['alt', 500],
+          ['caption', 2000],
+        ]) {
+          if (typeof photo[key] !== 'string' || photo[key].length > limit)
+            throw new Error('A photo has an invalid or oversized field.');
+        }
+        if (photo.src && !/^(\/[^/\\]|https:\/\/)/.test(photo.src))
+          throw new Error('Use a local /photos/ path or an HTTPS photo URL.');
+        return { src: photo.src, alt: photo.alt, caption: photo.caption };
+      });
+    }
   }
   return result;
 }

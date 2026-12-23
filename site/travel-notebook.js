@@ -1,8 +1,9 @@
 import { travelStops, travelCountries } from './travel-data.js';
 import { filterStops, validateNotes, writeDrafts } from './travel-utils.js';
+import { travelDestinations, destinationFor } from './travel-destinations.js';
 
 const storageKey = 'vellore-travel-notes-v1';
-const ids = travelStops.map((p) => p.id);
+const ids = [...new Set([...travelStops, ...travelDestinations].map((p) => p.id))];
 
 export function initTravel({ onSelect, onFilter, onCountry }) {
   const writing = new URLSearchParams(location.search).get('write') === '1';
@@ -17,6 +18,8 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
   let published = {};
   let drafts = {};
   let storageAvailable = true;
+  let filtered = travelDestinations;
+  let photos = [];
   function readDrafts() {
     // Read the original single-key format too, so existing browser drafts survive.
     const saved = validateNotes(JSON.parse(localStorage.getItem(storageKey) || '{}'), ids);
@@ -46,7 +49,8 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
     travelStops.filter((p) => p.kind !== 'transit').map((p) => p.countryCode),
   ).size;
   document.querySelector('#travel-total').textContent =
-    `${travelStops.length} places · ${countriesVisited} countries · every stop counts.`;
+    `${travelDestinations.length} destinations · ${countriesVisited} countries`;
+  document.querySelector('#destination-count').textContent = travelDestinations.length;
   for (const [code, label] of Object.entries(travelCountries)) {
     const option = document.createElement('option');
     option.value = code;
@@ -54,7 +58,7 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
     country.append(option);
   }
   function renderList(notify = true) {
-    const filtered = filterStops(travelStops, search.value, country.value);
+    filtered = filterStops(travelDestinations, search.value, country.value);
     const focused = list.contains(document.activeElement)
       ? document.activeElement.dataset.place
       : null;
@@ -80,9 +84,123 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
     list.scrollTop = scrollTop;
     if (focused)
       list.querySelector(`[data-place="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
-    count.textContent = `${filtered.length} of ${travelStops.length} places`;
+    count.textContent = `${filtered.length} ${filtered.length === 1 ? 'destination' : 'destinations'}`;
+    const isFiltered = !!search.value.trim() || country.value !== 'all';
+    const index = document.querySelector('.destination-index');
+    index.hidden = !filtered.length;
+    if (isFiltered) index.open = true;
+    document.querySelector('#destination-count').textContent = filtered.length;
+    document.querySelector('#destination-index-title').textContent = isFiltered
+      ? 'Matching destinations'
+      : 'All destinations';
     document.querySelector('#no-results').hidden = filtered.length > 0;
+    renderGallery();
     if (notify) onFilter(filtered);
+  }
+  function photoFigure(photo) {
+    const figure = document.createElement('figure');
+    const img = document.createElement('img');
+    img.src = photo.src;
+    img.alt = photo.alt;
+    img.loading = 'lazy';
+    img.referrerPolicy = 'no-referrer';
+    img.decoding = 'async';
+    const caption = document.createElement('figcaption');
+    caption.textContent = photo.caption;
+    img.addEventListener('error', () => {
+      img.hidden = true;
+      figure.classList.add('photo-unavailable');
+      caption.textContent = `Photo unavailable${photo.caption ? ` · ${photo.caption}` : ''}`;
+    });
+    figure.append(img, caption);
+    return figure;
+  }
+  function renderGallery() {
+    const gallery = document.querySelector('#notebook-gallery');
+    gallery.replaceChildren();
+    const notes = writing ? { ...published, ...drafts } : published;
+    for (const place of filtered) {
+      const keys = [...new Set([place.id, ...place.sources.map((p) => p.id)])];
+      const frames = keys.flatMap((id) => (notes[id]?.photos || []).filter((p) => p.src));
+      if (!frames.length) continue;
+      const article = document.createElement('article');
+      article.className = 'notebook-entry';
+      const link = document.createElement('a');
+      link.href = `?${writing ? 'write=1&' : ''}place=${encodeURIComponent(place.id)}#notebook-page`;
+      const heading = document.createElement('h3');
+      heading.textContent = place.label;
+      link.append(heading);
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        onSelect(place.id);
+        document.querySelector('#notebook-page').scrollIntoView({ block: 'start' });
+      });
+      article.append(link, ...frames.map(photoFigure));
+      gallery.append(article);
+    }
+    if (!gallery.children.length && filtered.length) {
+      const empty = document.createElement('div');
+      empty.className = 'notebook-developing';
+      const number = document.createElement('span');
+      number.className = 'film-counter';
+      number.textContent = '01 / —';
+      const heading = document.createElement('h3');
+      heading.textContent = 'A notebook in the making.';
+      const text = document.createElement('p');
+      text.textContent =
+        'Photographs and captions will find their way here. For now, the map is the index.';
+      empty.append(number, heading, text);
+      gallery.append(empty);
+    }
+  }
+  function renderPhotoEditor() {
+    const editor = document.querySelector('#photo-editor');
+    editor.replaceChildren();
+    photos.forEach((photo, index) => {
+      const group = document.createElement('fieldset');
+      const legend = document.createElement('legend');
+      legend.textContent = `FRAME ${String(index + 1).padStart(2, '0')}`;
+      group.append(legend);
+      for (const [key, label, limit] of [
+        ['src', 'Photo path or HTTPS URL', 2000],
+        ['alt', 'Describe the photo', 500],
+        ['caption', 'Caption', 2000],
+      ]) {
+        const caption = document.createElement('label');
+        caption.textContent = label;
+        const input = document.createElement(key === 'caption' ? 'textarea' : 'input');
+        input.value = photo[key];
+        input.maxLength = limit;
+        input.addEventListener('input', () => {
+          photo[key] = input.value;
+        });
+        caption.append(input);
+        group.append(caption);
+      }
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.textContent = 'Remove this frame';
+      remove.addEventListener('click', () => {
+        document.querySelector('#caption-desk').hidden = true;
+        photos.splice(index, 1);
+        saveForm();
+        renderPhotoEditor();
+      });
+      group.append(remove);
+      editor.append(group);
+    });
+  }
+  function saveForm() {
+    if (!selected) return;
+    const note = {
+      ...Object.fromEntries(fields.map((field) => [field, form.elements[field].value])),
+      photos,
+    };
+    try {
+      persist(validateNotes({ [selected]: note }, ids));
+    } catch (error) {
+      status.textContent = error.message;
+    }
   }
   function renderNote() {
     if (!selected) return;
@@ -95,14 +213,18 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
     }
     const story = published[selected];
     const note = writing ? drafts[selected] || story || {} : story || {};
+    photos = structuredClone(note.photos || []);
     form.hidden = !writing;
     document.querySelector('#published-note').hidden = writing;
     for (const field of fields) form.elements[field].value = note[field] || '';
-    document.querySelector('#story-title').textContent = story?.title || 'A story still to tell.';
+    document.querySelector('#story-title').textContent = story?.title || 'Notes to come.';
     document.querySelector('#story-date').textContent = story?.date || '';
     document.querySelector('#story-body').textContent =
-      story?.body ||
-      'This place is on the map. The memories and field notes will go here, in my own words.';
+      story?.body || 'The photographs and words will go here.';
+    document
+      .querySelector('#story-photos')
+      .replaceChildren(...(story?.photos || []).filter((p) => p.src).map(photoFigure));
+    if (writing) renderPhotoEditor();
     status.textContent = !storageAvailable
       ? 'Browser storage is unavailable. Export your notes before leaving.'
       : drafts[selected]
@@ -133,9 +255,60 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
   }
   form.addEventListener('submit', (event) => event.preventDefault());
   form.addEventListener('input', () => {
-    if (!selected) return;
-    const note = Object.fromEntries(fields.map((field) => [field, form.elements[field].value]));
-    persist({ [selected]: note });
+    document.querySelector('#caption-desk').hidden = true;
+    saveForm();
+  });
+  form.addEventListener('change', renderGallery);
+  document.querySelector('#add-photo').addEventListener('click', () => {
+    document.querySelector('#caption-desk').hidden = true;
+    if (photos.length >= 40) {
+      status.textContent = 'This destination already has 40 photos.';
+      return;
+    }
+    photos.push({ src: '', alt: '', caption: '' });
+    saveForm();
+    renderPhotoEditor();
+    document.querySelector('#photo-editor fieldset:last-child input').focus();
+  });
+  document.querySelector('#open-caption-desk').addEventListener('click', () => {
+    const desk = document.querySelector('#caption-desk');
+    desk.hidden = !desk.hidden;
+    if (desk.hidden) return;
+    if (storageAvailable) {
+      try {
+        drafts = { ...drafts, ...readDrafts() };
+      } catch {
+        storageAvailable = false;
+      }
+    }
+    const container = document.querySelector('#caption-fields');
+    container.replaceChildren();
+    for (const [id, note] of Object.entries({ ...published, ...drafts })) {
+      if (!(note.photos || []).length) continue;
+      const heading = document.createElement('h4');
+      heading.textContent = destinationFor(id)?.label || id;
+      container.append(heading);
+      note.photos.forEach((photo, index) => {
+        const label = document.createElement('label');
+        label.textContent = `${heading.textContent} / Frame ${index + 1}`;
+        const input = document.createElement('textarea');
+        input.value = photo.caption;
+        input.maxLength = 2000;
+        input.addEventListener('input', () => {
+          // Read this destination afresh: editing another frame must not roll back
+          // text typed into the regular editor while the desk is open.
+          const next = structuredClone(drafts[id] || published[id]);
+          if (!next.photos[index]) return;
+          next.photos[index].caption = input.value;
+          persist({ [id]: next });
+          if (selected === id) renderNote();
+        });
+        label.append(input);
+        container.append(label);
+      });
+    }
+    if (!container.children.length)
+      container.textContent = 'Add photos to a destination first. Every caption will appear here.';
   });
   document.querySelector('#export-notes').addEventListener('click', () => {
     if (storageAvailable) {
@@ -178,6 +351,8 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
       }
       const saved = persist(imported);
       const saveStatus = status.textContent;
+      document.querySelector('#caption-desk').hidden = true;
+      renderGallery();
       renderNote();
       status.textContent = saved
         ? 'Notes imported as browser drafts. Nothing has been published.'
@@ -205,6 +380,7 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
     })
     .then((notes) => {
       published = validateNotes(notes, ids);
+      renderGallery();
       renderNote();
     })
     .catch(() => {
@@ -233,11 +409,18 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
       renderList(false);
     },
     select(id) {
+      document.querySelector('#caption-desk').hidden = true;
       selected = id;
       document.querySelector('#selected-place-link').hidden = false;
-      document.querySelector('#selected-place-name').textContent = travelStops.find(
-        (p) => p.id === id,
-      ).label;
+      const place = destinationFor(id);
+      document.querySelector('#selected-place-name').textContent = place.label;
+      document.querySelector('#place-kicker').textContent =
+        `${place.country.toUpperCase()} / TRAVEL NOTEBOOK`;
+      document.querySelector('#place-title').textContent = place.label;
+      document.querySelector('#place-description').textContent =
+        place.kind === 'transit'
+          ? 'Seen in transit, rather than a ground visit.'
+          : 'Photographs & field notes';
       document.querySelector('#notes-empty').hidden = true;
       document.querySelector('#notes-content').hidden = false;
       const url = new URL(location.href);
@@ -252,6 +435,7 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
       country.value = code;
       search.value = '';
       renderList();
+      onCountry(code);
     },
   };
 }

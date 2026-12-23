@@ -1,3 +1,5 @@
+import './departures.js';
+
 const clock = document.querySelector('#local-time');
 function tick() {
   if (clock)
