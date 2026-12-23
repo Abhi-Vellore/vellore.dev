@@ -1,3 +1,7 @@
+@view-transition {
+  navigation: auto;
+}
+
 /* A system of tracks and junctions, not just a transit palette. */
 .atlas-header nav {
   position: relative;
@@ -218,114 +222,131 @@
   margin: 18px 0 0;
 }
 .train-crossing {
+  --frame: clamp(14px, 3vw, 44px);
   position: fixed;
   inset: 0;
   z-index: 10000;
   pointer-events: none;
   overflow: hidden;
-  background: #293025;
   color: var(--paper);
-  display: grid;
-  align-content: center;
-  gap: 45px;
+  view-transition-name: carriage;
 }
 .train-station-sign {
-  padding: 0 10vw;
+  position: absolute;
+  top: 18px;
+  left: calc(var(--frame) + 10px);
+  right: calc(var(--frame) + 10px);
+  display: flex;
+  align-items: center;
+  gap: 13px;
 }
 .train-station-sign small {
   display: block;
-  font: 11px var(--mono);
-  letter-spacing: 2px;
-  margin-bottom: 15px;
+  font: 9px var(--mono);
+  letter-spacing: 1.6px;
+  margin-bottom: 3px;
   color: var(--yellow);
 }
 .train-station-sign strong {
-  font: 500 clamp(35px, 6vw, 80px) var(--display);
-  letter-spacing: -0.04em;
+  font: 500 clamp(19px, 2.1vw, 29px) var(--display);
+  letter-spacing: -0.025em;
 }
-.train-car {
-  position: relative;
-  height: 120px;
-  width: 130vw;
-  margin-left: -15vw;
-  background: #d7d9ca;
-  border-block: 7px solid #f4f2e9;
-  display: flex;
-  align-items: center;
-  gap: 4vw;
-  padding: 0 12vw;
-  box-shadow:
-    inset 0 -12px var(--red),
-    0 15px 0 -12px var(--paper);
-}
-.train-windows {
-  height: 46px;
-  flex: 1;
-  background: repeating-linear-gradient(90deg, #293025 0 65px, transparent 65px 80px);
-  border-radius: 6px;
-}
-.train-door {
-  width: 47px;
-  height: 85px;
-  border: 2px solid #293025;
-  border-bottom: 0;
-  border-radius: 5px 5px 0 0;
-  align-self: flex-end;
-  background: linear-gradient(90deg, transparent 49%, #293025 49% 52%, transparent 52%);
+.train-line {
+  display: grid;
+  place-content: center;
   flex-shrink: 0;
-}
-.train-car i {
-  position: absolute;
-  bottom: -20px;
-  left: 25%;
-  width: 20px;
-  height: 20px;
-  background: #293025;
-  border: 4px solid var(--paper);
+  width: 35px;
+  height: 35px;
   border-radius: 50%;
+  background: var(--yellow);
+  color: var(--ink);
+  font: 700 23px var(--display);
 }
-.train-car i:last-child {
-  left: 75%;
+.train-direction {
+  margin-left: auto;
+  font: 32px var(--display);
 }
-.train-departing {
-  animation: train-darken 0.15s both;
+.carriage-window {
+  position: absolute;
+  inset: 82px var(--frame) 52px;
+  border: 9px solid #cdd1c2;
+  border-radius: 31px;
+  box-shadow: 0 0 0 100vmax #293025;
 }
-.train-departing .train-car {
-  animation: train-enter 0.48s cubic-bezier(0.2, 0.65, 0.4, 1) both;
+.carriage-window::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 2px solid #293025;
+  border-radius: 20px;
+}
+.carriage-rail {
+  position: absolute;
+  left: calc(var(--frame) + 15px);
+  right: calc(var(--frame) + 15px);
+  bottom: 20px;
+  height: 7px;
+  border-block: 2px solid #cdd1c2;
+}
+.carriage-rail::before,
+.carriage-rail::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 24%;
+  width: 13px;
+  height: 15px;
+  border: 2px solid #cdd1c2;
+  border-radius: 4px;
+  background: var(--ink);
+}
+.carriage-rail::after {
+  left: 74%;
 }
 .train-arriving {
-  animation: train-reveal 0.55s both;
+  animation: carriage-open 0.08s linear 0.24s both;
 }
-.train-arriving .train-car {
-  animation: train-exit 0.5s cubic-bezier(0.5, 0, 0.8, 0.4) both;
+html.train-riding-in::view-transition-group(root),
+html.train-riding-in::view-transition-group(carriage),
+html.train-riding-in::view-transition-new(carriage) {
+  animation: none;
 }
-@keyframes train-enter {
+html.train-riding-in::view-transition-old(carriage) {
+  animation: none;
+  opacity: 0;
+}
+html.train-riding-in::view-transition-old(root) {
+  animation: station-depart 0.22s cubic-bezier(0.35, 0, 0.2, 1) both;
+  mix-blend-mode: normal;
+}
+html.train-riding-in::view-transition-new(root) {
+  animation: station-arrive 0.22s cubic-bezier(0.35, 0, 0.2, 1) both;
+  mix-blend-mode: normal;
+}
+html.train-fallback :is(main, .atlas-header, .atlas-footer) {
+  animation: station-arrive 0.22s cubic-bezier(0.35, 0, 0.2, 1) both;
+}
+@keyframes station-depart {
   from {
-    transform: translateX(-110%);
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes station-arrive {
+  from {
+    transform: translateX(100%);
   }
   to {
     transform: translateX(0);
   }
 }
-@keyframes train-exit {
-  to {
-    transform: translateX(110%);
-  }
-}
-@keyframes train-darken {
+@keyframes carriage-open {
   from {
-    opacity: 0;
+    opacity: 1;
   }
   to {
-    opacity: 1;
-  }
-}
-@keyframes train-reveal {
-  0%,
-  30% {
-    opacity: 1;
-  }
-  100% {
     opacity: 0;
   }
 }
@@ -392,6 +413,9 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
   .departure-row,
   .departure-row::after {
     transition: none;

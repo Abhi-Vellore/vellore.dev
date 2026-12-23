@@ -105,15 +105,23 @@ function train(destination, arriving = false) {
   const sign = document.createElement('div');
   sign.className = 'train-station-sign';
   const small = document.createElement('small');
-  small.textContent = arriving ? 'NOW ARRIVING' : 'NEXT STOP';
+  small.textContent = arriving ? 'NOW ARRIVING' : 'NEXT STATION';
   const name = document.createElement('strong');
   name.textContent = destination;
-  sign.append(small, name);
-  const car = document.createElement('div');
-  car.className = 'train-car';
-  car.innerHTML =
-    '<span class="train-door"></span><span class="train-windows"></span><span class="train-door"></span><i></i><i></i>';
-  overlay.append(sign, car);
+  const copy = document.createElement('div');
+  copy.append(small, name);
+  const badge = document.createElement('span');
+  badge.className = 'train-line';
+  badge.textContent = routes.find((route) => route.name === destination)?.badge || '→';
+  const direction = document.createElement('span');
+  direction.className = 'train-direction';
+  direction.textContent = '→';
+  sign.append(badge, copy, direction);
+  const window = document.createElement('div');
+  window.className = 'carriage-window';
+  const rail = document.createElement('div');
+  rail.className = 'carriage-rail';
+  overlay.append(window, sign, rail);
   document.body.append(overlay);
   return overlay;
 }
@@ -122,7 +130,13 @@ try {
   sessionStorage.removeItem('atlas-arrival');
   if (saved?.path === location.pathname && Date.now() - saved.at < 5000 && !motion.matches) {
     const overlay = train(saved.name, true);
-    setTimeout(() => overlay.remove(), 600);
+    document.documentElement.classList.add('train-riding-in');
+    if (!('CSSViewTransitionRule' in window))
+      document.documentElement.classList.add('train-fallback');
+    setTimeout(() => {
+      overlay.remove();
+      document.documentElement.classList.remove('train-riding-in', 'train-fallback');
+    }, 360);
   }
 } catch {
   /* Navigation never depends on browser storage. */
@@ -162,7 +176,9 @@ document.addEventListener('click', (event) => {
   } catch {
     /* Fall back to the departure only. */
   }
-  setTimeout(() => location.assign(url.href), 480);
+  // Navigate immediately. Cross-document view transitions carry the stationary
+  // carriage frame across the load while the two stations move past its window.
+  location.assign(url.href);
 });
 window.addEventListener('pageshow', () => {
   leaving = false;
