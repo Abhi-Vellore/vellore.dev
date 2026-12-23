@@ -112,9 +112,9 @@ function select(id, recenter = false) {
   const place = destinationFor(id);
   if (!place) return;
   selected = place.id;
-  // Old individual-place notes and URLs remain addressable in the writer.
-  const writing = new URLSearchParams(location.search).get('write') === '1';
-  notebook.select(writing ? id : place.id);
+  // Group the map marker, not the note key: old public links and drafts keep
+  // opening their original notebook entries.
+  notebook.select(id);
   if (recenter) move(fitStops([place], aspect(), 24));
   makePins();
 }

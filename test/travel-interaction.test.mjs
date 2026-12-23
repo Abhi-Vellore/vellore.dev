@@ -2,6 +2,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { initTravel } from '../site/travel-notebook.js';
 
+test('legacy public links keep the original published note inside its destination group', async (t) => {
+  const env = browser(t, {
+    query: '?place=mahwah',
+    notes: { mahwah: { title: 'An existing notebook', body: 'An existing story' } },
+  });
+  await import('../site/journey.js?legacy-note-regression');
+  await env.settle();
+  assert.equal(env.get('#place-title').textContent, 'New Jersey');
+  assert.equal(env.get('#story-title').textContent, 'An existing notebook');
+  assert.equal(env.get('#story-body').textContent, 'An existing story');
+  assert.equal(new URL(location.href).searchParams.get('place'), 'mahwah');
+});
+
 // A small DOM fixture for the notebook controller's input/storage/navigation
 // contracts. Layout, real pointer gestures and animation remain browser-tested.
 function browser(t, { query = '', notes = {}, drafts = {} } = {}) {

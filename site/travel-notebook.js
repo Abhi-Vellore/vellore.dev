@@ -69,7 +69,7 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
       button.type = 'button';
       button.className = 'travel-stop';
       button.dataset.place = place.id;
-      if (place.id === selected) button.setAttribute('aria-current', 'step');
+      if (place.id === destinationFor(selected)?.id) button.setAttribute('aria-current', 'step');
       const title = document.createElement('strong');
       title.textContent = place.label;
       const area = document.createElement('small');
