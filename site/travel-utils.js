@@ -97,6 +97,8 @@ export function clusterStops(stops, scaleX, scaleY) {
   });
 }
 
+export const isPhotoSource = (src) => !src || /^(\/[^/\\]|https:\/\/)/.test(src);
+
 export function validateNotes(value, stopIds) {
   if (!value || typeof value !== 'object' || Array.isArray(value))
     throw new Error('Choose an exported notes file.');
@@ -129,7 +131,7 @@ export function validateNotes(value, stopIds) {
           if (typeof photo[key] !== 'string' || photo[key].length > limit)
             throw new Error('A photo has an invalid or oversized field.');
         }
-        if (photo.src && !/^(\/[^/\\]|https:\/\/)/.test(photo.src))
+        if (!isPhotoSource(photo.src))
           throw new Error('Use a local /photos/ path or an HTTPS photo URL.');
         return { src: photo.src, alt: photo.alt, caption: photo.caption };
       });

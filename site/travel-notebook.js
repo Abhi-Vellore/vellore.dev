@@ -1,5 +1,5 @@
 import { travelStops, travelCountries } from './travel-data.js';
-import { filterStops, validateNotes, writeDrafts } from './travel-utils.js';
+import { filterStops, validateNotes, writeDrafts, isPhotoSource } from './travel-utils.js';
 import { travelDestinations, destinationFor } from './travel-destinations.js';
 
 const storageKey = 'vellore-travel-notes-v1';
@@ -192,12 +192,22 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
   }
   function saveForm() {
     if (!selected) return;
+    const unfinishedPaths = photos.some((photo) => !isPhotoSource(photo.src));
+    const previous = drafts[selected] || published[selected];
     const note = {
       ...Object.fromEntries(fields.map((field) => [field, form.elements[field].value])),
-      photos,
+      // Typing an incomplete replacement path must not block unrelated text
+      // edits or discard the last usable photo. Keep the typed path in the form.
+      photos: photos.map((photo, index) => ({
+        ...photo,
+        src: isPhotoSource(photo.src) ? photo.src : previous?.photos?.[index]?.src || '',
+      })),
     };
     try {
-      persist(validateNotes({ [selected]: note }, ids));
+      const saved = persist(validateNotes({ [selected]: note }, ids));
+      if (saved && unfinishedPaths)
+        status.textContent =
+          'Text and captions saved in this browser. Finish each photo path to save it.';
     } catch (error) {
       status.textContent = error.message;
     }
