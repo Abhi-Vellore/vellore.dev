@@ -6,6 +6,14 @@ import { clusterStops, validateNotes, filterStops } from '../site/travel-utils.j
 import { constrainCamera, worldCamera } from '../site/travel-camera.js';
 import { touchIntent } from '../site/travel-gestures.js';
 
+test('even the closest destinations separate at maximum zoom on a narrow phone', () => {
+  const pixels = 288;
+  const camera = constrainCamera({ x: 0, y: 0, width: 0.1 }, pixels / 219);
+  const groups = clusterStops(travelDestinations, pixels / camera.width, pixels / camera.width);
+  assert.equal(groups.length, travelDestinations.length);
+  assert.ok(groups.every((place) => !place.members));
+});
+
 test('grouped destination search still finds every underlying place label', () => {
   for (const [query, id] of [
     ['Shibuya', 'tokyo'],
@@ -61,7 +69,7 @@ test('zoom-out is bounded by the whole world and panning cannot lose the map', (
     assert.ok(world.x <= 0 && world.x + world.width >= 1000);
     assert.ok(world.y <= 0 && world.y + world.height >= 500);
     const close = constrainCamera({ x: 4000, y: 4000, width: 0.1 }, aspect);
-    assert.equal(close.width, 8);
+    assert.equal(close.width, 4);
     assert.ok(close.x >= 0 && close.x + close.width <= 1000.0001);
     assert.ok(close.y >= 0 && close.y + close.height <= 500.0001);
   }

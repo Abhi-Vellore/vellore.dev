@@ -2,7 +2,7 @@ import { project } from './journey-data.js';
 import { travelDestinations, destinationFor } from './travel-destinations.js';
 import { clusterStops, fitStops } from './travel-utils.js';
 import { initTravel } from './travel-notebook.js';
-import { worldCamera, constrainCamera } from './travel-camera.js';
+import { worldCamera, constrainCamera, MIN_CAMERA_WIDTH } from './travel-camera.js';
 import { touchIntent } from './travel-gestures.js';
 
 const stage = document.querySelector('#atlas-stage');
@@ -60,7 +60,7 @@ function makePins() {
     label.textContent = place.label;
     button.append(dot, label);
     button.addEventListener('click', () => {
-      if (place.members) move(fitStops(place.members, aspect(), 8));
+      if (place.members) move(fitStops(place.members, aspect(), MIN_CAMERA_WIDTH));
       else select(place.id);
     });
     pins.append(button);
