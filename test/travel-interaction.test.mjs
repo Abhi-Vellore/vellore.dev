@@ -2,6 +2,70 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { initTravel } from '../site/travel-notebook.js';
 
+test('a skipped native transition uses the short incoming-page fallback and clears the frame', async (t) => {
+  const env = browser(t);
+  sessionStorage.setItem(
+    'atlas-arrival',
+    JSON.stringify({ path: '/travel.html', name: 'Further afield', at: Date.now() }),
+  );
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  await import('../site/departures.js?skipped-lifecycle-regression');
+  const reveal = new Event('pagereveal');
+  Object.assign(reveal, {
+    viewTransition: {
+      ready: Promise.reject(new Error('Viewport changed')),
+      finished: Promise.resolve(),
+    },
+  });
+  window.dispatchEvent(reveal);
+  await env.settle();
+  assert.ok(document.documentElement.classList.contains('train-fallback'));
+  t.mock.timers.tick(220);
+  t.mock.timers.tick(80);
+  assert.equal(document.documentElement.classList.contains('train-fallback'), false);
+  assert.equal(document.documentElement.classList.contains('train-riding-in'), false);
+  assert.equal(document.body.children.length, 0);
+});
+
+test('arrival state waits for the real native transition even when capture is delayed', async (t) => {
+  const env = browser(t);
+  sessionStorage.setItem(
+    'atlas-arrival',
+    JSON.stringify({ path: '/travel.html', name: 'Further afield', at: Date.now() }),
+  );
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  await import('../site/departures.js?native-lifecycle-regression');
+  let ready, finished;
+  const transition = {
+    ready: new Promise((resolve) => {
+      ready = resolve;
+    }),
+    finished: new Promise((resolve) => {
+      finished = resolve;
+    }),
+  };
+  const reveal = new Event('pagereveal');
+  Object.assign(reveal, { viewTransition: transition });
+  window.dispatchEvent(reveal);
+  t.mock.timers.tick(1000);
+  assert.ok(
+    document.documentElement.classList.contains('train-riding-in'),
+    'do not expire while the native snapshot is pending',
+  );
+  ready();
+  await env.settle();
+  t.mock.timers.tick(1000);
+  assert.ok(
+    document.documentElement.classList.contains('train-riding-in'),
+    'do not truncate a running native ride',
+  );
+  finished();
+  await env.settle();
+  t.mock.timers.tick(100);
+  assert.equal(document.documentElement.classList.contains('train-riding-in'), false);
+  assert.equal(document.body.children.length, 0);
+});
+
 test('removing another frame cannot exchange an unfinished photo path and caption', async (t) => {
   const note = {
     photos: [
@@ -93,13 +157,25 @@ function browser(t, { query = '', notes = {}, drafts = {} } = {}) {
       this.attributes = new Map();
       this.value = '';
       this.scrollTop = 0;
-      this.classList = { add() {} };
+      const classes = new Set();
+      this.classList = {
+        add: (...names) => names.forEach((name) => classes.add(name)),
+        remove: (...names) => names.forEach((name) => classes.delete(name)),
+        contains: (name) => classes.has(name),
+      };
     }
     append(...children) {
+      children.forEach((child) => {
+        child.parentElement = this;
+      });
       this.children.push(...children);
     }
     replaceChildren(...children) {
       this.children = children;
+    }
+    remove() {
+      if (this.parentElement)
+        this.parentElement.children = this.parentElement.children.filter((child) => child !== this);
     }
     setAttribute(name, value) {
       this.attributes.set(name, value);
@@ -157,8 +233,16 @@ function browser(t, { query = '', notes = {}, drafts = {} } = {}) {
   const frames = new Map();
   let frameId = 0;
   const resize = [];
+  const documentEvents = new EventTarget();
+  const windowEvents = new EventTarget();
+  windowEvents.onpagereveal = null;
+  windowEvents.CSSViewTransitionRule = class {};
+  const session = new Map();
   const globals = {
     document: {
+      body: new Element('body'),
+      documentElement: new Element('html'),
+      addEventListener: documentEvents.addEventListener.bind(documentEvents),
       querySelector: get,
       querySelectorAll: () => [],
       createElement: (tag) => new Element(tag),
@@ -173,6 +257,12 @@ function browser(t, { query = '', notes = {}, drafts = {} } = {}) {
       },
     },
     localStorage: storage,
+    sessionStorage: {
+      getItem: (key) => session.get(key) ?? null,
+      setItem: (key, value) => session.set(key, value),
+      removeItem: (key) => session.delete(key),
+    },
+    window: windowEvents,
     fetch: async () => ({ ok: true, json: async () => notes }),
     matchMedia: () => ({ matches: false }),
     requestAnimationFrame: (callback) => {

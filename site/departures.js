@@ -131,12 +131,30 @@ try {
   if (saved?.path === location.pathname && Date.now() - saved.at < 5000 && !motion.matches) {
     const overlay = train(saved.name, true);
     document.documentElement.classList.add('train-riding-in');
-    if (!('CSSViewTransitionRule' in window))
+    const finish = () => {
+      overlay.classList.add('carriage-opening');
+      setTimeout(() => {
+        overlay.remove();
+        document.documentElement.classList.remove('train-riding-in', 'train-fallback');
+      }, 80);
+    };
+    const fallback = () => {
       document.documentElement.classList.add('train-fallback');
-    setTimeout(() => {
-      overlay.remove();
-      document.documentElement.classList.remove('train-riding-in', 'train-fallback');
-    }, 360);
+      setTimeout(finish, 220);
+    };
+    if ('onpagereveal' in window) {
+      window.addEventListener(
+        'pagereveal',
+        (event) => {
+          const transition = event.viewTransition;
+          if (!transition) return fallback();
+          // Capture can be delayed by fonts, layout or the browser itself. Keep
+          // the frame and slide styles until the real transition has finished.
+          transition.ready.then(() => transition.finished.then(finish, finish), fallback);
+        },
+        { once: true },
+      );
+    } else fallback();
   }
 } catch {
   /* Navigation never depends on browser storage. */

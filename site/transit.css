@@ -303,8 +303,8 @@
 .carriage-rail::after {
   left: 74%;
 }
-.train-arriving {
-  animation: carriage-open 0.08s linear 0.24s both;
+.carriage-opening {
+  animation: carriage-open 0.08s linear both;
 }
 html.train-riding-in::view-transition-group(root),
 html.train-riding-in::view-transition-group(carriage),
@@ -325,6 +325,9 @@ html.train-riding-in::view-transition-new(root) {
 }
 html.train-fallback :is(main, .atlas-header, .atlas-footer) {
   animation: station-arrive 0.22s cubic-bezier(0.35, 0, 0.2, 1) both;
+}
+html.train-fallback {
+  overflow-x: clip;
 }
 @keyframes station-depart {
   from {
