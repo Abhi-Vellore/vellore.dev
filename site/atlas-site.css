@@ -262,10 +262,7 @@ p {
   overflow: hidden;
   background: #eeede3;
   isolation: isolate;
-  touch-action: pan-y;
-}
-.illustrated-map.pan-enabled {
-  touch-action: none;
+  touch-action: pan-y pinch-zoom;
 }
 .illustrated-map > svg {
   position: absolute;
@@ -295,17 +292,6 @@ p {
 }
 .map-actions button:hover {
   background: var(--paper);
-}
-#map-pan {
-  position: absolute;
-  top: 290px;
-  left: 20px;
-  font-size: 12px;
-  padding-inline: 13px;
-}
-#map-pan[aria-pressed='true'] {
-  background: var(--green);
-  color: var(--paper);
 }
 .zoom-controls {
   margin-left: auto;
@@ -987,9 +973,6 @@ p {
   .map-actions button {
     min-width: 38px;
     height: 38px;
-  }
-  #map-pan {
-    position: static;
   }
   .map-postcard {
     position: relative;

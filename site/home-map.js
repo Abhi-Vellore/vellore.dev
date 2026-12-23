@@ -1,4 +1,5 @@
 import { fitCamera } from './home-camera.js';
+import { touchIntent } from './travel-gestures.js';
 
 const stage = document.querySelector('#personal-map');
 const svg = document.querySelector('#personal-svg');
@@ -116,19 +117,13 @@ function zoom(
 document.querySelector('#map-in').addEventListener('click', () => zoom(1.5));
 document.querySelector('#map-out').addEventListener('click', () => zoom(1 / 1.5));
 document.querySelector('#map-reset').addEventListener('click', () => selectStop('overview'));
-document.querySelector('#map-pan').addEventListener('click', (event) => {
-  const enabled = event.currentTarget.getAttribute('aria-pressed') !== 'true';
-  event.currentTarget.setAttribute('aria-pressed', String(enabled));
-  event.currentTarget.textContent = enabled ? 'Done moving' : 'Move map';
-  stage.classList.toggle('pan-enabled', enabled);
-});
 let drag;
 svg.addEventListener('pointerdown', (event) => {
-  if (
-    event.button !== 0 ||
-    (event.pointerType === 'touch' && !stage.classList.contains('pan-enabled'))
-  )
+  if (event.pointerType === 'touch' && !event.isPrimary) {
+    endDrag();
     return;
+  }
+  if (event.button !== 0) return;
   cancelAnimationFrame(animation);
   drag = {
     id: event.pointerId,
@@ -136,18 +131,28 @@ svg.addEventListener('pointerdown', (event) => {
     y: event.clientY,
     camera: { ...camera },
     matrix: svg.getScreenCTM().inverse(),
+    touch: event.pointerType === 'touch',
   };
   svg.setPointerCapture(event.pointerId);
   stage.classList.add('dragging');
 });
 svg.addEventListener('pointermove', (event) => {
   if (!drag || event.pointerId !== drag.id) return;
+  if (drag.touch) {
+    if (!drag.intent || drag.intent === 'pending')
+      drag.intent = touchIntent(event.clientX - drag.x, event.clientY - drag.y);
+    if (drag.intent === 'scroll') {
+      endDrag();
+      return;
+    }
+    if (drag.intent === 'pending') return;
+  }
   const start = new DOMPoint(drag.x, drag.y).matrixTransform(drag.matrix);
   const end = new DOMPoint(event.clientX, event.clientY).matrixTransform(drag.matrix);
   camera = {
     ...drag.camera,
     x: drag.camera.x - (end.x - start.x),
-    y: drag.camera.y - (end.y - start.y),
+    y: drag.touch ? drag.camera.y : drag.camera.y - (end.y - start.y),
   };
   draw();
 });
