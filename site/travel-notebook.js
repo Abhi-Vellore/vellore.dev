@@ -156,48 +156,50 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
     }
   }
   function renderPhotoEditor() {
-    const editor = document.querySelector('#photo-editor');
-    editor.replaceChildren();
-    photos.forEach((photo, index) => {
-      const group = document.createElement('fieldset');
-      const legend = document.createElement('legend');
-      legend.textContent = `FRAME ${String(index + 1).padStart(2, '0')}`;
-      group.append(legend);
-      for (const [key, label, limit] of [
-        ['src', 'Photo path or HTTPS URL', 2000],
-        ['alt', 'Describe the photo', 500],
-        ['caption', 'Caption', 2000],
-      ]) {
-        const caption = document.createElement('label');
-        caption.textContent = label;
-        const input = document.createElement(key === 'caption' ? 'textarea' : 'input');
-        input.value = photo[key];
-        input.maxLength = limit;
-        input.addEventListener('input', () => {
-          if (key === 'src') {
-            const valid = isPhotoSource(input.value);
-            input.setAttribute('aria-invalid', String(!valid));
-            // Unfinished text belongs to this input, not the saved photo. The
-            // photo object keeps its own valid path even if frames are removed.
-            if (!valid) return;
-          }
-          photo[key] = input.value;
-        });
-        caption.append(input);
-        group.append(caption);
-      }
-      const remove = document.createElement('button');
-      remove.type = 'button';
-      remove.textContent = 'Remove this frame';
-      remove.addEventListener('click', () => {
-        document.querySelector('#caption-desk').hidden = true;
-        photos.splice(index, 1);
-        renderPhotoEditor();
-        saveForm();
+    document.querySelector('#photo-editor').replaceChildren(...photos.map(photoEditor));
+  }
+  function photoEditor(photo, index) {
+    const group = document.createElement('fieldset');
+    const legend = document.createElement('legend');
+    legend.textContent = `FRAME ${String(index + 1).padStart(2, '0')}`;
+    group.append(legend);
+    for (const [key, label, limit] of [
+      ['src', 'Photo path or HTTPS URL', 2000],
+      ['alt', 'Describe the photo', 500],
+      ['caption', 'Caption', 2000],
+    ]) {
+      const caption = document.createElement('label');
+      caption.textContent = label;
+      const input = document.createElement(key === 'caption' ? 'textarea' : 'input');
+      input.value = photo[key];
+      input.maxLength = limit;
+      input.addEventListener('input', () => {
+        if (key === 'src') {
+          const valid = isPhotoSource(input.value);
+          input.setAttribute('aria-invalid', String(!valid));
+          // Unfinished text belongs to this input, not the saved photo. The
+          // photo object keeps its own valid path even if frames are removed.
+          if (!valid) return;
+        }
+        photo[key] = input.value;
       });
-      group.append(remove);
-      editor.append(group);
+      caption.append(input);
+      group.append(caption);
+    }
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = 'Remove this frame';
+    remove.addEventListener('click', () => {
+      document.querySelector('#caption-desk').hidden = true;
+      photos.splice(photos.indexOf(photo), 1);
+      group.remove();
+      [...document.querySelector('#photo-editor').children].forEach((frame, position) => {
+        frame.firstElementChild.textContent = `FRAME ${String(position + 1).padStart(2, '0')}`;
+      });
+      saveForm();
     });
+    group.append(remove);
+    return group;
   }
   function saveForm() {
     if (!selected) return;
@@ -278,8 +280,9 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
       status.textContent = 'This destination already has 40 photos.';
       return;
     }
-    photos.push({ src: '', alt: '', caption: '' });
-    renderPhotoEditor();
+    const photo = { src: '', alt: '', caption: '' };
+    photos.push(photo);
+    document.querySelector('#photo-editor').append(photoEditor(photo, photos.length - 1));
     saveForm();
     document.querySelector('#photo-editor fieldset:last-child input').focus();
   });

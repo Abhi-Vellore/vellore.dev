@@ -2,6 +2,28 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { initTravel } from '../site/travel-notebook.js';
 
+test('adding and removing a different frame keeps unfinished input visible and marked unsaved', async (t) => {
+  const env = browser(t, {
+    query: '?write=1',
+    drafts: { tokyo: { photos: [{ src: '/photos/one.jpg', alt: '', caption: '' }] } },
+  });
+  const notebook = initTravel({ onSelect() {}, onFilter() {}, onCountry() {} });
+  await env.settle();
+  notebook.select('tokyo');
+  const src = env.get('#photo-editor').children[0].children[1].children[0];
+  src.value = 'unfinished-replacement';
+  src.dispatchEvent(new Event('input'));
+  env.get('#travel-editor').dispatchEvent(new Event('input'));
+  env.get('#add-photo').click();
+  assert.equal(env.get('#photo-editor').children[0].children[1].children[0], src);
+  assert.equal(src.value, 'unfinished-replacement');
+  env.get('#photo-editor').children[1].children.at(-1).click();
+  assert.equal(env.get('#photo-editor').children[0].children[1].children[0], src);
+  assert.equal(src.value, 'unfinished-replacement');
+  assert.equal(src.getAttribute('aria-invalid'), 'true');
+  assert.match(env.get('#draft-status').textContent, /Finish each photo path/);
+});
+
 test('a skipped native transition uses the short incoming-page fallback and clears the frame', async (t) => {
   const env = browser(t);
   sessionStorage.setItem(
@@ -169,6 +191,9 @@ function browser(t, { query = '', notes = {}, drafts = {} } = {}) {
         child.parentElement = this;
       });
       this.children.push(...children);
+    }
+    get firstElementChild() {
+      return this.children[0];
     }
     replaceChildren(...children) {
       this.children = children;
