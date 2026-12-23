@@ -174,6 +174,13 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
         input.value = photo[key];
         input.maxLength = limit;
         input.addEventListener('input', () => {
+          if (key === 'src') {
+            const valid = isPhotoSource(input.value);
+            input.setAttribute('aria-invalid', String(!valid));
+            // Unfinished text belongs to this input, not the saved photo. The
+            // photo object keeps its own valid path even if frames are removed.
+            if (!valid) return;
+          }
           photo[key] = input.value;
         });
         caption.append(input);
@@ -185,8 +192,8 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
       remove.addEventListener('click', () => {
         document.querySelector('#caption-desk').hidden = true;
         photos.splice(index, 1);
-        saveForm();
         renderPhotoEditor();
+        saveForm();
       });
       group.append(remove);
       editor.append(group);
@@ -194,16 +201,10 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
   }
   function saveForm() {
     if (!selected) return;
-    const unfinishedPaths = photos.some((photo) => !isPhotoSource(photo.src));
-    const previous = drafts[selected] || published[selected];
+    const unfinishedPaths = !!document.querySelector('#photo-editor [aria-invalid="true"]');
     const note = {
       ...Object.fromEntries(fields.map((field) => [field, form.elements[field].value])),
-      // Typing an incomplete replacement path must not block unrelated text
-      // edits or discard the last usable photo. Keep the typed path in the form.
-      photos: photos.map((photo, index) => ({
-        ...photo,
-        src: isPhotoSource(photo.src) ? photo.src : previous?.photos?.[index]?.src || '',
-      })),
+      photos,
     };
     try {
       const saved = persist(validateNotes({ [selected]: note }, ids));
@@ -278,8 +279,8 @@ export function initTravel({ onSelect, onFilter, onCountry }) {
       return;
     }
     photos.push({ src: '', alt: '', caption: '' });
-    saveForm();
     renderPhotoEditor();
+    saveForm();
     document.querySelector('#photo-editor fieldset:last-child input').focus();
   });
   document.querySelector('#open-caption-desk').addEventListener('click', () => {

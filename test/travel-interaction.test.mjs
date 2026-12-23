@@ -2,6 +2,30 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { initTravel } from '../site/travel-notebook.js';
 
+test('removing another frame cannot exchange an unfinished photo path and caption', async (t) => {
+  const note = {
+    photos: [
+      { src: '/photos/one.jpg', alt: 'First', caption: 'First' },
+      { src: '/photos/two.jpg', alt: 'Second', caption: 'Second' },
+    ],
+  };
+  const env = browser(t, { query: '?write=1', drafts: { tokyo: note } });
+  const notebook = initTravel({ onSelect() {}, onFilter() {}, onCountry() {} });
+  await env.settle();
+  notebook.select('tokyo');
+  const frames = env.get('#photo-editor').children;
+  const src = frames[1].children[1].children[0];
+  src.value = 'unfinished-replacement';
+  src.dispatchEvent(new Event('input'));
+  env.get('#travel-editor').dispatchEvent(new Event('input'));
+  frames[0].children.at(-1).click();
+  const draft = JSON.parse(env.storage.getItem('vellore-travel-notes-v1:tokyo'));
+  assert.equal(draft.photos.length, 1);
+  assert.equal(draft.photos[0].src, '/photos/two.jpg');
+  assert.equal(draft.photos[0].caption, 'Second');
+  assert.equal(draft.photos[0].alt, 'Second');
+});
+
 test('gallery links preserve modified clicks while ordinary clicks select the notebook', async (t) => {
   const env = browser(t, {
     notes: { tokyo: { photos: [{ src: '/photos/one.jpg', alt: '', caption: '' }] } },
@@ -95,12 +119,21 @@ function browser(t, { query = '', notes = {}, drafts = {} } = {}) {
     scrollIntoView() {}
     querySelector(selector) {
       const id = selector.match(/^\[data-place="(.*)"\]$/)?.[1];
-      return this.children.find((child) => child.dataset.place === id);
+      const value = selector.match(/^\[aria-invalid="(.*)"\]$/)?.[1];
+      for (const child of this.children) {
+        if (id !== undefined && child.dataset.place === id) return child;
+        if (value !== undefined && child.getAttribute('aria-invalid') === value) return child;
+        const nested = child.querySelector(selector);
+        if (nested) return nested;
+      }
+      return null;
     }
   }
   function get(selector) {
     if (selector === '#photo-editor fieldset:last-child input')
       return get('#photo-editor').children.at(-1).children[1].children[0];
+    const [parent, descendant] = selector.split(' ');
+    if (descendant) return get(parent).querySelector(descendant);
     if (!elements.has(selector)) elements.set(selector, new Element());
     return elements.get(selector);
   }
