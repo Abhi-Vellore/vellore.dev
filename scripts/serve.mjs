@@ -11,6 +11,10 @@ export function createSiteServer(directory) {
     '.js': 'text/javascript; charset=utf-8',
     '.svg': 'image/svg+xml',
     '.png': 'image/png',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.webp': 'image/webp',
+    '.avif': 'image/avif',
     '.woff2': 'font/woff2',
     '.json': 'application/json',
     '.webmanifest': 'application/manifest+json',
@@ -38,7 +42,7 @@ export function createSiteServer(directory) {
         'Referrer-Policy': 'strict-origin-when-cross-origin',
         'Cache-Control': 'no-cache',
         'Content-Security-Policy':
-          "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self' https://*.devin.ai https://*.devinapps.com",
+          "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self' https://*.devin.ai https://*.devinapps.com",
       });
       response.end(request.method === 'HEAD' ? undefined : content);
     } catch {

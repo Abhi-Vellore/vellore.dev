@@ -6,269 +6,211 @@
     <meta name="theme-color" content="#f4f2e9" />
     <meta
       name="description"
-      content="Abhi Vellore’s travel atlas. Places, connections, and the long way around."
+      content="A travel notebook by Abhi Vellore. Photographs, field notes, and places collected along the way."
     />
-    <meta property="og:title" content="Travel atlas — Abhi Vellore" />
-    <meta
-      property="og:description"
-      content="A little more of the world. A different kind of journey."
-    />
+    <meta property="og:title" content="Further afield — Abhi Vellore" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://vellore.dev/travel.html" />
-    <meta property="og:image" content="https://vellore.dev/social-card.png" />
     <link rel="canonical" href="https://vellore.dev/travel.html" />
-    <meta
-      property="og:image:alt"
-      content="Abhi Vellore. Good things happen at the intersections. A red route connects New Jersey and New York."
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="manifest" href="/app.webmanifest" crossorigin="use-credentials" />
-    <link rel="apple-touch-icon" href="/icon-192.png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css" />
-    <link rel="stylesheet" href="/journey.css" />
-    <title>Travel atlas — Abhi Vellore</title>
+    <link rel="stylesheet" href="/atlas-site.css" />
+    <link rel="stylesheet" href="/travel.css" />
+    <link rel="stylesheet" href="/mobile.css" media="(max-width: 760px)" />
+    <title>Further afield — Abhi Vellore</title>
+    <script src="/site.js" type="module" blocking="render"></script>
     <script src="/journey.js" type="module"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header" id="home">
-      <a class="brand" href="/#home"
-        ><span class="brand-mark" aria-hidden="true">av</span
-        ><span>Abhi Vellore<span class="brand-sub">A personal route.</span></span></a
+    <header class="atlas-header">
+      <a class="wordmark" href="/" aria-label="Abhi Vellore, home"
+        >abhi vellore<span aria-hidden="true">↗</span></a
       >
       <nav aria-label="Main navigation">
-        <a href="/#about">About</a><a href="/#work">Work</a
-        ><a href="/travel.html" aria-current="page">Travel</a
-        ><a href="/#contact" class="nav-contact">Say hello <span aria-hidden="true">↗</span></a>
+        <a href="/">Home</a><a href="/detours.html">Detours</a
+        ><a href="/travel.html" aria-current="page">Travel</a><a href="/work.html">Work & things</a
+        ><a href="/notebook.html">Notebook</a><a href="/now.html">Now / hello</a>
       </nav>
     </header>
     <main id="main">
-      <section class="atlas" id="journey" aria-labelledby="hero-title" data-atlas="travel">
-        <div class="atlas-masthead">
+      <section class="travel-page wrap" data-atlas="travel" aria-labelledby="hero-title">
+        <div class="travel-heading">
           <div>
-            <p class="mono atlas-kicker">TRAVEL ATLAS / TAKING THE SCENIC ROUTE</p>
-            <h1 id="hero-title">Further afield<span>.</span></h1>
+            <p class="eyebrow">03 / BEYOND THE FAMILIAR</p>
+            <h1 id="hero-title">Further<br /><em>afield.</em></h1>
           </div>
-          <div class="atlas-intro">
-            <p>Not just the highlights.<br />Every stop along the way.</p>
-            <span id="travel-total">A growing collection of places and field notes.</span>
+          <div class="travel-preface">
+            <span class="route-stamp" aria-hidden="true">AWAY<br />↗</span>
+            <p>A few frames. A few words. A way back to a place.</p>
+            <small id="travel-total">A growing collection of places.</small>
           </div>
         </div>
-        <div class="atlas-shell">
-          <aside class="journey-rail travel-index" aria-label="All travel destinations">
-            <div class="rail-heading">
-              <span class="mono">THE PLACE INDEX</span><span aria-hidden="true">↗</span>
+        <div class="travel-section-sign">
+          <span class="eyebrow">THE ATLAS</span
+          ><a class="text-link" href="#field-notes">Skip to the notebook ↓</a>
+        </div>
+        <div
+          class="travel-map"
+          id="atlas-stage"
+          tabindex="0"
+          aria-label="Travel map. Plus and minus to zoom, arrow keys to pan, zero to reset. On touch screens, swipe sideways to pan; swipe vertically to scroll the page."
+        >
+          <div class="travel-map-toolbar">
+            <div role="group" aria-label="Map view">
+              <button type="button" data-view="world" aria-pressed="true">The world</button
+              ><button type="button" data-view="us" aria-pressed="false">United States</button>
             </div>
-            <label for="place-search" class="mono">FIND A PLACE</label>
-            <input
+            <span class="eyebrow">PLACES, NOT GEOTAGS</span>
+          </div>
+          <div id="atlas-canvas">
+            <svg id="atlas-svg" viewBox="0 0 1000 500" aria-hidden="true">
+              <use href="/world-land.svg#land" />
+              <use href="/world-lakes.svg#lakes" />
+            </svg>
+            <div id="atlas-pins"></div>
+          </div>
+          <div class="travel-map-controls" role="group" aria-label="Map controls">
+            <button id="zoom-in" type="button" aria-label="Zoom in">+</button
+            ><button id="zoom-out" type="button" aria-label="Zoom out">−</button
+            ><button id="reset-map" type="button" aria-label="Fit map to view">⌖</button>
+          </div>
+          <a id="selected-place-link" class="travel-map-selection" href="#field-notes" hidden
+            ><strong id="selected-place-name"></strong> <span>Open notebook ↓</span></a
+          >
+        </div>
+        <div class="travel-map-key">
+          <span><i></i> Choose a cluster to unfold it</span
+          ><span>Nearby places share a page · Approximate locations</span>
+        </div>
+        <section id="field-notes" aria-labelledby="notes-heading">
+          <div class="travel-section-sign">
+            <p class="eyebrow">PHOTOGRAPHS / POSTCARDS / FIELD NOTES</p>
+            <a id="notebook-link" class="text-link" href="/travel.html?write=1#field-notes"
+              >Open writing notebook ↗</a
+            >
+          </div>
+          <div class="notebook-heading">
+            <h2 id="notes-heading">Collected<br /><em>along the way.</em></h2>
+            <p id="reading-intro">
+              The places are here.<br />The photos and stories are on their way.
+            </p>
+            <p id="writing-intro" hidden>
+              One desk for every photo and caption. Drafts stay in this browser; export to back up
+              or publish.
+            </p>
+          </div>
+          <div class="travel-filters">
+            <label for="place-search" class="visually-hidden">Find a destination</label
+            ><input
               id="place-search"
               type="search"
-              placeholder="Try Chicago or Shenandoah"
+              placeholder="Find a place…"
               autocomplete="off"
-            />
-            <label for="country-filter" class="visually-hidden">Filter by country</label>
-            <select id="country-filter">
+            /><label for="country-filter" class="visually-hidden">Filter by country</label
+            ><select id="country-filter">
               <option value="all">Everywhere</option>
             </select>
-            <p id="filter-count" class="mono" role="status"></p>
-            <div
-              id="journey-steps"
-              class="journey-steps travel-stop-list"
-              tabindex="0"
-              aria-label="Scrollable destination index"
-            ></div>
-            <div id="no-results" hidden>
-              <p>No places match.</p>
-              <button type="button" id="clear-filters">Clear filters</button>
+            <p id="filter-count" class="eyebrow" role="status"></p>
+          </div>
+          <div id="no-results" hidden>
+            <p>No destinations match.</p>
+            <button type="button" id="clear-filters">Clear filters</button>
+          </div>
+          <div id="notebook-gallery" class="notebook-gallery" aria-label="Photo notebook"></div>
+          <details class="destination-index">
+            <summary>
+              <span id="destination-index-title">All destinations</span>
+              <span id="destination-count"></span>
+            </summary>
+            <div id="journey-steps" class="destination-grid"></div>
+          </details>
+          <section id="notebook-page" class="notebook-page" aria-label="Selected destination">
+            <div id="place-details">
+              <span class="eyebrow" id="place-kicker">A PAGE FOR EVERY PLACE</span>
+              <h3 id="place-title">Where shall we go?</h3>
+              <p id="place-description">Pick a destination above or a pin on the map.</p>
             </div>
-            <a class="index-notes-link" href="#field-notes"
-              >Open field notes <span aria-hidden="true">↓</span></a
-            >
-          </aside>
-          <div
-            class="atlas-stage"
-            id="atlas-stage"
-            tabindex="0"
-            aria-label="Interactive journey map. Use plus and minus to zoom, arrow keys to pan, and zero to reset."
-          >
-            <div class="atlas-toolbar">
-              <div class="view-tabs" role="group" aria-label="Map view">
-                <button type="button" data-view="world" aria-pressed="true">The World</button
-                ><button type="button" data-view="us" aria-pressed="false">United States</button>
+            <div>
+              <div id="notes-empty">
+                <p>The big trips and the places in between all belong here.</p>
               </div>
-              <a class="travel-link" href="/#home"
-                >Personal route <span aria-hidden="true">↗</span></a
-              >
-            </div>
-            <div class="atlas-canvas" id="atlas-canvas">
-              <svg id="atlas-svg" viewBox="0 0 1000 500" aria-hidden="true">
-                <defs>
-                  <pattern id="atlas-grid" width="36" height="36" patternUnits="userSpaceOnUse">
-                    <path d="M36 0H0V36" fill="none" stroke="#cecec2" stroke-width=".65" />
-                  </pattern>
-                </defs>
-                <g id="corridor-layer" hidden>
-                  <rect x="-1200" y="-1160" width="3000" height="2900" fill="url(#atlas-grid)" />
-                  <path
-                    d="M476-300c-62 130 19 412-38 506s-7 135-60 215-24 409-50 478"
-                    class="atlas-river"
+              <div id="notes-content" hidden>
+                <article id="published-note">
+                  <p id="story-date" class="eyebrow"></p>
+                  <h3 id="story-title"></h3>
+                  <p id="story-body"></p>
+                  <div id="story-photos" class="story-photos"></div>
+                </article>
+                <form id="travel-editor" hidden>
+                  <label for="note-title">Title</label
+                  ><input
+                    id="note-title"
+                    name="title"
+                    maxlength="120"
+                    placeholder="A title, in your own words"
                   />
-                  <path
-                    d="M-200 338h349q30 0 51-21L376 141q22-22 53-22h390M-200 358h357q30 0 51-21l177-176q22-22 53-22h380"
-                    class="atlas-road"
+                  <label for="note-date">When <span>(optional)</span></label
+                  ><input
+                    id="note-date"
+                    name="date"
+                    maxlength="80"
+                    placeholder="A season, a year, a trip"
                   />
-                  <path d="M322 284h78q25 0 25 25v83" class="atlas-path" />
-                  <path
-                    d="M42 486h120q27 0 46-19l92-92q22-22 22-52v-16q0-25 18-43l40-40q18-18 42-18h13q25 0 43-18l17-17V80"
-                    class="atlas-route"
-                  />
-                  <path d="M42 486h120" class="atlas-dinky" />
-                  <text x="30" y="260" class="atlas-state">NEW JERSEY</text>
-                  <text x="452" y="30" class="atlas-state">NEW YORK</text>
-                  <text x="470" y="355" class="atlas-water" transform="rotate(-68 470 355)">
-                    HUDSON RIVER
-                  </text>
-                </g>
-                <g id="geographic-layer">
-                  <use href="/world-land.svg#land" />
-                  <path
-                    id="overview-route"
-                    hidden
-                    d="M159.94 145.08Q220 78 294.46 136.8"
-                    class="atlas-flight"
-                  />
-                </g>
-              </svg>
-              <div class="atlas-pins" id="atlas-pins"></div>
+                  <label for="note-body">Field notes</label
+                  ><textarea
+                    id="note-body"
+                    name="body"
+                    rows="5"
+                    maxlength="20000"
+                    placeholder="Something you want to remember."
+                  ></textarea>
+                  <div id="photo-editor"></div>
+                  <button id="add-photo" type="button">Add a photo +</button>
+                </form>
+              </div>
             </div>
-            <div class="map-controls" aria-label="Map controls">
-              <button type="button" id="zoom-in" aria-label="Zoom in">+</button
-              ><button type="button" id="zoom-out" aria-label="Zoom out">−</button
-              ><button type="button" id="reset-map" aria-label="Fit map to view">⌖</button>
+          </section>
+          <div id="notebook-tools" hidden>
+            <div class="notebook-actions">
+              <button type="button" id="open-caption-desk">All captions ↗</button>
+              <details class="notebook-backups">
+                <summary>Backup & restore</summary>
+                <div class="backup-actions">
+                  <button type="button" id="export-notes">Export notebook ↓</button>
+                  <label for="import-notes"
+                    >Import notebook ↑<input
+                      id="import-notes"
+                      type="file"
+                      accept=".json,application/json"
+                  /></label>
+                </div>
+              </details>
             </div>
-            <button type="button" class="pan-toggle" id="pan-toggle" aria-pressed="false">
-              Move map
-            </button>
-            <a id="selected-place-link" class="map-selection" href="#field-notes" hidden
-              ><strong id="selected-place-name"></strong><span>Open field notes ↓</span></a
-            >
-            <div class="atlas-caption">
-              <span class="mono" id="map-caption">SELECTED STOPS · SCHEMATIC, NOT TO SCALE</span
-              ><span class="map-gesture">Choose a cluster to explore · Approximate locations</span>
-            </div>
+            <p id="draft-status" role="status">Choose a destination to begin.</p>
+            <section id="caption-desk" hidden>
+              <h3>All the words, in one place.</h3>
+              <p>
+                Edit photo captions across the whole notebook here. Photo files live in
+                <code>/photos/</code>; all published text lives in <code>travel-stories.json</code>.
+                Export this notebook when ready.
+              </p>
+              <div id="caption-fields"></div>
+            </section>
           </div>
-        </div>
-        <div class="journey-bottom">
-          <span class="mono"><i></i> MORE THAN A HIGHLIGHT REEL</span>
-          <div>
-            <button id="previous-stop" type="button" aria-label="Previous journey stop">←</button
-            ><span class="mono" id="journey-count">TRAVEL NOTES</span
-            ><button id="next-stop" type="button" aria-label="Next journey stop">→</button>
-          </div>
-        </div>
+        </section>
         <noscript
-          ><p class="noscript-note">
-            The interactive map and place index need JavaScript. Destinations include Chicago,
-            Shenandoah, Cancún, Japan, India, the Canadian Rockies, Ireland, Norway, Hawaii, and
-            many places close to home. Continue to <a href="/#about">About</a>,
-            <a href="/#work">Work</a>, or <a href="/#contact">Contact</a>.
+          ><p>
+            The map and notebook need JavaScript. Continue to <a href="/detours.html">Detours</a>,
+            <a href="/work.html">Work</a>, or <a href="/now.html">Say hello</a>.
           </p></noscript
         >
       </section>
-      <section class="field-notes" id="field-notes" aria-labelledby="notes-heading">
-        <div class="notes-heading-row">
-          <div>
-            <p class="mono">POSTCARDS / FIELD NOTES / THE IN-BETWEEN</p>
-            <h2 id="notes-heading">Every place has a page.</h2>
-          </div>
-          <a id="notebook-link" class="text-link" href="/travel.html?write=1#field-notes"
-            >Open writing notebook ↗</a
-          >
-        </div>
-        <p id="reading-intro" class="notes-intro">
-          The map holds the places. These pages hold the stories.
-        </p>
-        <p id="writing-intro" class="notes-intro" hidden>
-          Drafts stay only in this browser, not on the public site. Export your notes to keep a
-          backup or send them for publication.
-        </p>
-        <div class="notes-layout">
-          <div class="notes-location" id="place-details" aria-live="polite" aria-atomic="true">
-            <span class="mono" id="place-kicker">A PAGE FOR EVERY STOP</span>
-            <h3 id="place-title">Where shall we go?</h3>
-            <p id="place-description">Choose a pin or find a destination in the place index.</p>
-            <a id="place-link" hidden></a>
-          </div>
-          <div>
-            <div id="notes-empty">
-              <h3>A notebook, not a shortlist.</h3>
-              <p>
-                Chicago. Shenandoah. Cancún. The big journeys and the places in between all belong
-                here. Pick any destination to open its page.
-              </p>
-            </div>
-            <div id="notes-content" hidden>
-              <article id="published-note">
-                <p id="story-date" class="mono"></p>
-                <h3 id="story-title"></h3>
-                <p id="story-body"></p>
-              </article>
-              <form id="travel-editor" hidden>
-                <label for="note-title">Give this memory a title</label
-                ><input
-                  id="note-title"
-                  name="title"
-                  maxlength="120"
-                  placeholder="A title, in your own words"
-                />
-                <label for="note-date">When was this? <span>(optional)</span></label
-                ><input
-                  id="note-date"
-                  name="date"
-                  maxlength="80"
-                  placeholder="A year, a season, or a trip name"
-                />
-                <label for="note-body">What do you want to remember?</label
-                ><textarea
-                  id="note-body"
-                  name="body"
-                  rows="9"
-                  maxlength="20000"
-                  placeholder="The route you took. Something you noticed. A small detour. Start anywhere."
-                ></textarea>
-              </form>
-            </div>
-            <div id="notebook-tools" hidden>
-              <div class="notebook-actions">
-                <button type="button" id="export-notes">Export notes ↓</button
-                ><label class="import-notes-label" for="import-notes"
-                  >Import notes ↑<input
-                    id="import-notes"
-                    type="file"
-                    accept=".json,application/json"
-                /></label>
-              </div>
-              <p id="draft-status" role="status">Choose a destination to start writing.</p>
-            </div>
-          </div>
-        </div>
-      </section>
     </main>
-    <footer class="travel-footer">
-      <a href="/#home">← Back to the personal route</a
-      ><span class="map-credits"
-        >Map: Natural Earth · Places:
-        <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a> /
-        <a
-          href="https://creativecommons.org/licenses/by/4.0/"
-          target="_blank"
-          rel="noopener noreferrer"
-          >CC BY 4.0</a
-        ></span
-      ><a href="mailto:abhi.vellore@gmail.com">Say hello ↗</a>
+    <footer class="atlas-footer">
+      <a href="/">A few things by Abhi Vellore.</a
+      ><span>Geography: Natural Earth · Places: GeoNames / CC BY 4.0</span
+      ><a href="/now.html">Say hello ↗</a>
     </footer>
   </body>
 </html>

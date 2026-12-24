@@ -6,408 +6,135 @@
     <meta name="theme-color" content="#f4f2e9" />
     <meta
       name="description"
-      content="Abhi Vellore — Princeton-trained engineer, Applied Operations at Crosby, and a New Jerseyan with a soft spot for the Northeast Corridor. New Jersey roots. New York connections."
+      content="Abhi Vellore. Work, travel, and a few other things. Based in New York."
     />
-    <meta property="og:title" content="Abhi Vellore — Making connections." />
+    <meta property="og:title" content="Taking the scenic route — Abhi Vellore" />
     <meta
       property="og:description"
-      content="Engineer by training. Curious by default. A personal route through work, research, and a few worthwhile detours."
+      content="Abhi Vellore. Work, travel, and a few other things. Based in New York."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://vellore.dev/" />
-    <meta property="og:image" content="https://vellore.dev/social-card.png" />
     <link rel="canonical" href="https://vellore.dev/" />
-    <meta
-      property="og:image:alt"
-      content="Abhi Vellore. Good things happen at the intersections. A red route connects New Jersey and New York."
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="manifest" href="/app.webmanifest" crossorigin="use-credentials" />
-    <link rel="apple-touch-icon" href="/icon-192.png" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css" />
-    <link rel="stylesheet" href="/journey.css" />
-    <title>Abhi Vellore — Making connections.</title>
-    <script src="/app.js" type="module"></script>
+    <link rel="stylesheet" href="/atlas-site.css" />
+    <link rel="stylesheet" href="/mobile.css" media="(max-width: 760px)" />
+    <title>Taking the scenic route — Abhi Vellore</title>
+    <script src="/site.js" type="module" blocking="render"></script>
+    <script src="/home-map.js" type="module"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header" id="home">
-      <a class="brand" href="#home"
-        ><span class="brand-mark" aria-hidden="true">av</span
-        ><span>Abhi Vellore<span class="brand-sub">A personal route.</span></span></a
+    <header class="atlas-header">
+      <a class="wordmark" href="/" aria-label="Abhi Vellore, home"
+        >abhi vellore<span aria-hidden="true">↗</span></a
       >
       <nav aria-label="Main navigation">
-        <a href="#about">About</a><a href="#work">Work</a><a href="/travel.html">Travel</a
-        ><a href="#contact" class="nav-contact">Say hello <span aria-hidden="true">↗</span></a>
+        <a href="/" aria-current="page">Home</a><a href="/detours.html">Detours</a
+        ><a href="/travel.html">Travel</a><a href="/work.html">Work & things</a
+        ><a href="/notebook.html">Notebook</a><a href="/now.html">Now / hello</a>
       </nav>
     </header>
     <main id="main">
-      <section class="atlas" id="journey" aria-labelledby="hero-title" data-atlas="home">
-        <div class="atlas-masthead">
-          <div>
-            <p class="mono atlas-kicker">A PERSONAL ATLAS / NEW JERSEY → NEW YORK</p>
-            <h1 id="hero-title">Abhi Vellore<span>.</span></h1>
-          </div>
-          <div class="atlas-intro">
-            <p>Good things happen<br />at the intersections.</p>
-            <span>Princeton ECE ’25. Applied Operations at Crosby.</span>
-          </div>
+      <section class="home-intro wrap">
+        <div>
+          <p class="eyebrow">WORK, PLACES & A FEW OTHER THINGS</p>
+          <h1>Taking the<br /><em>scenic route.</em><span class="red-dot">●</span></h1>
         </div>
-        <div class="atlas-shell">
-          <aside class="journey-rail" aria-label="Journey through my life">
-            <div class="rail-heading">
-              <span class="mono">THE ROUTE SO FAR</span><span aria-hidden="true">↗</span>
-            </div>
-            <div id="journey-steps" class="journey-steps"></div>
-            <div class="place-details" id="place-details" aria-live="polite" aria-atomic="true">
-              <span class="mono" id="place-kicker">CURRENT STOP</span>
-              <h2 id="place-title">New York, New York.</h2>
-              <p id="place-description">Working in Applied Operations at Crosby.</p>
-              <a id="place-link" class="text-link" href="#work">Explore my work ↓</a>
-            </div>
-          </aside>
-          <div
-            class="atlas-stage"
-            id="atlas-stage"
-            tabindex="0"
-            aria-label="Interactive journey map. Use plus and minus to zoom, arrow keys to pan, and zero to reset."
-          >
-            <div class="atlas-toolbar">
-              <div class="view-tabs" role="group" aria-label="Map view">
-                <button type="button" data-view="corridor" aria-pressed="true">The Corridor</button
-                ><button type="button" data-view="us" aria-pressed="false">United States</button>
-              </div>
-              <a class="travel-link" href="/travel.html"
-                >Travel atlas <span aria-hidden="true">↗</span></a
-              >
-            </div>
-            <div class="atlas-canvas" id="atlas-canvas">
-              <svg id="atlas-svg" viewBox="0 0 600 580" aria-hidden="true">
-                <defs>
-                  <pattern id="atlas-grid" width="36" height="36" patternUnits="userSpaceOnUse">
-                    <path d="M36 0H0V36" fill="none" stroke="#cecec2" stroke-width=".65" />
-                  </pattern>
-                </defs>
-                <g id="corridor-layer">
-                  <rect x="-1200" y="-1160" width="3000" height="2900" fill="url(#atlas-grid)" />
-                  <path
-                    d="M476-300c-62 130 19 412-38 506s-7 135-60 215-24 409-50 478"
-                    class="atlas-river"
-                  />
-                  <path
-                    d="M-200 338h349q30 0 51-21L376 141q22-22 53-22h390M-200 358h357q30 0 51-21l177-176q22-22 53-22h380"
-                    class="atlas-road"
-                  />
-                  <path d="M322 284h78q25 0 25 25v83" class="atlas-path" />
-                  <path
-                    d="M42 486h120q27 0 46-19l92-92q22-22 22-52v-16q0-25 18-43l40-40q18-18 42-18h13q25 0 43-18l17-17V80"
-                    class="atlas-route"
-                  />
-                  <path d="M42 486h120" class="atlas-dinky" />
-                  <text x="30" y="260" class="atlas-state">NEW JERSEY</text>
-                  <text x="452" y="30" class="atlas-state">NEW YORK</text>
-                  <text x="470" y="355" class="atlas-water" transform="rotate(-68 470 355)">
-                    HUDSON RIVER
-                  </text>
-                </g>
-                <g id="geographic-layer" hidden>
-                  <use href="/world-land.svg#land" />
-                  <path
-                    id="overview-route"
-                    d="M159.94 145.08Q220 78 294.46 136.8"
-                    class="atlas-flight"
-                  />
-                </g>
-              </svg>
-              <div class="atlas-pins" id="atlas-pins"></div>
-            </div>
-            <div class="map-controls" aria-label="Map controls">
-              <button type="button" id="zoom-in" aria-label="Zoom in">+</button
-              ><button type="button" id="zoom-out" aria-label="Zoom out">−</button
-              ><button type="button" id="reset-map" aria-label="Fit map to view">⌖</button>
-            </div>
-            <button type="button" class="pan-toggle" id="pan-toggle" aria-pressed="false">
-              Move map
-            </button>
-            <div class="atlas-caption">
-              <span class="mono" id="map-caption">SELECTED STOPS · SCHEMATIC, NOT TO SCALE</span
-              ><span class="map-gesture">Drag to explore · Ctrl + scroll to zoom</span>
-            </div>
-          </div>
+        <div class="intro-note">
+          <p>
+            Hi, I’m Abhi. I’m in New York, working at Crosby. This is a little of what I do, where
+            I’ve been, and what I keep coming back to.
+          </p>
+          <p class="handwritten">Usually curious about what’s next.</p>
+          <a class="text-link" href="#connections">A few things about me ↓</a>
         </div>
-        <div class="journey-bottom">
-          <span class="mono"><i></i> A FEW PLACES THAT SHAPED THE PERSON</span>
-          <div>
-            <button id="previous-stop" type="button" aria-label="Previous journey stop">←</button
-            ><span class="mono" id="journey-count">04 / 04</span
-            ><button id="next-stop" type="button" aria-label="Next journey stop">→</button>
-          </div>
+      </section>
+      <section class="home-map" aria-labelledby="map-heading">
+        <div class="map-topline">
+          <h2 id="map-heading" class="eyebrow">A FEW PLACES THAT MADE ME</h2>
+          <span class="map-top-hint">Pick a stop. Zoom in. Take the long way.</span
+          ><span class="map-live"><i></i> OPEN TO EXPLORING</span>
         </div>
-        <noscript
-          ><p class="noscript-note">
-            The interactive map needs JavaScript. Continue to <a href="#about">About</a>,
-            <a href="#work">Work</a>, or <a href="#contact">Contact</a>.
-          </p></noscript
+        <div
+          class="illustrated-map"
+          id="personal-map"
+          tabindex="0"
+          role="region"
+          aria-label="Interactive personal map. Arrow keys pan, plus and minus zoom, zero resets."
+          aria-describedby="map-help"
         >
-      </section>
-      <div class="service-strip" aria-hidden="true">
-        <span>↓ CONTINUING LOCAL SERVICE</span
-        ><span>TECHNOLOGY <b>×</b> PEOPLE <b>×</b> PLACES</span
-        ><span>NEXT STOP: A LITTLE CONTEXT</span>
-      </div>
-      <section class="section about-section" id="about" aria-labelledby="about-title">
-        <div class="section-label">
-          <span class="line-disc red">01</span><span class="mono">THE PERSON BEHIND THE MAP</span>
-        </div>
-        <div class="about-layout">
-          <h2 id="about-title">A little context.<br />A lot of curiosity.</h2>
-          <div class="about-body">
-            <p class="large-copy">
-              I’m Abhi Vellore, a Princeton electrical and computer engineering graduate working in
-              Applied Operations at Crosby in New York.
-            </p>
-            <p>
-              My work has taken me through AI data workflows, investing, and robotics. At Princeton,
-              I researched uncertainty in language models with Professor Niraj K. Jha.
-            </p>
-            <p>
-              Away from work, I’m interested in another kind of system: the trains, roads, and maps
-              connecting New Jersey and New York.
-            </p>
-            <div class="personal-facts">
-              <div><span class="mono">ORIGIN</span><strong>West Windsor, NJ</strong></div>
-              <div><span class="mono">EDUCATION</span><strong>Princeton ECE ’25</strong></div>
-              <div><span class="mono">CURRENT BASE</span><strong>New York, NY</strong></div>
-              <div>
-                <span class="mono">PERENNIAL INTEREST</span
-                ><strong>Transit maps & wayfinding</strong>
-              </div>
+          <svg
+            id="personal-svg"
+            viewBox="0 0 1440 620"
+            preserveAspectRatio="xMidYMid slice"
+            role="img"
+            aria-label="Illustrated route from West Windsor through Princeton to New York"
+          >
+            <image href="/home-map.svg" x="-2500" y="-1600" width="6440" height="3820" />
+          </svg>
+          <div class="map-actions">
+            <div class="zoom-controls">
+              <button id="map-in" type="button" aria-label="Zoom in">+</button
+              ><button id="map-out" type="button" aria-label="Zoom out">−</button
+              ><button id="map-reset" type="button" aria-label="Show the whole route">↺</button>
             </div>
           </div>
+          <div class="map-postcard" aria-live="polite">
+            <span class="eyebrow" id="stop-kicker">A FEW PLACES ALONG THE WAY</span>
+            <h3 id="stop-title">Home, school, and now.</h3>
+            <p id="stop-copy">
+              I grew up in West Windsor, studied at Princeton, and now live and work in New York.
+            </p>
+            <a id="stop-link" href="/detours.html">A few worthwhile detours ↗</a>
+          </div>
+          <div class="map-scale">───── &nbsp; A PERSONAL GEOGRAPHY, NOT TO SCALE</div>
+        </div>
+        <div class="map-bottomline">
+          <div class="stop-switcher" aria-label="Explore a place">
+            <button data-stop="overview" aria-pressed="true">The whole route</button
+            ><button data-stop="home" aria-pressed="false">01 West Windsor</button
+            ><button data-stop="princeton" aria-pressed="false">02 Princeton</button
+            ><button data-stop="nyc" aria-pressed="false">03 New York ↗</button>
+          </div>
+          <p id="map-help">Drag to explore · swipe sideways on touch</p>
         </div>
       </section>
-      <section class="section work-section" id="work" aria-labelledby="work-title">
-        <div class="section-label">
-          <span class="line-disc blue">02</span><span class="mono">WORK & EXPLORATIONS</span>
+      <section class="connections wrap" id="connections">
+        <div class="section-intro">
+          <h2>A bit about me.</h2>
+          <a class="text-link" href="/now.html">What I’m up to ↗</a>
         </div>
-        <div class="section-heading">
-          <h2 id="work-title">A few stops<br />along the way.</h2>
-          <a
-            class="text-link"
-            href="https://www.linkedin.com/in/abhi-vellore/"
-            target="_blank"
-            rel="noopener noreferrer"
-            >The full route on LinkedIn <span aria-hidden="true">↗</span></a
+        <div class="thread-grid">
+          <a href="/work.html" class="thread"
+            ><span class="thread-no">WORK</span>
+            <h3>Work, so far.</h3>
+            <p>
+              I studied ECE at Princeton, spent time at WestBridge and Scale AI, and now work in
+              Applied Operations at Crosby.
+            </p>
+            <span class="text-link">What I’ve worked on ↗</span></a
+          ><a href="/detours.html" class="thread"
+            ><span class="thread-no">OUTSIDE OF WORK</span>
+            <h3>A few other things.</h3>
+            <p>
+              A few things I keep coming back to: basketball, Bhangra, singing, piano, and
+              GeoGuessr.
+            </p>
+            <span class="text-link">Outside of work ↗</span></a
+          ><a href="/notebook.html" class="thread"
+            ><span class="thread-no">NOTEBOOK</span>
+            <h3>Notes & photos.</h3>
+            <p>Coming soon. A home for writing, photos, and the things I’d like to remember.</p>
+            <span class="text-link">The notebook ↗</span></a
           >
         </div>
-        <div class="work-layout">
-          <div class="timeline">
-            <article class="career-stop">
-              <span class="timeline-point active"></span>
-              <div class="career-date mono">
-                2025 — NOW <span class="current-tag">CURRENT</span>
-              </div>
-              <h3>Crosby</h3>
-              <p>Applied Operations</p>
-              <span class="career-location">New York, NY</span>
-            </article>
-            <article class="career-stop">
-              <span class="timeline-point"></span>
-              <div class="career-date mono">SUMMER 2025</div>
-              <h3>Scale AI</h3>
-              <p>Strategic Project Lead</p>
-              <span class="career-location">New York, NY</span>
-            </article>
-            <article class="career-stop">
-              <span class="timeline-point"></span>
-              <div class="career-date mono">SUMMER 2024</div>
-              <h3>WestBridge Capital</h3>
-              <p>Growth Investor</p>
-              <span class="career-location">San Francisco Bay Area</span>
-            </article>
-            <article class="career-stop">
-              <span class="timeline-point"></span>
-              <div class="career-date mono">2023</div>
-              <h3>Princeton University</h3>
-              <p>Engineering Intern · Robotics</p>
-              <span class="career-location">With Professor Jaime Fernández Fisac</span>
-            </article>
-          </div>
-          <a
-            class="research-card"
-            href="https://arxiv.org/abs/2604.08885"
-            target="_blank"
-            rel="noopener noreferrer"
-            ><div class="research-top mono">
-              <span>RESEARCH / MACHINE LEARNING</span><span aria-hidden="true">↗</span>
-            </div>
-            <div class="research-diagram" aria-hidden="true">
-              <span class="research-node">?</span><span class="research-connector"></span>
-              <div class="prediction-set">
-                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-              </div>
-              <span class="diagram-caption mono">LESS GUESSWORK.<br />MORE CONFIDENCE.</span>
-            </div>
-            <span class="mono research-date">PRINCETON · CO-AUTHORED WITH NIRAJ K. JHA</span>
-            <h3>What if a model knew<br />what it didn’t know?</h3>
-            <p>Uncertainty-Aware Transformers: Conformal Prediction for Language Models.</p>
-            <span class="research-description"
-              >An arXiv preprint on language-model uncertainty, coauthored with Niraj K. Jha.</span
-            ><span class="text-link">Read the preprint <span aria-hidden="true">↗</span></span></a
-          >
-        </div>
-        <div class="github-note">
-          <span class="mono">ALSO ON THE NETWORK</span>
-          <p>A few experiments, some code, and the occasional rabbit hole.</p>
-          <a
-            class="text-link"
-            href="https://github.com/Abhi-Vellore"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Find me on GitHub <span aria-hidden="true">↗</span></a
-          >
-        </div>
-      </section>
-      <section class="section detours-section" id="detours" aria-labelledby="detours-title">
-        <div class="section-label">
-          <span class="line-disc green">03</span><span class="mono">OFF THE CLOCK, ON THE MAP</span>
-        </div>
-        <div class="section-heading">
-          <h2 id="detours-title">Worth the detour.</h2>
-          <p>Not everything needs to be a project.<br />Some things are just really interesting.</p>
-        </div>
-        <div class="detour-grid">
-          <article class="detour-card jughandle-card">
-            <div class="card-top mono">
-              <span>01 / A VERY JERSEY THING</span><span aria-hidden="true">↱</span>
-            </div>
-            <div class="jughandle-art">
-              <svg id="jughandle-svg" viewBox="0 0 340 235" aria-hidden="true">
-                <path class="road-bed" d="M-20 90H360M159-20V255" />
-                <path class="road-center" d="M-20 90H360M159-20V255" />
-                <path
-                  class="jughandle-road"
-                  d="M92 90C122 90 95 163 55 163S11 211 62 211H120Q159 211 159 171"
-                />
-                <path
-                  class="jughandle-route"
-                  d="M-20 90H92C122 90 95 163 55 163S11 211 62 211H120Q159 211 159 171V-20"
-                />
-                <circle class="car" r="7">
-                  <animateMotion
-                    id="jughandle-motion"
-                    begin="indefinite"
-                    dur="4s"
-                    repeatCount="indefinite"
-                    path="M-20 90H92C122 90 95 163 55 163S11 211 62 211H120Q159 211 159 171V-20"
-                  />
-                </circle>
-                <path
-                  class="route-direction"
-                  d="m100 110 10 2-8 10zM74 206l11 5-11 5zm79-141 6-11 6 11z"
-                />
-                <text x="197" y="170" class="road-art-label">EXIT RIGHT</text>
-                <text x="197" y="190" class="road-art-label">TO TURN LEFT</text>
-              </svg>
-            </div>
-            <div class="route-controls">
-              <span class="mono">EXIT RIGHT → LOOP → CROSS</span>
-              <button
-                id="toggle-motion"
-                type="button"
-                aria-controls="jughandle-svg"
-                aria-pressed="false"
-                hidden
-              >
-                Pause motion
-              </button>
-            </div>
-            <h3>Right to go left.</h3>
-            <p>
-              Jughandles, cloverleafs, and the beautiful weirdness of New Jersey road design. Home
-              is a very particular kind of intersection.
-            </p>
-            <span class="card-foot mono">YES, THE JUGHANDLE IS ON PURPOSE.</span>
-          </article>
-          <article class="detour-card subway-card">
-            <div class="card-top mono">
-              <span>02 / A SYSTEM TO GET LOST IN</span>
-            </div>
-            <div class="subway-art" aria-hidden="true">
-              <div class="subway-sign">
-                <span>Uptown &<br />Queens</span><b>↑</b>
-                <div><i>A</i><i>C</i><i>E</i></div>
-              </div>
-              <div class="subway-rail"></div>
-            </div>
-            <h3>There’s a map for that.</h3>
-            <p>
-              The Northeast Corridor. The MTA. The small decisions that move millions of people. I
-              can happily spend too long staring at a map.
-            </p>
-            <span class="card-foot mono">LOCAL, EXPRESS, OR JUST CURIOUS.</span>
-          </article>
-          <article class="detour-card offmap-card">
-            <div class="card-top mono">
-              <span>03 / NO FIXED ROUTE</span><span aria-hidden="true">✳</span>
-            </div>
-            <div class="offmap-art" aria-hidden="true">
-              <span class="basketball"><i></i></span><span class="starburst">✳</span
-              ><span class="offmap-type">Out of<br />office<span>↗</span></span>
-            </div>
-            <h3>Away from the screen.</h3>
-            <p>
-              Basketball, singing, and finding somewhere new to go. At Princeton, that also meant
-              Bhangra and being a Butler College RCA.
-            </p>
-            <span class="card-foot mono">A LITTLE ROOM FOR SERENDIPITY.</span>
-          </article>
-        </div>
-      </section>
-      <section class="contact-section" id="contact" aria-labelledby="contact-title">
-        <div class="contact-top">
-          <div class="section-label">
-            <span class="line-disc cream">04</span><span class="mono">THE NEXT CONNECTION</span>
-          </div>
-          <span class="mono contact-time" id="nyc-time">NEW YORK · EASTERN TIME</span>
-        </div>
-        <div class="contact-body">
-          <h2 id="contact-title">Our paths<br />should cross<span>↗</span></h2>
-          <div class="contact-right">
-            <p>
-              Building something interesting?<br />Have a good map?<br />Just want to say hello?
-            </p>
-            <a class="email-link" href="mailto:abhi.vellore@gmail.com"
-              >abhi.vellore@gmail.com <span aria-hidden="true">↗</span></a
-            ><button id="copy-email" class="copy-email" type="button">
-              Copy email address <span aria-hidden="true">⧉</span></button
-            ><span class="copy-status" id="copy-status" role="status"></span>
-            <div class="contact-socials">
-              <a
-                href="https://www.linkedin.com/in/abhi-vellore/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >LinkedIn ↗</a
-              ><a href="https://github.com/Abhi-Vellore" target="_blank" rel="noopener noreferrer"
-                >GitHub ↗</a
-              >
-            </div>
-          </div>
-        </div>
-        <footer>
-          <a href="#home">© <span id="year">2026</span> Abhi Vellore</a
-          ><span class="mono">BUILT WITH A NEW JERSEY STATE OF MIND.</span
-          ><a class="back-top" href="#home">Back to the start ↑</a>
-        </footer>
       </section>
     </main>
-    <noscript
-      ><p class="noscript-note">
-        All stops are open. Enable JavaScript for the interactive route map and copy-email button.
-      </p></noscript
-    >
+    <footer class="atlas-footer">
+      <a href="/">A few things by Abhi Vellore.</a><span id="local-time">NEW YORK</span
+      ><a href="/now.html">Say hello ↗</a>
+    </footer>
   </body>
 </html>

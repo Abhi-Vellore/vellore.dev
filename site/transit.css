@@ -1,0 +1,358 @@
+@view-transition {
+  navigation: auto;
+}
+
+/* Quiet wayfinding outside the maps. */
+.atlas-header nav {
+  position: relative;
+}
+.atlas-header nav::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  bottom: -7px;
+  height: 1px;
+  background: var(--line);
+  pointer-events: none;
+}
+.atlas-header nav a {
+  position: relative;
+}
+.atlas-header nav a::before {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  bottom: -9px;
+  left: calc(50% - 2px);
+  z-index: 1;
+}
+.atlas-header nav a[aria-current]::before {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+.interest-no {
+  display: inline-block;
+  border-left: 3px solid var(--red);
+  padding-left: 10px;
+}
+
+/* The proportions and amber display of an MTA platform countdown clock.
+   This is a page directory: NOW means available, not a fabricated train ETA. */
+.departures {
+  padding-block: 28px 56px;
+}
+.departures-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+.departures-heading h2 {
+  font: 500 25px var(--display);
+  letter-spacing: -0.7px;
+  margin: 0;
+}
+.departures-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+.departure-panel {
+  --display-black: #080a09;
+  --display-amber: #ffb64d;
+  --display-white: #f5f5ee;
+  padding: 22px 30px 0;
+  background: var(--display-black);
+  color: var(--display-amber);
+  border: 6px solid #272a28;
+  border-radius: 3px;
+  box-shadow:
+    0 2px 0 #070908,
+    inset 0 0 0 1px #474a45;
+}
+.departure-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  color: var(--display-white);
+  font-family: Arial, Helvetica, sans-serif;
+  border-top: 3px solid var(--display-white);
+  border-bottom: 1px solid #43463f;
+  padding: 12px 0 15px;
+  margin-bottom: 7px;
+}
+.departure-header strong {
+  font-size: 24px;
+  letter-spacing: -0.5px;
+}
+.departure-header > span {
+  font-size: 15px;
+}
+.departure-row {
+  display: grid;
+  grid-template-columns: 28px 34px minmax(0, 1fr) 84px;
+  align-items: center;
+  gap: 17px;
+  min-height: 62px;
+  padding: 10px 0;
+  border-bottom: 1px solid #252821;
+  transition: background 0.12s;
+  font-family: var(--mono);
+}
+.departure-row:hover,
+.departure-row:focus-visible {
+  background: #161b13;
+}
+.departure-row:focus-visible {
+  outline: 2px solid var(--display-amber);
+  outline-offset: 4px;
+}
+.departure-ordinal {
+  font-size: 24px;
+}
+.route-bullet {
+  display: grid;
+  place-content: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--display-amber);
+  border-radius: 50%;
+  font:
+    700 22px Arial,
+    Helvetica,
+    sans-serif;
+}
+.departure-destination {
+  font-size: clamp(23px, 2.8vw, 35px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.7px;
+  line-height: 1.1;
+}
+.departure-status {
+  font-size: 22px;
+  text-align: right;
+  text-transform: uppercase;
+}
+/* Dots are clipped to real selectable text, not a canvas or image of text. */
+@supports (background-clip: text) {
+  .led {
+    background-image: radial-gradient(circle, var(--display-amber) 1px, transparent 1.12px);
+    background-size: 3px 3px;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+.departure-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  padding-block: 12px;
+  color: #bdc2b5;
+  font:
+    11px Arial,
+    Helvetica,
+    sans-serif;
+}
+.departure-footer time {
+  color: var(--display-white);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Fast lateral movement, then a soft landing. Never an illustrated interior. */
+.station-handoff {
+  position: fixed;
+  z-index: 10000;
+  bottom: 26px;
+  left: 28px;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 22px 13px 14px;
+  background: #101310;
+  color: #fff;
+  border-top: 3px solid #fff;
+  view-transition-name: arrival-label;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.arrival-bullet {
+  display: grid;
+  place-content: center;
+  width: 31px;
+  height: 31px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 20px;
+}
+.station-handoff small {
+  display: block;
+  font-size: 10px;
+  margin-bottom: 3px;
+  color: #c5c9c1;
+}
+.station-handoff strong {
+  font-size: 20px;
+  letter-spacing: -0.5px;
+}
+.station-caption-out {
+  animation: arrival-caption-out 0.08s linear both;
+}
+html.train-riding-in::view-transition-group(root),
+html.train-riding-in::view-transition-group(arrival-label) {
+  animation: none;
+}
+html.train-riding-in::view-transition-old(root) {
+  animation: rush-past 0.13s ease-in both;
+  mix-blend-mode: normal;
+}
+html.train-riding-in::view-transition-new(root) {
+  animation: station-settle 0.26s cubic-bezier(0.16, 0.8, 0.2, 1) both;
+  mix-blend-mode: normal;
+}
+html.train-riding-in::view-transition-new(arrival-label) {
+  animation: station-sign 0.28s ease-out both;
+}
+html.train-fallback :is(main, .atlas-header, .atlas-footer) {
+  animation: station-settle 0.26s cubic-bezier(0.16, 0.8, 0.2, 1) both;
+}
+html.train-fallback {
+  overflow-x: clip;
+}
+@keyframes rush-past {
+  from {
+    transform: translateX(0);
+    filter: blur(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-12%);
+    filter: blur(9px);
+    opacity: 0;
+  }
+}
+@keyframes station-settle {
+  from {
+    transform: translateX(7%);
+    filter: blur(6px);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.65;
+  }
+  to {
+    transform: translateX(0);
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+@keyframes station-sign {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  45%,
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes arrival-caption-out {
+  to {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+}
+
+@media (max-width: 760px) {
+  .atlas-header nav::after,
+  .atlas-header nav a::before {
+    display: none;
+  }
+  .departures {
+    padding-block: 20px 38px;
+  }
+  .departures-heading {
+    margin-bottom: 14px;
+  }
+  .departures-heading h2 {
+    font-size: 22px;
+  }
+  .departure-panel {
+    padding: 14px 14px 0;
+    border-width: 4px;
+  }
+  .departure-header {
+    padding-block: 10px 13px;
+  }
+  .departure-header strong {
+    font-size: 20px;
+  }
+  .departure-header > span {
+    font-size: 12px;
+  }
+  .departure-row {
+    grid-template-columns: 17px 25px minmax(0, 1fr) 42px;
+    gap: 9px;
+    min-height: 57px;
+  }
+  .departure-ordinal {
+    font-size: 17px;
+  }
+  .route-bullet {
+    width: 24px;
+    height: 24px;
+    font-size: 16px;
+    border-width: 1px;
+  }
+  .departure-destination {
+    font-size: clamp(17px, 4.8vw, 23px);
+    letter-spacing: -0.6px;
+  }
+  .departure-status {
+    font-size: 15px;
+  }
+  .led {
+    background-size: 2px 2px;
+    background-image: radial-gradient(circle, var(--display-amber) 0.7px, transparent 0.82px);
+  }
+  .departure-footer {
+    font-size: 9px;
+    gap: 10px;
+  }
+  .station-handoff {
+    bottom: 18px;
+    left: 18px;
+    padding: 10px 17px 10px 12px;
+  }
+  .station-handoff strong {
+    font-size: 18px;
+  }
+}
+@media (forced-colors: active) {
+  .led {
+    background: none;
+    -webkit-text-fill-color: CanvasText;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  .departure-row {
+    transition: none;
+  }
+  .station-handoff {
+    display: none;
+  }
+}

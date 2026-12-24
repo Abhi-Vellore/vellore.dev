@@ -33,6 +33,30 @@ test('HEAD returns the same metadata without sending a body', async () => {
   assert.equal(await response.text(), '');
 });
 
+test('all six pages have working shared navigation and local assets', async () => {
+  const pages = ['/', '/detours.html', '/travel.html', '/work.html', '/notebook.html', '/now.html'];
+  for (const path of pages) {
+    const response = await fetch(origin + path);
+    assert.equal(response.status, 200, path);
+    const html = await response.text();
+    assert.match(html, /<main id="main">/, path);
+    assert.equal((html.match(/aria-current="page"/g) || []).length, 1, path);
+    for (const route of pages)
+      assert.ok(html.includes('href="' + route + '"'), path + ' links to ' + route);
+    for (const match of html.matchAll(/(?:href|src)="(\/[^"#]+)"/g)) {
+      assert.equal((await fetch(origin + match[1])).status, 200, path + ': ' + match[1]);
+    }
+    assert.doesNotMatch(html, /href="\/#(?:about|work|contact)"/, path);
+  }
+  const art = await fetch(origin + '/home-map.svg');
+  assert.equal(art.status, 200);
+  assert.match(art.headers.get('content-type'), /image\/svg\+xml/);
+  const illustration = await art.text();
+  assert.match(illustration, /NASSAU HALL/);
+  assert.match(illustration, /CENTRAL PARK/);
+  assert.doesNotMatch(illustration, /secaucus/i);
+});
+
 test('the separate travel page and nested map modules ship with the correct content types', async () => {
   const travel = await fetch(origin + '/travel.html');
   const html = await travel.text();
